@@ -104,7 +104,7 @@ Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Pla
 ## Pricing (owner's update, 2026-12-27)
 Replaces every earlier mention of ads or reward ads, here and in other notes.
 
-Owner: about $6 to $7 buys just the base app, bundles go on top, sold the way a cinema prices popcorn, perhaps with a demo first. The demo form below is a proposal, not yet confirmed.
+Owner: about $6 to $7 buys just the base app, bundles go on top, sold the way a cinema prices popcorn, perhaps with a demo first. Confirmed by the owner: a 10 km demo, a $6.99 app, and buying at any time.
 
 | Offer | US price | What you get |
 |---|---|---|
@@ -115,6 +115,8 @@ Owner: about $6 to $7 buys just the base app, bundles go on top, sold the way a 
 | One set later | $2.99 | For people who already have the app |
 
 - Free to download, so a demo is possible. A 7-day demo is the alternative; Apple then requires a free "7-day Trial" purchase item and clear terms up front (App Review Guideline 3.1.1).
+- "Unlock" is available from the first day, not only when the demo ends. Show the distance left quietly.
+- Only new streets cleared on foot or by bike count toward the 10 km. Driving, trains and buses must not (needs testing on real phones).
 - Say the demo limit on the first screens.
 - When the demo ends: the cleared map stays visible, new walks are still saved on the phone, and they all appear on unlock.
 - The middle option sits close to the top price so the top looks like the better deal (the "decoy effect"). Check the sales split after launch.
