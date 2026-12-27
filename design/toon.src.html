@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cartoon glass city</title>
+<meta name="claude:search" content="A tactile design prototype for a walking app. Downtown Vancouver, drawn like a 1930s rubber-hose cartoon with a small walking mascot, sits behind a fogged pane of glass with water droplets. Wipe it with a finger, or play a sample walk, to reveal the lit streets and find real local stories. It squeaks and drips like real glass, and the fog slowly creeps back.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Outfit:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:#eef7fa;font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
+#wrap{position:relative;height:100%;max-width:520px;margin:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+header{position:absolute;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 44px;pointer-events:none;background:linear-gradient(#0009,#0000);display:flex;justify-content:space-between;gap:12px}
+h1{font:600 24px/1.1 Outfit,sans-serif}header p{font-size:14px;opacity:.85}
+#pct{font:300 40px/1 Outfit,sans-serif;text-align:right}
+footer{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;align-items:center;pointer-events:none}
+.g{pointer-events:auto;background:#ffffff1f;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff90,inset 0 -8px 18px #ffffff14,0 10px 30px #0008}
+#card{position:fixed;top:118px;left:50%;transform:translateX(-50%);max-width:488px;width:calc(100% - 32px);border-radius:22px;padding:16px 18px;background:#0b1526b0}#card[hidden]{display:none}
+#card h2{font:600 19px/1.2 Outfit,sans-serif;margin-bottom:4px}#card a{color:#bfe9ff;font-size:14px}
+nav{display:flex;gap:12px}
+button{min-width:104px;min-height:52px;border-radius:30px;color:#fff;font:500 16px Outfit,sans-serif;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.94);box-shadow:inset 0 4px 12px #0006}button:focus-visible{outline:2px solid #bfe9ff;outline-offset:3px}
+small{font-size:13px;opacity:.7;text-align:center;pointer-events:auto;text-shadow:0 1px 4px #000}small a{color:inherit}
+h1,#pct,#card h2,button{font-family:Chewy,cursive!important;font-weight:400!important;letter-spacing:.02em}
+h1{font-size:34px!important;color:#ffe9b0;-webkit-text-stroke:6px #2b1a14;paint-order:stroke fill}#pct{font-size:42px!important;color:#ffe9b0;-webkit-text-stroke:6px #2b1a14;paint-order:stroke fill}
+header{background:none!important}header p{display:inline-block;background:#fbefcf;color:#2b1a14;border:2.5px solid #2b1a14;border-radius:14px;padding:2px 10px;box-shadow:3px 3px 0 #2b1a14}
+button{font-size:19px!important;color:#2b1a14!important;border:3px solid #2b1a14!important;background:linear-gradient(#ffffffd0,#ffe9b0a0)!important;box-shadow:inset 0 3px 0 #fff,0 5px 0 #2b1a14!important}
+button:active{transform:translateY(4px)!important;box-shadow:inset 0 3px 0 #fff,0 1px 0 #2b1a14!important}
+#card{background:#fbefcfee!important;color:#2b1a14;border:3px solid #2b1a14!important;box-shadow:5px 5px 0 #2b1a14!important}#card h2{font-size:23px!important}#card a{color:#8a2f1d!important}
+small{color:#2b1a14;text-shadow:none!important;opacity:1!important;background:#fbefcfd8;border-radius:12px;padding:3px 10px}
+</style></head><body>
+<div id="wrap">
+<canvas id="c" aria-label="Fogged glass over downtown Vancouver at night. Drag to wipe it, or press Walk."></canvas>
+<header><div><h1>Fogowar</h1><p>Wipe it. Walk it.</p></div><div><div id="pct">0%</div></div></header>
+<footer>
+<div id="card" class="g" role="status" hidden><h2></h2><p></p><a target="_blank" rel="noopener">Read the source</a></div>
+<nav><button class="g" id="walk">Walk</button><button class="g" id="fog">Breathe</button><button class="g" id="snd" aria-pressed="true">Sound on</button></nav>
+<small>Design prototype. Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, City of Vancouver open data</small>
+</footer></div>
+<script>
+{
+const IMG="/*IMG*/",M=/*META*/null;
+const S=[["The antique that's from 1977","Gastown's steam clock looks Victorian. It was built in 1977 to cover a sidewalk steam vent.","https://www.cbc.ca/news/canada/british-columbia/gastown-steam-clock-creator-dies-1.7393215"],
+["The whole city burned here","On 13 June 1886 a land-clearing fire got loose, two months after Vancouver became a city.","https://thecanadianencyclopedia.ca/en/article/gastown"],
+["Built on the leftover six feet","The city took 24 of Chang Toy's 30 feet for a wider street. He built on what was left.","https://newsinteractives.cbc.ca/longform/sam-kee-building-legacy-chow-family"],
+["Houdini hung upside down here","On 1 March 1923 he escaped a straitjacket, hanging above the street, in 3 minutes 39 seconds.","https://vancouversun.com/news/day-history-1923-harry-houdini-defies-death-outside-the-vancouver-sun"]];
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),mk=()=>document.createElement('canvas');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const img=new Image();let W,H,sharp=mk(),frost=mk(),mask=mk(),beads=mk(),layer=mk(),spots=[],path=[],found=new Set(),drips=[];
+const cover=()=>{const k=Math.max(W/720,H/1280);return[(W-720*k)/2,(H-1280*k)/2,720*k,1280*k]};
+const uv=p=>{const[a,b,w,h]=cover();return[a+p[0]*w,b+p[1]*h]};
+function size(){
+ const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);W=Math.round(r.width*d);H=Math.round(r.height*d);
+ for(const c of[cv,sharp,frost,mask,beads,layer]){c.width=W;c.height=H}
+ sharp.getContext('2d').drawImage(img,...cover());
+ // frost: soften by shrinking twice, then tint
+ let t=sharp;for(const k of[2,4,8,14]){const n=mk(),g=n.getContext('2d');n.width=W/k|0;n.height=H/k|0;g.imageSmoothingQuality='high';g.drawImage(t,0,0,n.width,n.height);t=n}
+ for(const k of[10,8]){const n=mk(),g=n.getContext('2d');n.width=W/k|0;n.height=H/k|0;g.imageSmoothingQuality='high';g.drawImage(t,0,0,n.width,n.height);t=n}
+ const f=frost.getContext('2d');f.imageSmoothingQuality='high';f.drawImage(t,0,0,W,H);
+ const gr=f.createLinearGradient(0,0,W,H);gr.addColorStop(0,'rgba(226,240,232,.62)');gr.addColorStop(.5,'rgba(188,218,214,.52)');gr.addColorStop(1,'rgba(242,232,208,.66)');f.fillStyle=gr;f.fillRect(0,0,W,H);
+ for(let i=0;i<W*H/90;i++){f.fillStyle=Math.random()<.5?'rgba(255,255,255,.10)':'rgba(30,60,90,.07)';const s=1+Math.random()*2.5;f.fillRect(Math.random()*W,Math.random()*H,s,s)}
+ breathe(1);spots=M.spots.map(uv);path=M.path.map(uv);
+}
+function drop(g,px,py,r){ // a water bead: flipped, magnified view of what is behind it
+ g.save();g.beginPath();g.ellipse(px,py,r,r*1.12,0,0,7);g.clip();g.translate(px,py);g.scale(-1,-1);g.drawImage(sharp,px-r*2.6,py-r*2.6,r*5.2,r*5.2,-r*1.3,-r*1.3,r*2.6,r*2.6);g.restore();
+ const s=g.createRadialGradient(px,py-r*.3,r*.2,px,py,r*1.1);s.addColorStop(0,'rgba(255,255,255,0)');s.addColorStop(.75,'rgba(10,25,45,.12)');s.addColorStop(1,'rgba(5,15,30,.55)');g.fillStyle=s;g.beginPath();g.ellipse(px,py,r,r*1.12,0,0,7);g.fill();
+ g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(px-r*.32,py-r*.45,r*.2,r*.13,-.6,0,7);g.fill();
+ g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(1,r*.09);g.beginPath();g.arc(px,py,r*.72,.3,1.9);g.stroke();
+}
+function breathe(a){
+ const m=mask.getContext('2d');m.globalAlpha=a;m.fillStyle='#fff';m.fillRect(0,0,W,H);m.globalAlpha=1;
+ if(a===1){const b=beads.getContext('2d');b.clearRect(0,0,W,H);const u=W/400;
+  for(let i=0;i<300;i++)drop(b,Math.random()*W,Math.random()*H,(1.2+Math.pow(Math.random(),4)*9)*u)}
+}
+function wipe(a,b,r){
+ for(const c of[mask,beads]){const g=c.getContext('2d');g.globalCompositeOperation='destination-out';
+  const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/(r*.25))+1;
+  for(let i=0;i<=n;i++){const px=a[0]+(b[0]-a[0])*i/n,py=a[1]+(b[1]-a[1])*i/n,s=g.createRadialGradient(px,py,r*.45,px,py,r);s.addColorStop(0,'rgba(0,0,0,.9)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.beginPath();g.arc(px,py,r,0,7);g.fill()}
+  g.globalCompositeOperation='source-over'}
+ spots.forEach((p,i)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
+  if(!found.has(i)&&Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1])<r){found.add(i);story(i)}});
+}
+// sound: glass squeak and water ticks, made on the fly
+let ac,sq,sg,bp,on=true,buzzed=0;
+function audio(){if(!on)return;if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();
+ const n=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.6+.4*Math.sin(i*.011));
+ sq=ac.createBufferSource();sq.buffer=n;sq.loop=true;bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=16;bp.frequency.value=1500;sg=ac.createGain();sg.gain.value=0;sq.connect(bp).connect(sg).connect(ac.destination);sq.start()}catch(e){ac=null}}
+function squeak(v){if(!ac||!on)return;const t=ac.currentTime;bp.frequency.setTargetAtTime(900+Math.min(v,60)*28+Math.random()*120,t,.02);sg.gain.cancelScheduledValues(t);sg.gain.setTargetAtTime(Math.min(.22,v*.006),t,.02);sg.gain.setTargetAtTime(0,t+.07,.05)}
+function plink(f,v){if(!ac||!on)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.07);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}
+function story(i){const[h,t,l]=S[i],k=$('card');k.children[0].textContent=h;k.children[1].textContent=t;k.children[2].href=l;k.hidden=false;[660,880,1320].forEach((f,j)=>setTimeout(()=>plink(f,.12),j*90));navigator.vibrate&&navigator.vibrate([18,40,30])}
+let last=null,walk=-1,tick=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.onpointerdown=e=>{audio();cv.setPointerCapture(e.pointerId);last=pos(e);me=[...last];$('card').hidden=true;wipe(last,last,W*.085);plink(420+Math.random()*200,.1)};
+cv.onpointermove=e=>{if(!last)return;const p=pos(e),v=Math.hypot(p[0]-last[0],p[1]-last[1])*400/W;wipe(last,p,W*.085);if(Math.abs(p[0]-last[0])>2)face=p[0]>last[0]?1:-1;me=[...p];squeak(v);last=p;if(navigator.vibrate&&performance.now()-buzzed>60){navigator.vibrate(4);buzzed=performance.now()}
+ if(Math.random()<.02)drips.push({x:p[0],y:p[1]+W*.07,v:0,r:W*.012,life:1})};
+cv.onpointerup=cv.onpointercancel=()=>last=null;
+$('walk').onclick=()=>{audio();walk=walk<0?0:-1;$('walk').textContent=walk<0?'Walk':'Stop';$('card').hidden=true};
+$('fog').onclick=()=>{audio();breathe(1);found.clear();walk=-1;me=null;$('walk').textContent='Walk';$('card').hidden=true;drips=[];if(ac&&on){squeak(8)}};
+$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);if(on)audio();else ac&&ac.suspend()};
+const small=mk();small.width=36;small.height=64;
+let me=null,face=1,stepT=0;
+function buddy(px,py,moving){
+ const u=W/390*1.15,t=tick*(moving?.28:.07),b=Math.abs(Math.sin(t))*(moving?5:2),INK='#2b1a14';
+ x.save();x.translate(px,py);x.scale(u*face,u);x.lineCap='round';x.lineJoin='round';
+ x.fillStyle='rgba(43,26,20,.3)';x.beginPath();x.ellipse(0,1,15,4,0,0,7);x.fill();
+ const oval=(a,c,rx,ry,f,rot=0)=>{x.fillStyle=f;x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.ellipse(a,c,rx,ry,rot,0,7);x.fill();x.stroke()};
+ const hose=(a,c,d,e,f,g)=>{x.strokeStyle=INK;x.lineWidth=4.5;x.beginPath();x.moveTo(a,c);x.quadraticCurveTo(d,e,f,g);x.stroke()};
+ const s=moving?Math.sin(t):0;
+ for(const k of[-1,1]){const fx=k*6+s*k*9,fy=-Math.max(0,Math.cos(t)*k*(moving?7:0));hose(k*4,-15-b,k*11,-8,fx,fy-3);oval(fx+3,fy-2,7,4.2,'#8a2f1d')}
+ for(const k of[-1,1]){const hx=k*18,hy=-22-b+s*k*7;hose(k*8,-27-b,k*19,-32-b,hx,hy);oval(hx,hy,5.2,5,'#fff')}
+ oval(0,-24-b,10,11,'#c8412c');oval(0,-46-b,17,16,'#ffe08a');
+ for(const k of[-1,1]){const ex=k*5.5+2,ey=-49-b;if(tick%160<6){hose(ex-3,ey,ex,ey+2,ex+3,ey)}else{oval(ex,ey,4,6.5,'#fff');x.fillStyle=INK;x.beginPath();x.moveTo(ex+.5,ey+1);x.arc(ex+.5,ey+1,3.4,-.5,5.1);x.fill()}}
+ oval(12,-43-b,3,2,'#e8735a');x.lineWidth=2.4;x.beginPath();x.arc(2,-42-b,6,.3,2.85);x.stroke();
+ x.fillStyle='#2b1a14';x.fillRect(-9,-67-b,18,7);oval(0,-68-b,5,3,'#c8412c');x.restore();
+}
+function star(px,py,r,f){x.fillStyle=f;x.strokeStyle='#2b1a14';x.lineWidth=W*.006;x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-1.57+Math.sin(tick*.04)*.2,q=i%2?r*.48:r;x[i?'lineTo':'moveTo'](px+Math.cos(a)*q,py+Math.sin(a)*q)}x.closePath();x.fill();x.stroke()}
+function frame(){
+ tick++;
+ if(walk>=0){const i=Math.floor(walk),j=Math.min(path.length-1,i+1);if(path[i]){const a=path[i],b=path[j],k=walk-i;wipe(a,b,W*.085);me=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];if(Math.abs(b[0]-a[0])>1)face=b[0]>a[0]?1:-1;if(tick%9==0){plink(300+Math.random()*120,.04);navigator.vibrate&&navigator.vibrate(3)}walk+=.22}
+  if(walk>=path.length-1){walk=-1;$('walk').textContent='Walk'}}
+ if(!still&&Math.random()<.012)drips.push({x:Math.random()*W,y:Math.random()*H*.7,v:0,r:W*(.008+Math.random()*.008),life:1});
+ for(const d of drips){d.v=Math.max(0,d.v+(Math.random()-.42)*.5);const ny=d.y+d.v*W/400;wipe([d.x,d.y],[d.x+=(Math.random()-.5)*d.r*.3,ny],d.r);d.y=ny;d.life-=.003}
+ drips=drips.filter(d=>d.y<H+20&&d.life>0);
+ if(tick%40==0){const m=mask.getContext('2d');m.globalAlpha=.012;m.fillStyle='#fff';m.fillRect(0,0,W,H);m.globalAlpha=1} // fog creeps back
+ const l=layer.getContext('2d');l.globalCompositeOperation='source-over';l.drawImage(frost,0,0);l.globalCompositeOperation='destination-in';l.drawImage(mask,0,0);
+ x.drawImage(sharp,0,0);x.drawImage(layer,0,0);x.drawImage(beads,0,0);
+ for(const d of drips)drop(x,d.x,d.y,d.r*1.15);
+ spots.forEach((p,i)=>{const pulse=1+Math.sin(tick*.05+i)*.25;star(p[0],p[1],W*.024*pulse,found.has(i)?'#f2a93b':'#fbefcf')});
+ if(!me)me=path[0];buddy(me[0],me[1],walk>=0||!!last);
+ // old film: flicker, specks, scratches, dark corners
+ if(!still){x.fillStyle=`rgba(255,226,170,${Math.random()*.035})`;x.fillRect(0,0,W,H);x.fillStyle='rgba(43,26,20,.55)';for(let i=0;i<5;i++)x.fillRect(Math.random()*W,Math.random()*H,Math.random()*4+1,Math.random()*4+1);if(Math.random()<.08){x.fillStyle='rgba(255,246,220,.35)';x.fillRect(Math.random()*W,0,2,H)}}
+ const v=x.createRadialGradient(W/2,H/2,W*.45,W/2,H/2,H*.72);v.addColorStop(0,'rgba(60,30,10,0)');v.addColorStop(1,'rgba(60,30,10,.5)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ // the pane itself: a soft reflection and a bright rim
+ const s=x.createLinearGradient(0,0,W,H*.6);s.addColorStop(.18,'rgba(255,255,255,0)');s.addColorStop(.3,'rgba(255,255,255,.09)');s.addColorStop(.34,'rgba(255,255,255,0)');s.addColorStop(.4,'rgba(255,255,255,.05)');s.addColorStop(.46,'rgba(255,255,255,0)');x.fillStyle=s;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(215,240,255,.35)';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);
+ if(tick%20==0){const g=small.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,36,64);g.drawImage(mask,0,0,36,64);const a=g.getImageData(0,0,36,64).data;let c=0;for(let i=3;i<a.length;i+=4)if(a[i]<128)c++;$('pct').textContent=Math.round(c/2304*100)+'%'}
+ requestAnimationFrame(frame)}
+img.onload=()=>{size();frame();window.__w=()=>{for(let i=0;i<path.length-1;i++)wipe(path[i],path[i+1],W*.075)}};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cv.getBoundingClientRect().width*Math.min(devicePixelRatio,2)!==W){found.clear();size()}},200)});
+img.src=IMG;
+}
+</script></body></html>
