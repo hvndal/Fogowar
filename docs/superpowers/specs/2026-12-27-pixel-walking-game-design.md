@@ -58,3 +58,19 @@ Navigation, driving, action points, boss fights, habit tracking, inventory, acco
 4. Design motion (Lottie or pixel sprite sheets, whichever suits each moment), sounds and vibration.
 5. Write the text per language region and have native speakers check it.
 6. Build a clickable prototype and test it with a few people.
+
+## Skills to consider next session (from the owner's screenshots; nothing installed or checked yet)
+Use only if relevant. Stars and licences are as shown in the screenshots. Before installing any, find the real source, read its instructions and confirm the licence.
+
+| Skill | Shown as best for | Stars | Licence | Fit for this app |
+|---|---|---|---|---|
+| emilkowalski/skills | Taste, gestures, choreography (web and Expo) | 68.6k | MIT | Likely: motion taste |
+| LottieFiles motion design | Timing, easing, Lottie | 5.2k | MIT | Likely |
+| ShipSwift | Ready SwiftUI animated components | 3.3k | MIT | Likely at build time |
+| (#4, name cut off: "rossark-mo...") | Not visible | | | Ask the owner |
+| genjutsu | Planning look and motion before building | 1.1k | Non-standard, check | Maybe |
+| swiftui-microinteractions | One-off SwiftUI effects | 142 | MIT | Likely at build time |
+| web-animation-skills | Websites and page transitions | 155 | MIT | Only for a landing page |
+| detail.design skill | Small finishing details | 70 | None stated | Ideas only unless licensed |
+| rive-animator | Art that reacts to touch | 5 | MIT | Maybe: pet and character |
+| skeleton-loading | Loading screens | 0 | MIT | Maybe |
