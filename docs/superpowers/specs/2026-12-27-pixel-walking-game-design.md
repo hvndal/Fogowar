@@ -19,7 +19,7 @@ Make exploring your own city on foot feel like a cozy RPG. The main hook is unco
 - **Social:** solo only. No accounts.
 - **Sharing:** a picture of the explored map.
 - **World:** day and night, seasons, live weather.
-- **Money:** no ads of any kind, and no budget for paid advertising. Growth matters more than revenue for now. See "Pricing" below.
+- **Money:** no ads of any kind, and no budget for paid advertising. Free download, one-time unlock, cosmetic bundles. See "Pricing" below.
 - **Platform:** iPhone only.
 
 ## Proposed by Claude, not yet confirmed
@@ -104,16 +104,18 @@ Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Pla
 ## Pricing (owner's update, 2026-12-27)
 Replaces every earlier mention of ads or reward ads, here and in other notes.
 
-The owner asked for about $6 to $7, collectible bundles, and the way a cinema prices popcorn. Proposed ladder:
+Owner: about $6 to $7 buys just the base app, bundles go on top, sold the way a cinema prices popcorn, perhaps with a demo first. The demo form below is a proposal, not yet confirmed.
 
 | Offer | US price | What you get |
 |---|---|---|
-| Free | $0 | Whole map, fog, character, pet, stories, quests |
-| One themed set | $2.99 | Outfit, pet look and map theme |
-| Explorer (the "medium popcorn") | $5.99 | Extra outfits, pets and map themes |
-| Big Pack (the "large", highlighted) | $6.99 | Explorer plus the 3 launch sets |
+| Demo | $0 | Everything in the base app for the first 10 km of new streets |
+| The app | $6.99 | The base app, whole world, no limit |
+| App + 1 set | $8.99 | Base app plus one themed set (the middle option) |
+| App + 3 sets (highlighted) | $9.99 | Base app plus the 3 launch sets |
+| One set later | $2.99 | For people who already have the app |
 
-- The middle option sits close to the top price on purpose, so the top one looks like the better deal (the "decoy effect"). It is a tendency, not a law: check the sales split after launch.
-- Sets released later are sold separately, and the Big Pack screen says so.
-- No countdowns, fake "was" prices or pop-ups over the map. Show what is already owned.
-- Keep the earlier regional discounts.
+- Free to download, so a demo is possible. A 7-day demo is the alternative; Apple then requires a free "7-day Trial" purchase item and clear terms up front (App Review Guideline 3.1.1).
+- Say the demo limit on the first screens.
+- When the demo ends: the cleared map stays visible, new walks are still saved on the phone, and they all appear on unlock.
+- The middle option sits close to the top price so the top looks like the better deal (the "decoy effect"). Check the sales split after launch.
+- No countdowns, fake "was" prices or pop-ups over the map. Keep the earlier regional discounts.
