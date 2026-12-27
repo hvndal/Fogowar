@@ -8,4 +8,6 @@ Design only, no app code yet. Nothing here has been tried on a phone.
 - `ux/images/`: home screen mock-ups.
 - `ux/fonts/`: Jersey 15 and DotGothic16, both under the SIL Open Font License (licence files included).
 
-Art is still being revised and will be added later.
+- `art/`: map art (day, dusk, night, winter), fog, pets and the palette. `art/screens/` shows the home screen. Character art and icons are still being revised.
+
+Map data © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright). Building heights from City of Vancouver open data. The fallback font for rare letters is GNU Unifont (not included here).

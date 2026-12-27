@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "ramps": {
+  "ink": {"0": "#2a1f3d", "1": "#4a4166"},
+  "stone": {"mid": "#6d6a89", "hi": "#8f8aa6"},
+  "paper": {"white": "#ffffff", "cream": "#fff6e0"},
+  "sand": {"hi": "#ebdfc0", "mid": "#d9c9a8", "lo": "#cbb894", "deep": "#a89a86", "trim": "#c9a66b"},
+  "earth": {"1": "#ffdfc4", "2": "#f1c27d", "3": "#e8a878", "4": "#c68642", "5": "#93582c", "6": "#6e4128", "7": "#4a2f2a"},
+  "rose": {"pale": "#ffa9bd", "hi": "#ee6c9a", "mid": "#d95763", "lo": "#a93b4c"},
+  "orange": {"hi": "#ffab52", "mid": "#e8894a", "lo": "#b8602f", "vivid": "#e4572e"},
+  "gold": {"hi": "#ffe27a", "mid": "#ffcf4a", "lo": "#d9a441", "deep": "#a97a28"},
+  "leaf": {"hi": "#8ed468", "mid": "#6fbf5a", "lo": "#4aa652", "deep": "#2e7d4f"},
+  "mint": {"mid": "#3fbf7f", "lo": "#25855a"},
+  "teal": {"mid": "#4fae9b", "lo": "#35827a", "deep": "#276b56"},
+  "water": {"deep": "#2878b8", "mid": "#2f86c9", "hi": "#45a6d8", "shine": "#6fcbe4", "sky": "#bfe6f5", "foam": "#e8fbff"},
+  "blue": {"hi": "#6b8fd6", "mid": "#4a67a8", "lo": "#3d4f7f"},
+  "violet": {"hi": "#b388eb", "mid": "#8a6fc4", "lo": "#624b9a"},
+  "mist": {"hi": "#e8e2ff", "mid": "#bdb0e8", "lo": "#968bce"},
+  "glass": {"mid": "#9fb3d9", "lo": "#7fa3cc"}
+ },
+ "roles": {"skin.hi": "earth.1", "skin.mid": "earth.2", "skin.lo": "earth.4", "hair.hi": "earth.4", "hair.mid": "earth.5", "hair.lo": "earth.6", "top.hi": "water.shine", "top.mid": "water.hi", "top.lo": "blue.mid", "pants.hi": "blue.mid", "pants.mid": "blue.lo", "pants.lo": "ink.1", "hat.hi": "gold.hi", "hat.mid": "gold.mid", "hat.lo": "gold.lo", "bag.hi": "orange.mid", "bag.mid": "orange.lo", "bag.lo": "earth.6", "fur.hi": "orange.hi", "fur.mid": "orange.mid", "fur.lo": "orange.lo", "shoes.hi": "earth.6", "shoes.lo": "earth.7"},
+ "defaults": {"skin": "honey", "hair": "auburn", "top": "sky", "pants": "denim", "hat": "sun", "bag": "leather", "fur": "ginger"},
+ "swaps": {
+  "skin": {
+   "porcelain": {"skin.hi": "paper.cream", "skin.mid": "earth.1", "skin.lo": "earth.3"},
+   "honey": {"skin.hi": "earth.1", "skin.mid": "earth.2", "skin.lo": "earth.4"},
+   "amber": {"skin.hi": "earth.2", "skin.mid": "earth.4", "skin.lo": "earth.5"},
+   "umber": {"skin.hi": "earth.4", "skin.mid": "earth.5", "skin.lo": "earth.6"},
+   "deep": {"skin.hi": "earth.5", "skin.mid": "earth.6", "skin.lo": "earth.7"}
+  },
+  "hair": {
+   "ink": {"hair.hi": "earth.6", "hair.mid": "earth.7", "hair.lo": "ink.0"},
+   "auburn": {"hair.hi": "earth.4", "hair.mid": "earth.5", "hair.lo": "earth.6"},
+   "blonde": {"hair.hi": "gold.hi", "hair.mid": "gold.mid", "hair.lo": "gold.lo"},
+   "ginger": {"hair.hi": "orange.hi", "hair.mid": "orange.mid", "hair.lo": "orange.lo"},
+   "berry": {"hair.hi": "rose.hi", "hair.mid": "rose.mid", "hair.lo": "rose.lo"},
+   "violet": {"hair.hi": "violet.hi", "hair.mid": "violet.mid", "hair.lo": "violet.lo"},
+   "lagoon": {"hair.hi": "teal.mid", "hair.mid": "teal.lo", "hair.lo": "teal.deep"},
+   "silver": {"hair.hi": "paper.white", "hair.mid": "mist.hi", "hair.lo": "mist.mid"}
+  },
+  "top": {
+   "tomato": {"top.hi": "orange.hi", "top.mid": "orange.vivid", "top.lo": "rose.lo"},
+   "sky": {"top.hi": "water.shine", "top.mid": "water.hi", "top.lo": "blue.mid"},
+   "mint": {"top.hi": "leaf.hi", "top.mid": "mint.mid", "top.lo": "mint.lo"},
+   "sun": {"top.hi": "gold.hi", "top.mid": "gold.mid", "top.lo": "gold.lo"},
+   "rose": {"top.hi": "rose.pale", "top.mid": "rose.hi", "top.lo": "rose.lo"},
+   "grape": {"top.hi": "violet.hi", "top.mid": "violet.mid", "top.lo": "violet.lo"},
+   "snow": {"top.hi": "paper.white", "top.mid": "mist.hi", "top.lo": "mist.mid"},
+   "navy": {"top.hi": "blue.hi", "top.mid": "blue.lo", "top.lo": "ink.1"}
+  },
+  "pants": {
+   "denim": {"pants.hi": "blue.mid", "pants.mid": "blue.lo", "pants.lo": "ink.1"},
+   "plum": {"pants.hi": "stone.mid", "pants.mid": "ink.1", "pants.lo": "ink.0"},
+   "khaki": {"pants.hi": "sand.trim", "pants.mid": "earth.5", "pants.lo": "earth.6"},
+   "pine": {"pants.hi": "teal.lo", "pants.mid": "teal.deep", "pants.lo": "ink.1"},
+   "brick": {"pants.hi": "rose.mid", "pants.mid": "rose.lo", "pants.lo": "earth.7"}
+  },
+  "hat": {
+   "tomato": {"hat.hi": "orange.hi", "hat.mid": "orange.vivid", "hat.lo": "rose.lo"},
+   "sky": {"hat.hi": "water.shine", "hat.mid": "water.hi", "hat.lo": "blue.mid"},
+   "mint": {"hat.hi": "leaf.hi", "hat.mid": "mint.mid", "hat.lo": "mint.lo"},
+   "sun": {"hat.hi": "gold.hi", "hat.mid": "gold.mid", "hat.lo": "gold.lo"},
+   "rose": {"hat.hi": "rose.pale", "hat.mid": "rose.hi", "hat.lo": "rose.lo"},
+   "grape": {"hat.hi": "violet.hi", "hat.mid": "violet.mid", "hat.lo": "violet.lo"},
+   "snow": {"hat.hi": "paper.white", "hat.mid": "mist.hi", "hat.lo": "mist.mid"},
+   "navy": {"hat.hi": "blue.hi", "hat.mid": "blue.lo", "hat.lo": "ink.1"}
+  },
+  "bag": {
+   "leather": {"bag.hi": "orange.mid", "bag.mid": "orange.lo", "bag.lo": "earth.6"},
+   "tomato": {"bag.hi": "orange.hi", "bag.mid": "orange.vivid", "bag.lo": "rose.lo"},
+   "sky": {"bag.hi": "water.shine", "bag.mid": "water.hi", "bag.lo": "blue.mid"},
+   "mint": {"bag.hi": "leaf.hi", "bag.mid": "mint.mid", "bag.lo": "mint.lo"},
+   "sun": {"bag.hi": "gold.hi", "bag.mid": "gold.mid", "bag.lo": "gold.lo"},
+   "rose": {"bag.hi": "rose.pale", "bag.mid": "rose.hi", "bag.lo": "rose.lo"},
+   "grape": {"bag.hi": "violet.hi", "bag.mid": "violet.mid", "bag.lo": "violet.lo"},
+   "snow": {"bag.hi": "paper.white", "bag.mid": "mist.hi", "bag.lo": "mist.mid"},
+   "navy": {"bag.hi": "blue.hi", "bag.mid": "blue.lo", "bag.lo": "ink.1"}
+  },
+  "fur": {
+   "ginger": {"fur.hi": "orange.hi", "fur.mid": "orange.mid", "fur.lo": "orange.lo"},
+   "cream": {"fur.hi": "paper.white", "fur.mid": "paper.cream", "fur.lo": "sand.lo"},
+   "cocoa": {"fur.hi": "earth.4", "fur.mid": "earth.5", "fur.lo": "earth.6"},
+   "slate": {"fur.hi": "stone.hi", "fur.mid": "stone.mid", "fur.lo": "ink.1"},
+   "ink": {"fur.hi": "stone.mid", "fur.mid": "ink.1", "fur.lo": "ink.0"},
+   "honey": {"fur.hi": "gold.hi", "fur.mid": "gold.mid", "fur.lo": "gold.lo"}
+  }
+ },
+ "emissive": ["gold.hi"],
+ "times": {
+  "dawn": {"mul": [255, 224, 222], "add": [10, 4, 16], "hours": [5, 8]},
+  "day": {"mul": [255, 255, 255], "add": [0, 0, 0], "hours": [8, 17]},
+  "dusk": {"mul": [255, 208, 186], "add": [10, 0, 20], "hours": [17, 20]},
+  "night": {"mul": [108, 116, 158], "add": [10, 8, 30], "hours": [20, 5]}
+ },
+ "seasons": {
+  "summer": {
+   "trees": {},
+   "ground": {},
+   "tree_share": 0.0
+  },
+  "spring": {
+   "trees": {"leaf.hi": "rose.pale", "leaf.mid": "rose.hi", "leaf.lo": "rose.mid", "leaf.deep": "rose.lo"},
+   "ground": {},
+   "tree_share": 0.45
+  },
+  "autumn": {
+   "trees": {"leaf.hi": "gold.mid", "leaf.mid": "orange.mid", "leaf.lo": "orange.lo", "leaf.deep": "rose.lo"},
+   "ground": {"leaf.hi": "gold.mid", "leaf.mid": "leaf.lo", "leaf.lo": "gold.deep"},
+   "tree_share": 0.8
+  },
+  "winter": {
+   "trees": {"leaf.hi": "paper.white", "leaf.mid": "paper.white", "leaf.lo": "mist.hi", "leaf.deep": "teal.mid"},
+   "ground": {"leaf.hi": "glass.mid", "leaf.mid": "water.foam", "leaf.lo": "mist.hi", "sand.hi": "paper.white", "sand.mid": "water.foam", "sand.lo": "mist.hi", "sand.deep": "glass.mid", "leaf.deep": "glass.mid"},
+   "tree_share": 1.0
+  }
+ },
+ "fog": {
+  "note": "numbers live in world/fog.py, the only fog; this block mirrors them for Swift and web",
+  "base": ["earth.1", 228],
+  "layers": [
+   {"name": "back", "drift_px_per_s": 1, "cell": [36, 19], "alpha": 250, "radii": [19, 13, 8], "shadow": ["earth.1", 250, [1, 3]]},
+   {"name": "top", "drift_px_per_s": 2, "cell": [56, 34], "alpha": 252, "radii": [15, 10, 6], "shadow": ["mist.hi", 250, [3, 5]]}
+  ],
+  "cloud_colours": ["paper.white", "paper.cream", "earth.1", "mist.hi", "mist.mid"],
+  "atlas": "world/fog_clouds.png",
+  "edge_lump_r": [3, 12],
+  "edge_alpha": 252,
+  "ground_shadow": ["ink.0", 52, [3, 5]],
+  "night_tint_strength": 0.8,
+  "reveal_radius_m": {"walk": 48, "run": 48, "cycle": 40}
+ }
+}
