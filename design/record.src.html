@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>City on a record</title>
+<meta name="claude:search" content="An interactive 3D design prototype for a walking app. Downtown Vancouver sits as a voxel, pixel-art city on a glowing frosted-glass turntable against black. Places not walked yet are frosted glass; as the needle plays a walk, they turn into full-colour pixels and real local stories appear. Three knobs control the walk, the light and the view.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:#e9f3f6;font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#gl:active{cursor:grabbing}
+header::before,footer::before{content:'';position:absolute;z-index:-1;left:0;right:0;height:190px;opacity:var(--scrim,0);transition:opacity .5s}header::before{top:0;background:linear-gradient(#000d,#0000)}footer::before{bottom:0;background:linear-gradient(#0000,#000e)}
+header{position:fixed;left:0;right:0;top:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+h1{margin:0;font:600 26px/1.05 'Pixelify Sans',monospace}
+header p{margin:5px 0 0;font-size:14px;color:#a9bfc8;max-width:30ch}
+.pct{text-align:right;font:600 26px/1.05 'Pixelify Sans',monospace;white-space:nowrap}
+.pct small{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#a9bfc8;margin-top:5px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 16px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+#card{width:min(430px,100%);background:#dff0f5;color:#16232b;border-radius:18px;padding:15px 18px 14px;pointer-events:auto;box-shadow:0 0 50px #9fdcf055}
+#card[hidden]{display:none}
+#card h2{margin:0 0 4px;font:600 21px/1.1 'Pixelify Sans',monospace}
+#card p{margin:0;font-size:15px}
+#card a{color:#17506b;font-size:14px;display:inline-block;padding:6px 0 0}
+.panel{display:flex;gap:6px;padding:9px 16px 10px;border-radius:44px;background:linear-gradient(#191b1e,#0c0d0f);border:1px solid #34383d;box-shadow:inset 0 2px 6px #000,0 1px 0 #ffffff14;pointer-events:auto}
+.knob{background:none;border:0;color:inherit;font:500 13px/1.2 Figtree,sans-serif;width:96px;padding:4px 0;cursor:pointer;border-radius:16px;display:grid;justify-items:center;gap:6px}
+.knob:focus-visible,#gl:focus-visible{outline:2px solid #9fe0f5}
+.knob i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#4a4e54,#1d1f22 62%,#101113);box-shadow:0 5px 9px #000,inset 0 1px 0 #ffffff30;position:relative;transform:rotate(var(--a));transition:transform .25s}
+.knob i::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#cfeffa}
+.knob span{color:#a9bfc8}.knob b{font-weight:600;color:#fff}
+small.src{font-size:13px;color:#7f939c;pointer-events:auto;text-align:center}small.src a{color:inherit}
+#msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#a9bfc8;pointer-events:none}
+@media(max-width:420px){.knob{width:88px}h1,.pct{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.knob i{transition:none}}
+</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="A glowing glass record with downtown Vancouver on it. Drag or use the arrow keys to look around."></canvas>
+<div id="msg">Setting the needle down…</div>
+<header><div><h1>Fogowar</h1><p>Glass is where you haven't been. Walking turns it into city.</p></div><div class="pct"><span id="pct">0%</span><small id="found">0 of 4 stories</small></div></header>
+<footer>
+<div id="card" role="status" hidden><h2></h2><p></p><a target="_blank" rel="noopener">Read the source</a></div>
+<div class="panel" role="group" aria-label="Controls">
+<button class="knob" id="kw"><i></i><div><span>Walk</span> <b></b></div></button>
+<button class="knob" id="kl"><i></i><div><span>Light</span> <b></b></div></button>
+<button class="knob" id="kv"><i></i><div><span>View</span> <b></b></div></button>
+</div>
+<small class="src">Design prototype with a sample walk. Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, building heights from City of Vancouver open data</small>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const D=/*DATA*/null;
+const S={
+clock:["The antique that's from 1977","Gastown's steam clock looks Victorian. Raymond Saunders built it in 1977 to cover a sidewalk steam vent, and electric motors help run it.","https://www.cbc.ca/news/canada/british-columbia/gastown-steam-clock-creator-dies-1.7393215"],
+fire:["The whole city burned here","On 13 June 1886 a land-clearing fire got loose and flattened Vancouver, two months after it became a city. Only a handful of buildings survived.","https://thecanadianencyclopedia.ca/en/article/gastown"],
+kee:["Built on the leftover six feet","The city took 24 of Chang Toy's 30 feet to widen the street. He put up a building on what was left. It's still the narrowest commercial building in the world.","https://newsinteractives.cbc.ca/longform/sam-kee-building-legacy-chow-family"],
+houdini:["Houdini hung upside down here","On 1 March 1923, police strapped him into a straitjacket outside the old Vancouver Sun offices. He was out in 3 minutes 39 seconds.","https://vancouversun.com/news/day-history-1923-harry-houdini-defies-death-outside-the-vancouver-sun"]};
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load=s=>new Promise((r,x)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=D.N;const g=c.getContext('2d');g.drawImage(i,0,0);r(g.getImageData(0,0,D.N,D.N).data)};i.onerror=x;i.src=s});
+const start=async()=>{
+const [col,ht]=await Promise.all([load(D.col),load(D.ht)]);
+const N=D.N,U=2/N,HS=U/D.cell*1.45,cv=$('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0,1);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.02,30);
+// how much of the city has been walked
+const rv=new Uint8Array(N*N),tex=new THREE.DataTexture(rv,N,N,THREE.LuminanceFormat);tex.unpackAlignment=1;tex.magFilter=tex.minFilter=THREE.NearestFilter;
+const solid=new Uint8Array(N*N);let total=0,seen=0;
+for(let i=0;i<N*N;i++)if(ht[i*4]){solid[i]=1;total++}
+const stamp=(x,y,r)=>{for(let j=Math.floor(y-r-2);j<=y+r+2;j++)for(let i=Math.floor(x-r-2);i<=x+r+2;i++){if(i<0||j<0||i>=N||j>=N)continue;
+ const n=Math.sin(i*12.9+j*78.2)*43758.5,d=Math.hypot(i+.5-x,j+.5-y)+(n-Math.floor(n))*2.4,v=Math.max(0,Math.min(255,(r+1.6-d)*170)),k=j*N+i;
+ if(v>rv[k]){if(solid[k]&&rv[k]<128&&v>=128)seen++;rv[k]=v;tex.needsUpdate=true}}};
+const LIGHT={Day:[[.62,.86,.95],[1,.97,.9],0],Dusk:[[.98,.66,.72],[1,.8,.66],.35],Night:[[.36,.5,.98],[.34,.4,.72],1]};
+const u={rv:{value:tex},glow:{value:new THREE.Vector3(...LIGHT.Day[0])},sun:{value:new THREE.Vector3(...LIGHT.Day[1])},night:{value:0},t:{value:0},tip:{value:new THREE.Vector2()}};
+const platter=new THREE.Group();sc.add(platter);
+// city: one box per 14 m cell
+const box=new THREE.BoxBufferGeometry(1,1,1);box.translate(0,.5,0);
+const geo=new THREE.InstancedBufferGeometry();geo.index=box.index;geo.setAttribute('position',box.attributes.position);geo.setAttribute('normal',box.attributes.normal);
+const a=[],c=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=(j*N+i)*4;if(!ht[k])continue;a.push(i,j,ht[k+1]*HS,ht[k]/60);c.push(col[k]/255,col[k+1]/255,col[k+2]/255)}
+geo.setAttribute('a',new THREE.InstancedBufferAttribute(new Float32Array(a),4));geo.setAttribute('c',new THREE.InstancedBufferAttribute(new Float32Array(c),3));geo.instanceCount=a.length/4;
+const TOP=.13;
+const city=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:u,vertexShader:`
+attribute vec4 a;attribute vec3 c;uniform sampler2D rv;uniform float t;varying vec3 vc,vn,vl;varying float vr,vk,vh;varying vec2 id;
+void main(){vr=texture2D(rv,(a.xy+.5)/${N}.).r;vk=a.w;vc=c;id=a.xy;vn=normalize(mat3(modelMatrix)*normal);
+float h=a.z*mix(a.w>2.5?.35:.8,1.,vr)*(1.+.35*sin(vr*3.14159));vh=h;vl=vec3(position.x+.5,position.y*h,position.z+.5);
+vec3 p=vec3((a.x+position.x+.5)*${U}-1.,position.y*h,(a.y+position.z+.5)*${U}-1.);
+gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`
+uniform vec3 glow,sun;uniform float night;uniform vec2 tip;varying vec3 vc,vn,vl;varying float vr,vk,vh;varying vec2 id;
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+void main(){float up=step(.5,vn.y),lit=up>.5?1.:(.52+.3*max(0.,-vn.x)+.16*max(0.,vn.z));
+vec3 col=vc*mix(vec3(.62,.56,.86),vec3(1.),lit)*lit*sun*1.08;
+if(vk>1.5&&vk<2.5&&up<.5&&vh>.02){float f=floor(vl.y/.0062);float on=step(.45,fract(vl.y/.0062))*step(hs(id+f*3.1),mix(.35,.6,night));
+col=mix(col,mix(col*1.25,vec3(1.,.82,.5),night*.9+.1),on);}
+col+=glow*.16*(1.-up)*exp(-vl.y*40.);
+float e=exp(-vl.y*16.);vec3 g=mix(glow*.6,mix(glow,vec3(1.),.75)*1.08,e);g=up>.5?mix(glow*.8,vec3(1.),.16+.16*hs(id)+min(.25,vh*1.6)):g*(.74+.3*lit);g*=1.-night*.28;
+g+=glow*.25*pow(1.-abs(vn.z),3.)*(1.-up);
+float edge=smoothstep(.02,.2,vr)*(1.-smoothstep(.5,.95,vr));col=mix(g,col,smoothstep(.3,.7,vr))+vec3(1.,.9,.75)*edge*.16;
+float d=distance(id+.5,tip);col+=vec3(1.,.8,.5)*.35*exp(-d*d*.06);
+gl_FragColor=vec4(col,1.);}`}));city.frustumCulled=false;city.position.y=TOP;platter.add(city);
+// frosted glass: rounded slabs lit from inside
+const slab=(r,y,h,b,mode)=>{const p=[new THREE.Vector2(.001,y)];for(let i=0;i<=10;i++){const t=-Math.PI/2+i/10*Math.PI/2;p.push(new THREE.Vector2(r-b+Math.cos(t)*b,y+b+Math.sin(t)*b))}
+for(let i=0;i<=10;i++){const t=i/10*Math.PI/2;p.push(new THREE.Vector2(r-b+Math.cos(t)*b,y+h-b+Math.sin(t)*b))}p.push(new THREE.Vector2(.001,y+h));
+return new THREE.Mesh(new THREE.LatheBufferGeometry(p,160),new THREE.ShaderMaterial({uniforms:u,side:2,defines:{MODE:mode},vertexShader:`varying vec3 p,n;varying vec3 w;void main(){p=position;n=normalize(normalMatrix*normal);w=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform sampler2D rv;uniform vec3 glow;uniform float night,t;varying vec3 p,n,w;
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+void main(){float r=length(p.xz),y=(p.y-(${y.toFixed(3)}))/${h.toFixed(3)};vec3 hot=mix(glow,vec3(1.),.72),deep=glow*vec3(.3,.46,.52);vec3 c;
+if(y>.985){
+#if MODE==1
+c=mix(glow*vec3(.2,.38,.46),glow*.8,smoothstep(.05,1.,r));vec2 id=floor((p.xz+1.)*${N/2}.);float v=texture2D(rv,(id+.5)/${N}.).r;
+float s=hs(id+floor(t*1.5+hs(id)*9.));vec3 sea=mix(vec3(.17,.2,.41),vec3(.25,.31,.55),step(.72,hs(floor(id/3.))))*(1.-night*.45)+step(.988,s)*vec3(.35,.4,.5);
+c=mix(c,sea,smoothstep(.3,.7,v));
+#else
+c=mix(glow*1.02,glow*.62,smoothstep(.98,1.3,r));c+=hot*.5*exp(-max(0.,r-1.)*26.);
+#endif
+}else{float k=exp(-pow((y-.42)*2.7,2.));c=mix(glow*.55,hot,k);c*=.62+.38*smoothstep(0.,.55,abs(n.z));}
+c+=(hs(gl_FragCoord.xy)-.5)*.018;gl_FragColor=vec4(c,1.);}`}))};
+platter.add(slab(1.36,-.2,.255,.07,0));platter.add(slab(1.005,.055,.075,.02,1));
+// plinth
+const lathe=(pts,m)=>new THREE.Mesh(new THREE.LatheBufferGeometry(pts.map(p=>new THREE.Vector2(...p)),160),m);
+const kd=(dark,sh,ex)=>new THREE.ShaderMaterial({uniforms:{glow:u.glow},side:2,vertexShader:`varying vec3 n,p,o;void main(){o=position;n=normalize(normalMatrix*normal);p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform vec3 glow;varying vec3 n,p,o;void main(){vec3 N=normalize(n);if(dot(N,p)>0.)N=-N;vec3 v=normalize(-p);float d=max(0.,dot(N,normalize(vec3(-.4,.9,.35)))),f=pow(1.-max(0.,dot(N,v)),3.),s=pow(max(0.,dot(reflect(-v,N),normalize(vec3(-.3,.75,.55)))),${sh});
+vec3 c=vec3(${dark})*(.35+d)+s*.55+glow*f*.12;${ex||''}gl_FragColor=vec4(c,1.);}`});
+sc.add(lathe([[1.0,-.2],[1.28,-.235],[1.37,-.262],[1.38,-.285]],kd('.36,.41,.45','14.','c+=glow*.75*exp(-(1.38-length(o.xz))*7.)*0.+glow*.62*smoothstep(1.38,1.12,length(o.xz));')));
+sc.add(lathe([[1.38,-.285],[1.385,-.5],[1.36,-.54]],kd('.055,.058,.064','30.','float q=atan(o.x,o.z)*190.,z=o.y*170.;c*=.72+.5*step(.5,fract((q+floor(z))*.5))*step(.25,fract(z));c+=glow*.1*smoothstep(-.42,-.285,o.y);')));
+sc.add(lathe([[1.36,-.54],[1.2,-.6],[.9,-.66],[.001,-.66]],kd('.035,.037,.04','20.')));
+// tonearm: the needle sits where the walker is, like a real record
+const metal=kd('.07,.075,.085','18.'),steel=kd('.42,.44,.47','26.');
+const PV=new THREE.Vector3(1.2,.0,-.62),DP=Math.hypot(PV.x,PV.z),L=1.3,arm=new THREE.Group();arm.position.copy(PV);sc.add(arm);const mark=new THREE.Group();mark.position.copy(PV);sc.add(mark);
+const cyl=(r,r2,h,m)=>new THREE.Mesh(new THREE.CylinderBufferGeometry(r,r2,h,28),m);
+const post=cyl(.085,.1,.2,metal);post.position.set(PV.x,.12,PV.z);sc.add(post);const cap=cyl(.05,.05,.24,steel);cap.position.set(PV.x,.2,PV.z);sc.add(cap);
+const AY=.4,tube=cyl(.017,.017,L-.1,metal);tube.rotation.z=Math.PI/2;tube.position.set((L-.1)/2,AY,0);arm.add(tube);
+const wt=cyl(.07,.07,.13,metal);wt.rotation.z=Math.PI/2;wt.position.set(-.14,AY,0);arm.add(wt);const wr=cyl(.071,.071,.012,steel);wr.rotation.z=Math.PI/2;wr.position.set(-.09,AY,0);arm.add(wr);
+const hub=cyl(.06,.06,.13,metal);hub.position.set(0,AY-.02,0);arm.add(hub);
+const head=new THREE.Mesh(new THREE.BoxBufferGeometry(.17,.035,.075),metal);head.position.set(L-.05,AY-.005,0);arm.add(head);
+for(const z of[-.02,.02]){const b=cyl(.008,.008,.02,steel);b.position.set(L-.07,AY+.02,z);arm.add(b)}
+const cart=new THREE.Mesh(new THREE.BoxBufferGeometry(.08,.05,.055),metal);cart.position.set(L-.02,AY-.045,0);arm.add(cart);
+const beam=new THREE.Mesh(new THREE.CylinderBufferGeometry(.0035,.0035,AY-.07-TOP,8),new THREE.MeshBasicMaterial({color:0xffd9a0}));beam.position.set(L,(AY-.07+TOP)/2,0);mark.add(beam);
+const lamp=new THREE.Mesh(new THREE.OctahedronBufferGeometry(.014),new THREE.MeshBasicMaterial({color:0xffe9c4}));lamp.position.set(L,TOP+.03,0);mark.add(lamp);
+// story pins
+const pins=D.ev.map(e=>{const m=new THREE.Mesh(new THREE.OctahedronBufferGeometry(.022),new THREE.MeshBasicMaterial({color:0xffffff}));m.position.set(e[2]*U-1,TOP+.13,e[3]*U-1);platter.add(m);return m});
+// smooth the walk
+const raw=[];for(let i=0;i<D.path.length;i+=2)raw.push([D.path[i]+.5,D.path[i+1]+.5]);
+const P=raw.map((_,i)=>{let x=0,y=0,n=0;for(let k=-3;k<=3;k++){const q=raw[i+k];if(q){x+=q[0];y+=q[1];n++}}return[x/n,y/n]});
+const HEAD=70;let pos=HEAD,done=0;
+const at=s=>{const i=Math.min(P.length-2,Math.floor(s)),f=s-i;return[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]};
+const show=e=>{const [h,t,l]=S[e],k=$('card');k.children[0].textContent=h;k.children[1].textContent=t;k.children[2].href=l;k.hidden=false;cardT=performance.now()};let cardT=0;
+const hud=()=>{$('pct').textContent=(seen/total*100).toFixed(1)+'%';$('found').textContent=done+' of '+D.ev.length+' stories'};
+const reset=()=>{rv.fill(0);seen=0;done=0;pos=HEAD;for(let i=0;i<=HEAD;i++)stamp(...P[i],9);for(let i=318;i<P.length;i++)stamp(...P[i],11);pins.forEach(p=>p.material.color.set(0xffffff));$('card').hidden=true;tex.needsUpdate=true;hud()};
+// knobs
+const K={kw:['Off','33','45'],kl:['Day','Dusk','Night'],kv:['Record','Street']},st={kw:still?0:1,kl:0,kv:0};
+const paint=k=>{const b=$(k),v=st[k];b.querySelector('b').textContent=K[k][v];b.querySelector('i').style.setProperty('--a',(K[k].length==3?[-60,0,60]:[-45,45])[v]+'deg')};
+for(const k in K){paint(k);$(k).onclick=()=>{st[k]=(st[k]+1)%K[k].length;document.body.style.setProperty('--scrim',st.kv?1:0);if(k=='kw'&&st.kw&&pos>=P.length-2)reset();paint(k)}}
+// look around
+let az=-.18,el=innerWidth<innerHeight?.98:.66,drag=null;const lim=()=>{el=Math.max(.2,Math.min(1.35,el))};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.006;el+=(e.clientY-drag[1])*.005;lim();drag=[e.clientX,e.clientY]};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onkeydown=e=>{const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(m){az+=m[0];el+=m[1];lim();e.preventDefault()}};
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+let last=0,rot=null,z=0;const tgt=new THREE.Vector3(),tip=new THREE.Vector3();
+const step=(dt)=>{
+ if(st.kw&&pos<P.length-1.01){const q=Math.min(P.length-1.01,pos+dt*[0,7,15][st.kw]);for(let s=pos;s<q;s+=.5)stamp(...at(s),8);pos=q;stamp(...at(pos),8);
+  while(done<D.ev.length&&pos>=D.ev[done][1]){pins[done].material.color.set(0xffb648);show(D.ev[done][0]);done++}hud();
+  if(pos>=P.length-1.02){st.kw=0;paint('kw')}}
+ if(!$('card').hidden&&st.kw&&performance.now()-cardT>9000)$('card').hidden=true;
+ const [x,y]=at(pos);u.tip.value.set(x,y);const px=x*U-1,pz=y*U-1,r=Math.max(.06,Math.hypot(px,pz));
+ // arm swing sets the radius, platter turn sets the angle
+ const toC=Math.atan2(-PV.z,-PV.x),A=Math.acos((DP*DP+L*L-r*r)/(2*DP*L)),d=toC-A;arm.rotation.y=mark.rotation.y=-d;arm.position.y=z*.55;beam.scale.set(1-z*.5,1-z*.45,1-z*.5);beam.position.y=TOP+(AY-.07-TOP)/2*(1-z*.45);lamp.scale.setScalar(1-z*.45);tip.set(PV.x+Math.cos(d)*L,TOP,PV.z+Math.sin(d)*L);
+ const want=Math.atan2(pz,px)-Math.atan2(tip.z,tip.x);if(rot===null)rot=want;let e=want-rot;e=Math.atan2(Math.sin(e),Math.cos(e));rot+=e*Math.min(1,dt*9);platter.rotation.y=rot;
+ const l=LIGHT[K.kl[st.kl]],m=Math.min(1,dt*3);u.glow.value.lerp(new THREE.Vector3(...l[0]),m);u.sun.value.lerp(new THREE.Vector3(...l[1]),m);u.night.value+=(l[2]-u.night.value)*m;
+ if(!still)u.t.value+=dt;z+=((st.kv?1:0)-z)*Math.min(1,dt*2.5);
+ const far=Math.max(5.7,4.75/cam.aspect),dist=far+(1.25*Math.max(1,.8/cam.aspect)-far)*z,E=el+z*.1;
+ tgt.set(tip.x*z,(-.16)*(1-z)+(TOP+.02)*z,tip.z*z);cam.position.set(tgt.x+Math.sin(az)*Math.cos(E)*dist,tgt.y+Math.sin(E)*dist,tgt.z+Math.cos(az)*Math.cos(E)*dist);cam.lookAt(tgt);
+ pins.forEach((p,i)=>{p.rotation.y+=dt*1.5;p.position.y=TOP+.15;p.scale.setScalar(1-z*.62)});arm.visible=true;R.render(sc,cam)};
+reset();$('msg').remove();
+const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;step(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+window.__d={jump:s=>{for(let i=pos;i<s;i++)stamp(...P[Math.floor(i)],8);pos=s;rot=null;hud()},st,paint,view:(a,b)=>{az=a;el=b},settle:()=>{for(let i=0;i<60;i++)step(.05)}};
+};
+start().catch(e=>{$('msg').textContent='This needs 3D graphics (WebGL), which this browser has turned off.';console.error(e)});
+}
+</script></body></html>
