@@ -7,6 +7,7 @@ Make exploring your own city on foot feel like a cozy RPG. The main hook is unco
 
 ## Decisions (from the owner)
 - **Map:** the real city as a 2D pixel-art world, the whole city, not just downtown. No 3D. Not a navigation app.
+- **Map first:** keep it a live map, not a screen of buttons. Movement and life belong on the map.
 - **Movement:** walking, running and cycling clear fog. Driving does not. No drive mode.
 - **Fog:** soft cloud fog with the map faintly visible. One walk uncovers about a block.
 - **Tracking:** the player chooses (press Walk, or record automatically), with privacy respected.
@@ -75,7 +76,7 @@ Use only if relevant. Stars and licences are as shown in the screenshots. Before
 | rive-animator | Art that reacts to touch | 5 | MIT | Maybe: pet and character |
 | skeleton-loading | Loading screens | 0 | MIT | Maybe |
 
-## Growth and launch ideas (owner's Drive folder "17tVize4QsP2VHHK4XVEJ09_WBQ93L2HR", read 2026-12-27)
+## Growth and launch ideas (from the owner's private Drive folder, read 2026-12-27)
 Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Playbook; Indie App Growth & ASO Playbook (100+ X posts, which its author marks as unverified anecdotes, and which has a section on a fog map app); Per-App ASO & Launch Audit Template. Figures in them are not re-checked. Read the originals before relying on any.
 
 **Affects the design**
