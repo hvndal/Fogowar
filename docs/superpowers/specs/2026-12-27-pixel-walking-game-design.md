@@ -102,7 +102,7 @@ Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Pla
 - Age-rating questionnaire and other store deadlines in the docs need checking at launch time.
 
 ## Pricing (owner's update, 2026-12-27)
-Replaces every earlier mention of ads or reward ads, here and in other notes.
+**Parked: the owner will set prices later.** Treat the numbers below as placeholders in designs. **Firm: no ads of any kind.** This replaces every earlier mention of ads or reward ads, here and in other notes.
 
 Owner: about $6 to $7 buys just the base app, bundles go on top, sold the way a cinema prices popcorn, perhaps with a demo first. Confirmed by the owner: a 10 km demo, a $6.99 app, and buying at any time.
 
