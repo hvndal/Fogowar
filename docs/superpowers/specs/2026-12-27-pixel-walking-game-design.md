@@ -42,3 +42,19 @@ Drawing this quality of pixel map on the phone for any city. Test this before an
 
 ## Non-goals
 Navigation, driving, action points, boss fights, habit tracking, inventory, accounts, leaderboards.
+
+## For the next session (owner's note, 2026-12-27: do not start until asked)
+- **Scope then:** design of the app only, not the build. The owner plans to start next month and will give more instructions.
+- **How:** run it in Ultracode (the owner turns it on or asks for it).
+- **Tools wanted:** Figma, Lottie animations, micro-interactions, sounds, full UI and UX.
+- **Markets:** Canada, the US and Japan first.
+- **Languages:** English, Japanese, Spanish, Portuguese and French only for now. Localize per region, so US English and Canadian English are separate.
+- **To ask:** which Spanish, Portuguese and French regions; the app name.
+
+## Design plan (not started)
+1. Settle the name, the language regions and the art style guide.
+2. Map out every screen and the path between them: first open, character and pet, map, walk, story, quest, campfires, recap picture, Pro and item sets, settings and privacy.
+3. Design the screens in Figma as a shared set of pixel components, with room for longer translated text and Japanese fonts.
+4. Design motion (Lottie or pixel sprite sheets, whichever suits each moment), sounds and vibration.
+5. Write the text per language region and have native speakers check it.
+6. Build a clickable prototype and test it with a few people.
