@@ -14,6 +14,7 @@ Make exploring your own city on foot feel like a cozy RPG. The main hook is unco
 - **To find:** true local stories, and food and local spots.
 - **Goals:** a weekly quest.
 - **My places:** private pins for home, café and memories.
+- **Campfires (fast travel):** the places visited most become campfires automatically. Tapping one jumps the map there. Worked out on the phone only; the player can rename or remove them.
 - **Social:** solo only. No accounts.
 - **Sharing:** a picture of the explored map.
 - **World:** day and night, seasons, live weather.
