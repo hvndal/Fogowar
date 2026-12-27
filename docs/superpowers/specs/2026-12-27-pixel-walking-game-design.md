@@ -74,3 +74,28 @@ Use only if relevant. Stars and licences are as shown in the screenshots. Before
 | detail.design skill | Small finishing details | 70 | None stated | Ideas only unless licensed |
 | rive-animator | Art that reacts to touch | 5 | MIT | Maybe: pet and character |
 | skeleton-loading | Loading screens | 0 | MIT | Maybe |
+
+## Growth and launch ideas (owner's Drive folder "17tVize4QsP2VHHK4XVEJ09_WBQ93L2HR", read 2026-12-27)
+Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Playbook; Indie App Growth & ASO Playbook (100+ X posts, which its author marks as unverified anecdotes, and which has a section on a fog map app); Per-App ASO & Launch Audit Template. Figures in them are not re-checked. Read the originals before relying on any.
+
+**Affects the design**
+- Paywall and every screen localized; re-research search keywords per country instead of translating.
+- No account. Fast first win: show the fog clearing on the player's own street.
+- Shareable outputs: map picture card (chosen), later a yearly recap.
+- Ask for a rating right after a win (first fog reveal, quest done). One doc says never during onboarding, another suggests asking there; follow "after a real win".
+- Manual "Rate the app" button in Settings.
+- Home-screen widget and a Live Activity during a walk (not yet decided).
+- Screenshot 1 shows the result (a partly cleared city with a big percentage); large headlines; real app UI.
+- A monthly seasonal in-app event; custom skins fit this.
+- Submit an App Store featuring nomination well before launch.
+
+**For launch, not design**
+- Title and subtitle as plain search phrases; use extra indexed locales.
+- Custom product pages, small exact-match Apple Ads test, short video clips tested free before paid ads.
+- Review keyword ranks every 3 to 4 weeks.
+
+**Conflicts to settle with the owner**
+- One doc assumes a $3.99 lifetime unlock; the owner chose about $6 plus optional reward ads and extra item sets.
+- The docs favour 20+ store languages; the owner chose English, Japanese, Spanish, Portuguese and French for now. The store listing could cover more languages than the app without changing that, if the owner wants.
+- The docs warn that ads can bring tracking pop-ups; decide on a non-tracking ad setup for reward ads.
+- Age-rating questionnaire and other store deadlines in the docs need checking at launch time.
