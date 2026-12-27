@@ -92,7 +92,7 @@ Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Pla
 
 **For launch, not design**
 - Title and subtitle as plain search phrases; use extra indexed locales.
-- Custom product pages, small exact-match Apple Ads test, short video clips tested free before paid ads.
+- Custom product pages and short video clips, all free. No paid ads.
 - Review keyword ranks every 3 to 4 weeks.
 
 **Conflicts to settle with the owner**
