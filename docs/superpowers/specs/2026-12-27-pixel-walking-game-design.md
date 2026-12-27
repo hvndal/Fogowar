@@ -19,7 +19,7 @@ Make exploring your own city on foot feel like a cozy RPG. The main hook is unco
 - **Social:** solo only. No accounts.
 - **Sharing:** a picture of the explored map.
 - **World:** day and night, seasons, live weather.
-- **Money:** free with optional reward ads. About $6 once removes ads and adds outfits, pets and a starter cosmetic set. More themed sets sold separately. Lower prices in tier 2 and tier 3 countries (30% less, then a further 20% off that).
+- **Money:** no ads of any kind, and no budget for paid advertising. Growth matters more than revenue for now. See "Pricing" below.
 - **Platform:** iPhone only.
 
 ## Proposed by Claude, not yet confirmed
@@ -96,7 +96,24 @@ Docs: iOS ASO Playbook & Gap Tracker; iOS App & Game Growth/Ads/Monetization Pla
 - Review keyword ranks every 3 to 4 weeks.
 
 **Conflicts to settle with the owner**
-- One doc assumes a $3.99 lifetime unlock; the owner chose about $6 plus optional reward ads and extra item sets.
+- One doc assumes a $3.99 lifetime unlock; the owner chose about $6 to $7 with bundles (see Pricing).
 - The docs favour 20+ store languages; the owner chose English, Japanese, Spanish, Portuguese and French for now. The store listing could cover more languages than the app without changing that, if the owner wants.
-- The docs warn that ads can bring tracking pop-ups; decide on a non-tracking ad setup for reward ads.
+- Settled: no ads, so no ad tracking.
 - Age-rating questionnaire and other store deadlines in the docs need checking at launch time.
+
+## Pricing (owner's update, 2026-12-27)
+Replaces every earlier mention of ads or reward ads, here and in other notes.
+
+The owner asked for about $6 to $7, collectible bundles, and the way a cinema prices popcorn. Proposed ladder:
+
+| Offer | US price | What you get |
+|---|---|---|
+| Free | $0 | Whole map, fog, character, pet, stories, quests |
+| One themed set | $2.99 | Outfit, pet look and map theme |
+| Explorer (the "medium popcorn") | $5.99 | Extra outfits, pets and map themes |
+| Big Pack (the "large", highlighted) | $6.99 | Explorer plus the 3 launch sets |
+
+- The middle option sits close to the top price on purpose, so the top one looks like the better deal (the "decoy effect"). It is a tendency, not a law: check the sales split after launch.
+- Sets released later are sold separately, and the Big Pack screen says so.
+- No countdowns, fake "was" prices or pop-ups over the map. Show what is already owned.
+- Keep the earlier regional discounts.
