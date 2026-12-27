@@ -2,6 +2,8 @@
 
 Working title: Fogowar. Look and feel: the "Pixel town walker" prototype (`design/rpg.src.html`), expanded.
 
+The full current design is in `design/v2/`. Where it differs from this note, it is newer.
+
 ## Why
 Make exploring your own city on foot feel like a cozy RPG. The main hook is uncovering new streets.
 

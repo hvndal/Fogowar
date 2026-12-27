@@ -1,0 +1,720 @@
+app.name¦Mosswalk¦Mosswalk¦Mosswalk¦Mosswalk
+common.back¦戻る¦Atrás¦Voltar¦Retour
+common.cancel¦キャンセル¦Cancelar¦Cancelar¦Annuler
+common.close¦閉じる¦Cerrar¦Fechar¦Fermer
+common.continue¦続ける¦Continuar¦Continuar¦Continuer
+common.delete¦削除¦Eliminar¦Excluir¦Supprimer
+common.done¦完了¦Listo¦Pronto¦Terminé
+common.learnMore¦詳しく見る¦Más información¦Saiba mais¦En savoir plus
+common.loading¦読み込み中¦Cargando¦Carregando¦Chargement
+common.off¦オフ¦Desactivado¦Desativado¦Désactivé
+common.ok¦OK¦OK¦OK¦OK
+common.on¦オン¦Activado¦Ativado¦Activé
+common.openSettings¦設定を開く¦Abrir Configuración¦Abrir Ajustes¦Ouvrir Réglages
+common.remove¦外す¦Quitar¦Remover¦Retirer
+common.rename¦名前を変更¦Cambiar nombre¦Renomear¦Renommer
+common.retry¦もう一度¦Reintentar¦Tentar de novo¦Réessayer
+common.save¦保存¦Guardar¦Salvar¦Enregistrer
+common.share¦共有¦Compartir¦Compartilhar¦Partager
+common.undo¦元に戻す¦Deshacer¦Desfazer¦Défaire
+welcome.title¦{appName}¦{appName}¦{appName}¦{appName}
+welcome.tagline¦街を歩けば、\n雲が晴れる。¦Camina por tu ciudad.\nLas nubes se abren.¦Ande pela sua cidade.\nAs nuvens se abrem.¦Marche dans ta ville.\nLes nuages s'écartent.
+welcome.sample.caption¦おためしさんぽ¦Paseo de muestra¦Passeio de exemplo¦Balade d'exemple
+welcome.sample.a11y¦短いおためしさんぽ。探検家と犬が道を歩くと、まわりの雲が晴れて、地元の物語がひらきます。¦Un paseo corto de muestra. Un personaje y un perro bajan por una calle, las nubes se abren a su alrededor y aparece una historia local.¦Um pequeno passeio de exemplo. Um personagem e um cachorro descem uma rua, as nuvens se abrem ao redor e aparece uma história local.¦Courte balade d'exemple. Un personnage et un chien descendent une rue, les nuages s'écartent autour d'eux et un récit du coin s'ouvre.
+welcome.start¦探検家をつくる¦Crear mi personaje¦Criar meu personagem¦Créer mon personnage
+welcome.restore¦バックアップから復元¦Restaurar un respaldo¦Restaurar um backup¦Restaurer une sauvegarde
+welcome.demo¦新しい道は{distance}まで無料。¦Gratis en tus primeros {distance} de calles nuevas.¦Grátis nos primeiros {distance} de ruas novas.¦Tes nouvelles rues sont gratuites jusqu'à {distance}.
+creator.title¦あなたの探検家¦Tu personaje¦Seu personagem¦Ton personnage
+creator.name.label¦名前¦Nombre¦Nome¦Nom
+creator.name.default¦ソラ¦Alex¦Duda¦Sacha
+creator.name.tooLong¦{count}文字以内にしてください。¦Usa {count} caracteres o menos.¦Use até {count} caracteres.¦Utilise {count} caractères ou moins.
+creator.tab.face¦顔¦Cara¦Rosto¦Visage
+creator.tab.hair¦髪¦Pelo¦Cabelo¦Cheveux
+creator.tab.head¦帽子¦Gorros¦Chapéus¦Chapeaux
+creator.tab.clothes¦服¦Ropa¦Roupas¦Vêtements
+creator.tab.extras¦小物¦Extras¦Extras¦Extras
+creator.skin¦肌¦Piel¦Pele¦Peau
+creator.glasses¦めがね¦Lentes¦Óculos¦Lunettes
+creator.hairStyle¦髪型¦Peinado¦Penteado¦Coiffure
+creator.hairColor¦髪の色¦Color de pelo¦Cor do cabelo¦Couleur des cheveux
+creator.hat¦かぶりもの¦En la cabeza¦Na cabeça¦Couvre-chef
+creator.hatColor¦かぶりものの色¦Color del gorro¦Cor do chapéu¦Couleur du couvre-chef
+creator.top¦トップス¦Parte de arriba¦Parte de cima¦Haut
+creator.topColor¦トップスの色¦Color de arriba¦Cor da parte de cima¦Couleur du haut
+creator.pants¦ボトムス¦Parte de abajo¦Parte de baixo¦Bas
+creator.pantsColor¦ボトムスの色¦Color de abajo¦Cor da parte de baixo¦Couleur du bas
+creator.shoes¦くつ¦Zapatos¦Calçados¦Chaussures
+creator.bag¦バッグ¦Bolsa¦Bolsa¦Sac
+creator.bagColor¦バッグの色¦Color de la bolsa¦Cor da bolsa¦Couleur du sac
+creator.none¦なし¦Nada¦Nada¦Aucun
+creator.random¦おまかせ¦Sorpréndeme¦Me surpreenda¦Surprends-moi
+creator.next¦次へ：ペット¦Sigue: tu mascota¦Próximo: seu pet¦Suite : ton compagnon
+creator.lockedTag¦{set}セット¦Set {set}¦Conjunto {set}¦Collection {set}
+creator.option.a11y¦{category}、{option}¦{category}, {option}¦{category}, {option}¦{category}, {option}
+creator.face¦顔のタイプ¦Tipo de cara¦Tipo de rosto¦Style de visage
+creator.details¦ディテール¦Detalles¦Detalhes¦Détails
+creator.shoesColor¦くつの色¦Color de zapatos¦Cor do calçado¦Couleur des chaussures
+creator.mobility¦移動のしかた¦Cómo te mueves¦Como você se move¦Déplacement
+creator.lockedQuestTag¦クエスト報酬¦Premio de misión¦Prêmio de missão¦Récompense de quête
+face.round¦きほん¦Clásica¦Clássico¦Classique
+face.happy¦にこにこ¦Risueña¦Sorridente¦Souriant
+face.calm¦おだやか¦Tranqui¦Calmo¦Serein
+face.bright¦きらきら¦Chispa¦Brilhante¦Pétillant
+face.wink¦ウインク¦Guiño¦Piscadinha¦Clin d'œil
+face.lashes¦まつげ¦Pestañas¦Cílios¦Grands cils
+face.focus¦きりっと¦Decidida¦Determinado¦Déterminé
+hair.buzz¦バズカット¦Rapado¦Raspado¦Rasé
+hair.short¦ショート¦Corto de lado¦Curto de lado¦Court balayé
+hair.bob¦ボブ¦Bob¦Chanel¦Carré
+hair.long¦ロング¦Largo¦Longo¦Longs
+hair.ponytail¦ポニーテール¦Cola de caballo¦Rabo de cavalo¦Queue de cheval
+hair.bun¦おだんご¦Chongo¦Coque¦Chignon haut
+hair.curls¦くるくる¦Rizos¦Cachos¦Boucles
+hair.afro¦アフロ¦Afro¦Black power¦Afro
+hair.puffs¦ツインおだんご¦Dos pompones¦Dois puffs¦Deux puffs
+hair.braids¦ツイン三つ編み¦Dos trenzas¦Duas tranças¦Deux tresses
+hair.locs¦ドレッド¦Locs¦Locs¦Locs
+hair.spiky¦ツンツン¦En picos¦Arrepiado¦En pics
+head.cap¦キャップ¦Gorra¦Boné¦Casquette
+head.beanie¦ニット帽¦Gorro¦Gorro¦Tuque
+head.bucket¦バケットハット¦Gorro de pescador¦Chapéu bucket¦Bob
+head.straw¦麦わら帽子¦Sombrero de paja¦Chapéu de palha¦Chapeau de paille
+head.headphones¦ヘッドホン¦Audífonos¦Fones de ouvido¦Casque d'écoute
+head.flower¦花のヘアピン¦Pasador de flor¦Presilha de flor¦Barrette fleurie
+head.flowercrown¦花かんむり¦Corona de flores¦Coroa de flores¦Couronne de fleurs
+head.crown¦探検かんむり¦Corona de exploración¦Coroa de exploração¦Couronne d'exploration
+head.headscarf¦ヘッドスカーフ¦Pañoleta¦Lenço¦Foulard
+head.turban¦ターバン¦Turbante¦Turbante¦Turban
+head.rainhat¦レインハット¦Gorro de lluvia¦Chapéu de chuva¦Suroît
+head.ranger¦トレイルハット¦Sombrero de excursión¦Chapéu de trilha¦Chapeau de rando
+head.starbeanie¦星のニット帽¦Gorro de estrellas¦Gorro de estrelas¦Tuque étoilée
+top.tee¦Tシャツ¦Playera¦Camiseta¦T-shirt
+top.stripe¦ボーダーTシャツ¦Playera de rayas¦Camiseta listrada¦T-shirt rayé
+top.hoodie¦パーカー¦Sudadera¦Moletom¦Kangourou
+top.jacket¦はおりジャケット¦Chamarra abierta¦Jaqueta aberta¦Coupe-vent ouvert
+top.puffer¦ダウンジャケット¦Chamarra acolchada¦Jaqueta puffer¦Doudoune
+top.flannel¦ネルシャツ¦Camisa de franela¦Camisa de flanela¦Chemise à carreaux
+top.sweater¦ニットセーター¦Suéter tejido¦Suéter de tricô¦Chandail en tricot
+top.tank¦タンクトップ¦Playera sin mangas¦Regata¦Camisole
+top.jersey¦ユニフォーム¦Jersey¦Camisa de time¦Chandail sport
+top.dress¦チュニックワンピ¦Vestido túnica¦Vestido túnica¦Robe tunique
+top.raincoat¦レインコート¦Impermeable¦Capa de chuva¦Imperméable
+top.trailvest¦トレイルベスト¦Chaleco de excursión¦Colete de trilha¦Veste de rando
+top.starjacket¦星のジャケット¦Chamarra de estrellas¦Jaqueta estrelada¦Blouson étoilé
+pants.jeans¦ジーンズ¦Jeans¦Calça jeans¦Jeans
+pants.shorts¦ショートパンツ¦Shorts¦Shorts¦Short
+pants.joggers¦ジョガーパンツ¦Pants deportivos¦Calça jogger¦Pantalon de jogging
+pants.cargo¦カーゴパンツ¦Pantalón cargo¦Calça cargo¦Pantalon cargo
+pants.skirt¦プリーツスカート¦Falda plisada¦Saia plissada¦Jupe plissée
+pants.maxi¦ロングスカート¦Falda larga¦Saia longa¦Jupe longue
+pants.overalls¦オーバーオール¦Overol¦Jardineira¦Salopette
+shoes.sneaker¦スニーカー¦Tenis¦Tênis¦Espadrilles
+shoes.hightop¦ハイカット¦Tenis de bota¦Tênis cano alto¦Espadrilles montantes
+shoes.boot¦ブーツ¦Botas¦Botas¦Bottes
+shoes.hiker¦登山ブーツ¦Botas de montaña¦Botas de trilha¦Bottes de rando
+shoes.sandal¦サンダル¦Sandalias¦Sandálias¦Sandales
+shoes.glowkicks¦光るスニーカー¦Tenis luminosos¦Tênis luminosos¦Espadrilles lumineuses
+shoes.wellies¦長ぐつ¦Botas de lluvia¦Galochas¦Bottes de pluie
+bag.backpack¦リュック¦Mochila¦Mochila¦Sac à dos
+bag.satchel¦ショルダーかばん¦Bandolera¦Bolsa carteiro¦Sacoche
+bag.tote¦トート¦Bolsa tote¦Ecobag¦Fourre-tout
+bag.bumbag¦ウエストポーチ¦Cangurera¦Pochete¦Sac banane
+bag.expedition¦探検リュック¦Mochila de expedición¦Mochila de expedição¦Sac d'expédition
+bag.lantern¦ランタンリュック¦Mochila con farol¦Mochila com lampião¦Sac à lanterne
+acc.glasses¦丸めがね¦Lentes redondos¦Óculos redondos¦Lunettes rondes
+acc.specs¦サーモントめがね¦Lentes retro¦Óculos retrô¦Lunettes rétro
+acc.shades¦サングラス¦Lentes de sol¦Óculos de sol¦Lunettes fumées
+acc.freckles¦そばかす¦Pecas¦Sardas¦Taches de rousseur
+acc.beard¦あごひげ¦Barba¦Barba¦Barbe
+acc.moustache¦口ひげ¦Bigote¦Bigode¦Moustache
+acc.earrings¦ピアス¦Aretes¦Brincos¦Boucles d'oreilles
+acc.hearingaid¦補聴器¦Aparato auditivo¦Aparelho auditivo¦Appareil auditif
+mobility.chair¦車いす¦Silla de ruedas¦Cadeira de rodas¦Fauteuil roulant
+mobility.cane¦白杖¦Bastón blanco¦Bengala branca¦Canne blanche
+color.porcelain¦ポーセリン¦Porcelana¦Porcelana¦Porcelaine
+color.honey¦ハニー¦Miel¦Mel¦Miel
+color.amber¦アンバー¦Ámbar¦Âmbar¦Ambre
+color.umber¦ブラウン¦Nogal¦Castanha¦Terre d'ombre
+color.deep¦ディープ¦Ébano¦Ébano¦Ébène
+color.ink¦すみ色¦Tinta¦Nanquim¦Encre
+color.auburn¦赤茶¦Caoba¦Acaju¦Auburn
+color.blonde¦ブロンド¦Rubio¦Loiro¦Blond
+color.ginger¦ジンジャー¦Pelirrojo¦Ruivo¦Roux
+color.berry¦ベリー¦Frambuesa¦Amora¦Framboise
+color.violet¦バイオレット¦Violeta¦Violeta¦Violet
+color.lagoon¦ラグーン¦Laguna¦Lagoa¦Lagon
+color.silver¦シルバー¦Plateado¦Prata¦Argent
+color.tomato¦トマト¦Tomate¦Tomate¦Tomate
+color.sky¦スカイ¦Cielo¦Céu¦Ciel
+color.mint¦ミント¦Menta¦Menta¦Menthe
+color.sun¦おひさま¦Sol¦Sol¦Soleil
+color.rose¦ローズ¦Rosa¦Rosa¦Rose
+color.grape¦グレープ¦Uva¦Uva¦Raisin
+color.snow¦スノー¦Nieve¦Neve¦Neige
+color.navy¦ネイビー¦Azul marino¦Marinho¦Marine
+color.denim¦デニム¦Mezclilla¦Índigo¦Denim
+color.plum¦プラム¦Ciruela¦Ameixa¦Prune
+color.khaki¦カーキ¦Caqui¦Cáqui¦Kaki
+color.pine¦深緑¦Pino¦Pinho¦Sapin
+color.brick¦レンガ¦Ladrillo¦Tijolo¦Brique
+color.leather¦レザー¦Cuero¦Couro¦Cuir
+color.cocoa¦ココア¦Cacao¦Cacau¦Cacao
+color.cream¦クリーム¦Crema¦Creme¦Crème
+color.slate¦スレート¦Pizarra¦Ardósia¦Ardoise
+pet.title¦だれと歩く？¦¿Quién camina contigo?¦Quem vai caminhar com você?¦Qui marche avec toi?
+pet.coat¦毛の色¦Pelaje¦Pelagem¦Pelage
+pet.name.label¦ペットの名前¦Nombre de tu mascota¦Nome do pet¦Nom du compagnon
+pet.name.default¦ピコ¦Pico¦Pico¦Pico
+pet.next¦近所を見てみる¦Muéstrame mi calle¦Mostrar minha rua¦Voir ma rue
+pet.a11y¦{petName}、あなたの{species}¦{petName}, tu mascota: {species}¦{petName}, seu pet: {species}¦{petName}, ton compagnon : {species}
+pet.species.dog¦イヌ¦Perro¦Cachorro¦Chien
+pet.species.cat¦ネコ¦Gato¦Gato¦Chat
+pet.species.raccoon¦アライグマ¦Mapache¦Guaxinim¦Raton laveur
+pet.sniffing.a11y¦{petName}が{direction}のほうをくんくんしています。¦{petName} está olfateando algo {direction}.¦{petName} está farejando algo {direction}.¦{petName} flaire quelque chose {direction}.
+location.title¦いまいる場所の地図を表示¦Muestra el mapa donde estás¦Mostrar o mapa onde você está¦Voir la carte là où tu es
+location.body¦{appName}は位置情報を使って、歩いたり走ったり自転車に乗ったりした場所の雲を晴らします。さんぽの記録はこのiPhoneに保存されます。¦{appName} usa tu ubicación para despejar las nubes donde caminas, corres o andas en bici. Tus caminatas se guardan en este iPhone.¦{appName} usa sua localização para abrir as nuvens por onde você caminha, corre ou pedala. Suas caminhadas ficam salvas neste iPhone.¦{appName} utilise ta position pour dissiper les nuages là où tu marches, cours ou roules à vélo. Tes balades sont enregistrées sur cet iPhone.
+location.point.use¦アプリを開いている間か、さんぽの記録中に使います¦Se usa con la app abierta o mientras se graba una caminata¦Usada com o app aberto ou enquanto uma caminhada é gravada¦Utilisée quand l'app est ouverte ou qu'une balade s'enregistre
+location.point.account¦アカウントも友だちリストも、現在地の共有もありません。¦Sin cuenta, sin lista de amigos y sin compartir tu ubicación en vivo.¦Sem conta, sem lista de amigos, sem compartilhar sua localização ao vivo.¦Pas de compte, pas de liste d'amis, pas de partage de position en direct.
+location.point.map¦地図の画像は、画面に映る範囲を読み込みます¦Las imágenes del mapa se cargan según la zona en pantalla¦As imagens do mapa carregam conforme a área na tela¦Les images de la carte se chargent pour la zone à l'écran
+location.footnote¦このあとiPhoneが確認します。許可しなくても地図は見られます。¦Ahora tu iPhone te preguntará. Puedes decir que no y aun así mirar el mapa.¦O iPhone vai perguntar em seguida. Você pode dizer não e ainda olhar o mapa.¦Ton iPhone te pose la question ensuite. Tu peux dire non et quand même regarder.
+noLocation.title¦位置情報なしで探検¦Explorando sin ubicación¦Explorando sem localização¦Explorer sans position
+noLocation.body¦地図を見たり、物語を読んだり、ピンを置いたり、きせかえしたりできます。歩いて雲を晴らすには位置情報が必要です。¦Aún puedes mirar el mapa, leer historias, poner pines y vestir a tu personaje. Para despejar nubes al caminar se necesita la ubicación.¦Você ainda pode olhar o mapa, ler histórias, criar marcadores e vestir seu personagem. Para abrir as nuvens caminhando, é preciso a localização.¦Tu peux quand même regarder la carte, lire les récits, poser des repères et habiller ton personnage. Pour dissiper les nuages en marchant, il faut la position.
+noLocation.browse¦地図を見る¦Echar un vistazo¦Dar uma olhada¦Jeter un œil
+noLocation.findCity¦街をさがす¦Buscar tu ciudad¦Encontrar sua cidade¦Trouver ta ville
+noLocation.settings¦位置情報をオンにする¦Activar ubicación¦Ativar localização¦Activer la position
+city.title¦街をさがす¦Busca tu ciudad¦Encontre sua cidade¦Trouve ta ville
+city.placeholder¦街の名前¦Nombre de la ciudad¦Nome da cidade¦Nom de la ville
+city.launch¦物語のある街¦Ciudades con historias¦Cidades com histórias¦Villes avec des récits
+city.elsewhere¦ほかの街でも地図と雲は使えます。物語のかわりに銘板や記念碑が登場します。¦En cualquier otro lugar, el mapa y las nubes funcionan. Las placas y monumentos hacen de historias.¦Em qualquer outro lugar, o mapa e as nuvens funcionam. Placas e memoriais fazem o papel das histórias.¦Partout ailleurs, la carte et les nuages fonctionnent. Les plaques et monuments remplacent les récits.
+reveal.waiting¦雲の中であなたを探しています¦Buscándote entre las nubes¦Procurando você entre as nuvens¦On te cherche dans les nuages
+reveal.slow¦まだ探しています。外に出るか、窓のそばに行くと見つかりやすいです。¦Seguimos buscando. Ayuda salir o acercarte a una ventana.¦Ainda procurando. Ajuda sair ou chegar perto de uma janela.¦On cherche encore. Sors ou approche-toi d'une fenêtre.
+reveal.title¦見つけた！¦Ahí estás.¦Achei você!¦Te voilà!
+reveal.body¦この一角はもうあなたのもの。残りも待っています。¦Este pedacito ya es tuyo. Lo demás te espera.¦Este pedacinho agora é seu. O resto está esperando.¦Ce coin est à toi. Le reste t'attend.
+reveal.cta¦探検をはじめる¦Empezar a explorar¦Começar a explorar¦Commencer à explorer
+reveal.tip¦「さんぽ」を押したら、iPhoneはポケットへ。歩くうちに雲が晴れます。¦Toca Caminar y guarda el teléfono. Las nubes se despejan mientras avanzas.¦Toque em Caminhar e guarde o celular. As nuvens se abrem enquanto você anda.¦Touche En route, puis range ton téléphone. Les nuages se dissipent pendant que tu avances.
+reveal.a11y¦まわりの雲が晴れました。現在地：{place}。¦Las nubes se abrieron a tu alrededor. Ubicación: {place}.¦As nuvens se abriram ao seu redor. Sua posição: {place}.¦Les nuages se sont dissipés autour de toi. Ta position : {place}.
+reveal.hint¦この道の先に、何かが隠れています。¦Algo se esconde calle abajo.¦Tem algo escondido logo ali na rua.¦Quelque chose se cache un peu plus loin dans la rue.
+home.walk¦さんぽ¦Caminar¦Caminhar¦En route
+home.walk.a11yHint¦ウォーキング、ランニング、自転車の記録を始めます。¦Empieza a grabar una caminata, carrera o vuelta en bici.¦Começa a gravar uma caminhada, corrida ou pedalada.¦Lance l'enregistrement d'une marche, d'une course ou d'une sortie à vélo.
+home.finish¦長押しで終了¦Mantén para terminar¦Segure para terminar¦Maintenir pour terminer
+home.finish.holding¦そのまま…¦No sueltes¦Não solte¦Ne lâche pas
+home.satchel¦かばん¦Morral¦Bolsa¦Besace
+home.recenter¦自分の場所へ¦Volver a mí¦Voltar pra mim¦Revenir à moi
+home.areaPercent¦{area} {percent}¦{area} {percent}¦{area} {percent}¦{area} {percent}
+home.areaPercent.a11y¦{area}、道の{percent}を探検済み。ダブルタップでエリア全体を表示します。¦{area}, {percent} de calles exploradas. Toca dos veces para ver toda la zona.¦{area}, {percent} das ruas exploradas. Toque duas vezes para ver a área toda.¦{area}, {percent} des rues explorées. Touche deux fois pour voir tout le secteur.
+home.auto.on¦オート記録オン¦Automático activado¦Automático ligado¦Mode auto activé
+home.auto.recording¦オート：記録中¦Automático: grabando¦Automático: gravando¦Mode auto : en cours
+home.auto.paused¦オート：一時停止¦Automático en pausa¦Automático pausado¦Mode auto en pause
+home.auto.needsPermission¦オートに許可が必要¦Automático sin permiso¦Automático sem permissão¦Mode auto : accès requis
+home.tip.hold¦地図を長押しすると、場所を残せます。¦Mantén presionado el mapa para guardar un lugar.¦Toque e segure no mapa para guardar um lugar.¦Garde le doigt sur la carte pour retenir un lieu.
+home.tip.pinch¦2本指でつまむと、街がもっと広く見えます。¦Pellizca para alejar y ver más de tu ciudad.¦Junte os dedos na tela para ver mais da cidade.¦Pince la carte pour voir plus de ta ville.
+home.satchel.a11y¦かばん：検索と持ちもの¦Morral: búsqueda y tus cosas¦Bolsa: busca e suas coisas¦Besace : recherche et tes affaires
+home.satchel.tip¦検索と持ちものはこの中。¦Aquí están la búsqueda y tus cosas.¦A busca e suas coisas ficam aqui.¦La recherche et tes affaires sont là-dedans.
+home.recenter.a11y¦自分の場所へ戻る。{petName}があっちで待っています。¦Volver a mí. {petName} te espera por allá.¦Voltar pra mim. {petName} está esperando ali.¦Revenir à moi. {petName} t'attend par là.
+home.areaNew¦{area}・新しい道{distance}¦{area} · nuevo: {distance}¦{area} · novo: {distance}¦{area} · nouveau : {distance}
+home.stats.a11y¦新しい道{newDistance}。{duration}で{distance}移動しました。¦Calles nuevas: {newDistance}. Recorrido: {distance} en {duration}.¦Ruas novas: {newDistance}. Percurso: {distance} em {duration}.¦Nouvelles rues : {newDistance}. Parcouru : {distance} en {duration}.
+walkbar.finding¦現在地を確認中¦Buscándote¦Procurando você¦On te cherche
+walkbar.recording¦記録中¦Grabando¦Gravando¦En cours
+walkbar.resting¦ひと休み中¦Descansando¦Descansando¦Petite pause
+walkbar.notCounting¦カウントなし¦Sin contar¦Sem contar¦Non compté
+walkbar.weak¦GPSが弱め¦Señal débil¦Sinal fraco¦Signal faible
+walkbar.cancel¦長押しでキャンセル¦Mantén para cancelar¦Segure para cancelar¦Maintenir pour annuler
+walkbar.safePocket¦ポケットに入れてOK¦Ya puedes guardarlo¦Pode guardar o celular¦Tu peux le ranger
+walk.tip.safety¦歩くときも自転車でも、前を見てくださいね。¦Ojo al camino, a pie o en bici.¦Olho no caminho, a pé ou de bike.¦Les yeux sur la route, à pied comme à vélo.
+walk.finishDialog.title¦さんぽを終了しますか？¦¿Terminar la caminata?¦Terminar a caminhada?¦Terminer la balade?
+walk.finishDialog.finish¦終了¦Terminar¦Terminar¦Terminer
+walk.finishDialog.keep¦さんぽを続ける¦Seguir caminando¦Continuar caminhando¦Continuer la balade
+walk.stillLooking¦まだ探しています。空が開けた場所だと見つかりやすいです。¦Seguimos buscando. A cielo abierto es más fácil.¦Ainda procurando. Céu aberto ajuda.¦On cherche encore. Un ciel dégagé aide.
+walk.precise.title¦さんぽには正確な位置情報が必要です¦Para caminar se necesita la ubicación precisa¦A caminhada exige Localização Precisa¦La balade demande la position exacte
+walk.precise.body¦「設定」で{appName}の「正確な位置情報」をオンにすると、正しい道の雲が晴れます。¦Activa “Ubicación precisa” para {appName} en Configuración y las nubes se despejarán en la calle correcta.¦Ative a “Localização Precisa” para {appName} em Ajustes e as nuvens vão se abrir na rua certa.¦Active « Position exacte » pour {appName} dans Réglages : les nuages se dissiperont sur la bonne rue.
+auto.row¦さんぽを自動で記録¦Grabar caminatas automáticamente¦Gravar caminhadas automaticamente¦Enregistrer les balades automatiquement
+auto.explain.title¦自動記録¦Grabación automática¦Gravação automática¦Enregistrement automatique
+auto.explain.body¦{appName}が出発に気づいて、ボタンを押さなくても雲を晴らします。このあとiPhoneで、位置情報の「常に」の許可を確認します。歩きはじめの数分は記録できないことがあります。¦{appName} nota cuando sales y despeja las nubes sin que toques nada. Tu iPhone te pedirá permitir la ubicación “Siempre”. Puede perderse los primeros minutos de una caminata.¦{appName} percebe quando você sai e abre as nuvens sem você tocar em nada. O iPhone vai pedir para permitir a localização “Sempre”. Os primeiros minutos de uma caminhada podem ficar de fora.¦{appName} remarque quand tu pars et dissipe les nuages sans bouton. Ton iPhone te demandera d'autoriser la position « Toujours ». Les premières minutes d'une balade peuvent manquer.
+auto.explain.continue¦続ける¦Continuar¦Continuar¦Continuer
+auto.denied.title¦自動記録には「常に」が必要です¦El modo automático necesita “Siempre”¦O modo automático precisa de “Sempre”¦Le mode auto demande « Toujours »
+auto.denied.body¦位置情報は「このAppの使用中」になっています。「さんぽ」ボタンは使えます。自動記録を使うには、「設定」で「常に」を選んでください。¦Tu ubicación está en “Al usar la app”. El botón Caminar sigue funcionando. Para el modo automático, elige “Siempre” en Configuración.¦A localização está em “Durante o Uso do App”. O botão Caminhar continua funcionando. Para o modo automático, escolha “Sempre” em Ajustes.¦La position est réglée sur « Lorsque l'app est active ». Le bouton En route fonctionne toujours. Pour le mode auto, choisis « Toujours » dans Réglages.
+auto.sheet.title¦自動記録¦Grabación automática¦Gravação automática¦Enregistrement automatique
+auto.sheet.watching¦次のさんぽを待っています¦Esperando tu próxima caminata¦Esperando sua próxima caminhada¦En attente de ta prochaine balade
+auto.sheet.recording¦記録しています¦Grabando ahora¦Gravando agora¦Enregistrement en cours
+auto.sheet.paused¦明日まで一時停止中¦En pausa hasta mañana¦Pausado até amanhã¦En pause jusqu'à demain
+auto.sheet.pauseToday¦明日まで一時停止¦Pausar hasta mañana¦Pausar até amanhã¦Pause jusqu'à demain
+auto.sheet.resume¦再開¦Reanudar¦Retomar¦Reprendre
+auto.sheet.walkNow¦今すぐさんぽを始める¦Empezar a caminar ya¦Começar uma caminhada agora¦Partir en balade maintenant
+auto.sheet.turnOff¦自動記録をオフにする¦Desactivar automático¦Desativar o automático¦Désactiver le mode auto
+auto.alerts.title¦記録が止まったらお知らせ¦Avisos si se detiene la grabación¦Alertas se a gravação parar¦Alertes si l'enregistrement s'arrête
+auto.alerts.body¦自動記録が止まったり、許可が外れたりしたときだけお知らせします。¦Solo te avisamos si la grabación automática se detiene o pierde el permiso.¦Só avisamos se a gravação automática parar ou perder a permissão.¦On t'alerte seulement si l'enregistrement automatique s'arrête ou perd son autorisation.
+auto.sheet.finish¦このさんぽを終了¦Terminar esta caminata¦Terminar esta caminhada¦Terminer cette balade
+map.a11y.label¦地図¦Mapa¦Mapa¦Carte
+map.a11y.summary¦現在地：{place}。近くの目印は{count}件。¦Ubicación: {place}. Lugares marcados cerca: {count}.¦Sua posição: {place}. Lugares marcados por perto: {count}.¦Ta position : {place}. Lieux marqués tout près : {count}.
+map.a11y.cleared¦新しい場所の雲が晴れました。¦Nueva zona despejada.¦Nova área revelada.¦Nouveau secteur dégagé.
+map.action.zoomIn¦拡大¦Acercar¦Aproximar¦Zoom avant
+map.action.zoomOut¦縮小¦Alejar¦Afastar¦Zoom arrière
+map.action.addPin¦ここにピンを追加¦Agregar un pin aquí¦Adicionar um marcador aqui¦Ajouter un repère ici
+map.action.describe¦まわりのようすを読み上げる¦Describir lo que me rodea¦Descrever o que está ao redor¦Décrire ce qui m'entoure
+map.action.nearbyList¦近くの一覧を開く¦Abrir la lista de cerca¦Abrir a lista do que está perto¦Ouvrir la liste à proximité
+map.attribution¦OpenFreeMap © OpenMapTiles Data from OpenStreetMap¦OpenFreeMap © OpenMapTiles Data from OpenStreetMap¦OpenFreeMap © OpenMapTiles Data from OpenStreetMap¦OpenFreeMap © OpenMapTiles Data from OpenStreetMap
+map.attribution.a11y¦地図のクレジット。ダブルタップで詳しく表示します。¦Créditos del mapa. Toca dos veces para ver detalles.¦Créditos do mapa. Toque duas vezes para ver detalhes.¦Crédits de la carte. Touche deux fois pour les détails.
+map.fogTip¦ここを歩くと雲が晴れます。¦Camina por aquí para despejarlo.¦Caminhe por aqui para abrir as nuvens.¦Passe par ici pour dégager.
+map.attribution.city¦{attribution} · City of Vancouver¦{attribution} · City of Vancouver¦{attribution} · City of Vancouver¦{attribution} · City of Vancouver
+marker.story¦物語¦Historia¦História¦Récit
+marker.food¦グルメスポット¦Lugar para comer¦Onde comer¦Coin gourmand
+marker.spot¦地元スポット¦Rincón local¦Cantinho local¦Coin du quartier
+marker.quest¦クエストの場所¦Lugar de misión¦Local de missão¦Lieu de quête
+marker.pin¦あなたのピン¦Tu pin¦Seu marcador¦Ton repère
+marker.campfire¦たき火¦Fogata¦Fogueira¦Feu de camp
+marker.a11y¦{name}、{type}、{direction}に{distance}、{state}¦{name}, {type}, {distance} {direction}, {state}¦{name}, {type}, {distance} {direction}, {state}¦{name}, {type}, {distance} {direction}, {state}
+marker.hidden¦かくれた何か¦Algo escondido¦Algo escondido¦Quelque chose de caché
+marker.cluster.a11y_one¦{count}件の場所。ダブルタップで拡大します。¦{count} lugar. Toca dos veces para acercar.¦{count} lugar. Toque duas vezes para aproximar.¦{count} lieu. Touche deux fois pour zoomer.
+marker.cluster.a11y_other¦{count}件の場所。ダブルタップで拡大します。¦{count} lugares. Toca dos veces para acercar.¦{count} lugares. Toque duas vezes para aproximar.¦{count} lieux. Touche deux fois pour zoomer.
+marker.picker.a11y¦ここにはいくつかあります。ひとつ選んでください。¦Hay varias cosas aquí. Elige una.¦Há várias coisas aqui. Escolha uma.¦Il y a plusieurs choses ici. Choisis-en une.
+state.visited¦訪問済み¦ya visitaste¦já visitou¦visité
+state.notVisited¦未訪問¦sin visitar¦ainda sem visita¦pas encore visité
+state.underClouds¦雲の下¦bajo las nubes¦sob as nuvens¦sous les nuages
+state.found¦発見済み¦ya encontraste¦já descobriu¦trouvé
+state.notFound¦未発見¦sin encontrar¦ainda por descobrir¦pas encore trouvé
+state.read¦読了¦ya leíste¦já leu¦lu
+direction.n¦北¦al norte¦ao norte¦au nord
+direction.ne¦北東¦al noreste¦a nordeste¦au nord-est
+direction.e¦東¦al este¦a leste¦à l'est
+direction.se¦南東¦al sureste¦a sudeste¦au sud-est
+direction.s¦南¦al sur¦ao sul¦au sud
+direction.sw¦南西¦al suroeste¦a sudoeste¦au sud-ouest
+direction.w¦西¦al oeste¦a oeste¦à l'ouest
+direction.nw¦北西¦al noroeste¦a noroeste¦au nord-ouest
+distance.fromCenter¦地図の中心から{direction}に{distance}¦A {distance} {direction} del centro del mapa¦A {distance} {direction} do centro do mapa¦À {distance} {direction} du centre de la carte
+a11y.sky.clear¦晴れ¦Despejado¦Céu limpo¦Ciel dégagé
+a11y.sky.cloudy¦くもり¦Nublado¦Nublado¦Nuageux
+a11y.sky.rain¦雨¦Lloviendo¦Chovendo¦Pluie
+a11y.sky.snow¦雪¦Nevando¦Nevando¦Neige
+a11y.time.dawn¦夜明け¦Amanecer¦Amanhecer¦Aube
+a11y.time.day¦昼¦De día¦De dia¦Jour
+a11y.time.dusk¦夕暮れ¦Atardecer¦Entardecer¦Crépuscule
+a11y.time.night¦夜¦Noche¦Noite¦Nuit
+ribbon.locationOff¦位置情報はオフです。地図は引き続き見られます。¦Ubicación desactivada. Aún puedes mirar el mapa.¦Localização desativada. Ainda dá para olhar o mapa.¦Position désactivée. Tu peux quand même regarder.
+ribbon.locationRestricted¦このiPhoneでは位置情報が制限されています。¦La ubicación está restringida en este iPhone.¦A localização está restrita neste iPhone.¦La position est restreinte sur cet iPhone.
+ribbon.servicesOff¦このiPhoneの位置情報サービスがオフです。¦Los servicios de ubicación están desactivados en este iPhone.¦Os Serviços de Localização estão desativados neste iPhone.¦Le service de localisation est désactivé sur cet iPhone.
+ribbon.precise¦「正確な位置情報」がオフのため、雲を晴らせません。¦Sin ubicación precisa no se pueden despejar las nubes.¦Sem a Localização Precisa, as nuvens não se abrem.¦Position exacte désactivée : les nuages restent.
+ribbon.precise.action¦今回は許可¦Permitir por ahora¦Permitir por agora¦Autoriser cette fois
+ribbon.motionOff¦モーションがオフです。{speed}未満の移動だけをカウントします。¦Movimiento desactivado. Solo cuenta lo que vaya a menos de {speed}.¦Movimento desativado. Só conta o que for abaixo de {speed}.¦Mouvement désactivé. Seuls les déplacements sous {speed} comptent.
+ribbon.weakSignal¦GPSの信号が弱めです。安定すると雲が晴れます。¦Señal débil. Las nubes se despejarán cuando mejore.¦Sinal fraco. As nuvens se abrem quando ele melhorar.¦Signal faible. Les nuages partiront quand il sera stable.
+ribbon.vehicle¦乗り物で移動中。この区間の雲はそのまま。¦Vas en vehículo. Las nubes se quedan en este tramo.¦Você está em um veículo. Neste trecho, as nuvens ficam.¦En véhicule : les nuages restent sur ce bout-là.
+ribbon.offline¦オフラインです。さんぽは記録されています。¦Sin conexión. Tu caminata se sigue grabando.¦Sem conexão. Sua caminhada continua sendo gravada.¦Hors ligne. Ta balade s'enregistre quand même.
+ribbon.mapError¦地図の画像を読み込めません。さんぽは記録されています。¦No cargan las imágenes del mapa. Tu caminata se sigue grabando.¦O mapa não carregou. Sua caminhada continua sendo gravada.¦La carte ne se charge pas. Ta balade s'enregistre quand même.
+ribbon.mapNotLoaded¦この場所の地図は未読み込みです¦El mapa de aquí aún no carga¦O mapa daqui ainda não carregou¦Carte pas encore chargée ici
+ribbon.resting¦ひと休み中。動きだすと記録を再開します。¦En pausa. La grabación sigue cuando te muevas.¦Descansando. A gravação volta quando você se mexer.¦Petite pause. L'enregistrement reprend quand tu bouges.
+ribbon.lowPower¦低電力モード：地図の動きはひかえめに。¦Modo de bajo consumo: mapa más tranquilo.¦Modo Pouca Energia: mapa mais calmo.¦Mode économie d'énergie : carte plus calme.
+ribbon.resumed¦さんぽの記録を再開しました。¦Retomamos tu caminata.¦Retomamos sua caminhada.¦Ta balade a repris.
+ribbon.stopped¦{time}に記録が止まりました。¦Grabación detenida: {time}.¦Gravação parada: {time}.¦Enregistrement arrêté à {time}.
+ribbon.viewing¦表示中：{place}¦Viendo: {place}¦Vendo: {place}¦Vue : {place}
+ribbon.storageFull¦iPhoneの空き容量がわずかです。さんぽを保存するには空きを増やしてください。¦El iPhone está casi lleno. Libera espacio para seguir guardando caminatas.¦O armazenamento do iPhone está quase cheio. Libere espaço para continuar salvando caminhadas.¦Stockage de l'iPhone presque plein. Libère de l'espace pour continuer à enregistrer.
+ribbon.demoSaved¦無料分を使いきりました。さんぽは引き続き保存されます。¦Distancia gratis agotada. Tus caminatas se siguen guardando.¦A distância grátis acabou. As caminhadas continuam sendo salvas.¦Distance gratuite épuisée. Tes balades sont toujours enregistrées.
+atlas.title¦あなたの街¦Tu ciudad¦Sua cidade¦Ta ville
+atlas.cityPercent¦{city}：道の{percent}¦{city}: {percent} de calles¦{city}: {percent} das ruas¦{city} : {percent} des rues
+atlas.areaPercent¦{area} {percent}¦{area} {percent}¦{area} {percent}¦{area} {percent}
+atlas.areaUnnamed¦エリア{number}¦Sector {number}¦Setor {number}¦Secteur {number}
+atlas.explain¦パーセントは、雲を晴らした公共の道と小道の割合です。¦El porcentaje cuenta las calles y senderos públicos que ya despejaste.¦A porcentagem conta as ruas e caminhos públicos que você já revelou.¦Le pourcentage compte les rues et sentiers publics que tu as dégagés.
+atlas.hint¦2本指を広げると戻ります¦Separa dos dedos para volver¦Afaste dois dedos para voltar¦Écarte deux doigts pour revenir
+atlas.newOnly¦新しい道{distance}¦{distance} de calles nuevas¦{distance} de ruas novas¦{distance} de nouvelles rues
+satchel.title¦かばん¦Morral¦Bolsa¦Besace
+satchel.search¦場所を検索¦Buscar lugares¦Buscar lugares¦Chercher un lieu
+satchel.quest¦今週¦Esta semana¦Esta semana¦Cette semaine
+satchel.journal¦手帳¦Diario¦Diário¦Journal
+satchel.postcard¦ポストカード¦Postal¦Cartão-postal¦Carte postale
+satchel.wardrobe¦きせかえ¦Vestidor¦Guarda-roupa¦Garde-robe
+satchel.settings¦設定¦Configuración¦Ajustes¦Réglages
+satchel.stampCount_one¦スタンプ{count}個¦{count} sello¦{count} carimbo¦{count} étampe
+satchel.stampCount_other¦スタンプ{count}個¦{count} sellos¦{count} carimbos¦{count} étampes
+satchel.myCity¦わたしの街¦Mi ciudad¦Minha cidade¦Ma ville
+satchel.nearby¦近く¦Cerca¦Por perto¦À proximité
+satchel.places¦マイスポット¦Mis lugares¦Meus lugares¦Mes lieux
+satchel.unlock¦{appName}をアンロック¦Desbloquear {appName}¦Desbloquear {appName}¦Débloquer {appName}
+satchel.freeLeft¦無料の道はあと{distance}¦Calles gratis disponibles: {distance}¦Ruas grátis restantes: {distance}¦Rues gratuites restantes : {distance}
+search.section.yours¦保存した場所¦Tus lugares¦Seus lugares¦Tes lieux
+search.section.stories¦物語¦Historias¦Histórias¦Récits
+search.section.spots¦グルメと地元スポット¦Comida y rincones locales¦Comida e cantinhos locais¦Restos et coins du quartier
+search.section.streets¦道とエリア¦Calles y zonas¦Ruas e áreas¦Rues et secteurs
+search.recent¦最近の検索¦Recientes¦Recentes¦Récents
+search.clear¦消去¦Borrar¦Limpar¦Effacer
+search.scope.city¦{city}内を検索中。¦Buscando en {city}.¦Buscando em {city}.¦Recherche dans : {city}.
+search.scope.loaded¦読み込み済みの地図から検索しています。¦Buscando en lo que tu mapa ya cargó.¦Buscando no que o mapa já carregou.¦Recherche dans la carte déjà chargée.
+search.scope.offline¦オフラインです。このiPhone内を検索しています。¦Sin conexión. Buscando en este iPhone.¦Sem conexão. Buscando neste iPhone.¦Hors ligne. Recherche sur cet iPhone.
+search.empty.title¦「{query}」は見つかりません¦Sin resultados para “{query}”¦Nada encontrado para “{query}”¦Aucun résultat pour « {query} »
+search.empty.body¦短い言葉や、道の名前で試してください。¦Prueba con una palabra más corta o el nombre de una calle.¦Tente uma palavra mais curta ou o nome de uma rua.¦Essaie un mot plus court ou un nom de rue.
+search.fromCenter¦距離は地図の中心からです。¦Las distancias se miden desde el centro del mapa.¦As distâncias são a partir do centro do mapa.¦Les distances partent du centre de la carte.
+place.category.cafe¦カフェ¦Café¦Café¦Café
+place.category.restaurant¦レストラン¦Restaurante¦Restaurante¦Restaurant
+place.category.bakery¦パン屋¦Panadería¦Padaria¦Boulangerie
+place.category.market¦市場¦Mercado¦Mercado¦Marché
+place.category.park¦公園¦Parque¦Parque¦Parc
+place.category.viewpoint¦展望スポット¦Mirador¦Mirante¦Belvédère
+place.category.museum¦ミュージアム¦Museo¦Museu¦Musée
+place.category.library¦図書館¦Biblioteca¦Biblioteca¦Bibliothèque
+place.category.worship¦寺社・礼拝施設¦Lugar de culto¦Local de culto¦Lieu de culte
+place.category.art¦パブリックアート¦Arte público¦Arte pública¦Art public
+place.category.shop¦地元のお店¦Tienda local¦Loja local¦Commerce local
+place.category.historic¦史跡¦Sitio histórico¦Lugar histórico¦Lieu historique
+place.summary¦{category}・{direction}に{distance}¦{category} - {distance} {direction}¦{category} - {distance} {direction}¦{category} - {distance} {direction}
+place.visited¦{date}に訪問¦Visita: {date}¦Visita: {date}¦Visité le {date}
+place.notVisited¦未訪問¦Aún sin visitar¦Ainda sem visita¦Pas encore visité
+place.underClouds¦まだ雲の下¦Todavía bajo las nubes¦Ainda sob as nuvens¦Encore sous les nuages
+place.savePin¦ピンとして保存¦Guardar como pin¦Salvar como marcador¦Garder en repère
+place.saved¦保存済み¦Guardado¦Salvo¦Enregistré
+place.story¦物語を読む¦Leer la historia¦Ler a história¦Lire le récit
+place.report¦問題を報告¦Reportar un problema¦Informar um problema¦Signaler un problème
+place.source¦出典：OpenStreetMap¦De OpenStreetMap¦Do OpenStreetMap¦Tiré d'OpenStreetMap
+place.nearby¦このあたり¦esta zona¦esta área¦ce secteur
+place.lightCampfire¦ここにたき火をともす¦Encender una fogata aquí¦Acender uma fogueira aqui¦Allumer un feu de camp ici
+place.copyAddress¦住所をコピー¦Copiar dirección¦Copiar endereço¦Copier l'adresse
+place.copied¦コピーしました¦Copiado¦Copiado¦Copié
+place.hours¦営業時間：{hours}¦Horario: {hours}¦Horário: {hours}¦Horaire : {hours}
+place.hoursNote¦営業時間は最新でない場合があります。¦El horario podría estar desactualizado.¦O horário pode estar desatualizado.¦L'horaire n'est peut-être plus à jour.
+place.keepPrivate¦ポストカードに入れない¦Dejar fuera de las postales¦Deixar fora dos cartões-postais¦Exclure des cartes postales
+place.category.plaque¦銘板¦Placa¦Placa¦Plaque
+place.category.memorial¦記念碑¦Memorial¦Memorial¦Monument commémoratif
+place.inscription¦碑文¦La inscripción¦A inscrição¦L'inscription
+report.subject¦{appName}：{name}の問題¦{appName}: problema con {name}¦{appName}: problema em {name}¦{appName} : problème avec {name}
+report.note¦メールが開きます。送信するまで何も送られません。¦Esto abre un correo. No se envía nada hasta que tú lo envíes.¦Isso abre um e-mail. Nada é enviado até você enviar.¦Un courriel s'ouvre. Rien ne part tant que tu ne l'envoies pas.
+story.foundInPerson¦現地で発見 - {date}¦Descubierta en persona - {date}¦Descoberta no local - {date}¦Découvert sur place - {date}
+story.notFound¦まだ未発見。ここを歩くとスタンプがつきます。¦Aún sin descubrir. Camina hasta aquí para sellarla.¦Ainda por descobrir. Passe por aqui para carimbar.¦Pas encore trouvé. Passe ici pour l'étamper.
+story.readMore¦物語を読む¦Leer la historia¦Ler a história¦Lire le récit
+story.source¦出典：{source}¦Fuente: {source}¦Fonte: {source}¦Source : {source}
+story.report¦間違いを見つけましたか？¦¿Algo está mal?¦Tem algo errado?¦Une erreur?
+story.keepWalking¦さんぽを続ける¦Seguir caminando¦Continuar caminhando¦Continuer la balade
+story.otherLanguage¦この物語は、今のところ英語のみです。¦Por ahora, esta historia está en inglés.¦Por enquanto, esta história está em inglês.¦Pour l'instant, ce récit est en anglais.
+story.nearby¦近くに物語があります¦Hay una historia cerca¦Tem uma história por perto¦Un récit est tout près
+story.hint¦この先に何かが隠れています¦Algo se esconde más adelante¦Tem algo escondido mais adiante¦Quelque chose se cache plus loin
+story.none.title¦ここにはまだ物語がありません¦Aún no hay historias aquí¦Ainda não há histórias aqui¦Pas encore de récits ici
+story.none.body¦地図と雲はどこでも使えます。今は銘板や記念碑が代わりです。¦El mapa y las nubes funcionan en todas partes. Por ahora, las placas y monumentos hacen de historias.¦O mapa e as nuvens funcionam em todo lugar. Por enquanto, placas e memoriais fazem esse papel.¦La carte et les nuages fonctionnent partout. Pour l'instant, plaques et monuments prennent le relais.
+story.nearest¦いちばん近い物語：{direction}に{distance}¦Historia más cercana: {distance} {direction}¦História mais próxima: {distance} {direction}¦Récit le plus proche : {distance} {direction}
+story.viewSource¦出典を見る¦Ver la fuente¦Ver a fonte¦Voir la source
+recap.title¦さんぽを保存しました¦Caminata guardada¦Caminhada salva¦Balade enregistrée
+recap.newStreets¦新しい道{distance}¦{distance} de calles nuevas¦{distance} de ruas novas¦{distance} de nouvelles rues
+recap.noNew.title¦今回は新しい道はなし¦Esta vez no hubo calles nuevas¦Sem ruas novas desta vez¦Pas de nouvelles rues cette fois
+recap.noNew.body¦いつもの道も、りっぱなさんぽ。¦Lo conocido también cuenta.¦Caminho conhecido também vale.¦Les rues connues comptent aussi.
+recap.areaChange¦{area}：{before}→{after}¦{area}: de {before} a {after}¦{area}: de {before} para {after}¦{area} : de {before} à {after}
+recap.distance¦距離¦Distancia¦Distância¦Distance
+recap.time¦時間¦Tiempo¦Tempo¦Durée
+recap.found¦発見¦Hallazgos¦Achados¦Découvertes
+recap.thingsFound_one¦発見{count}件¦{count} hallazgo¦{count} achado¦{count} découverte
+recap.thingsFound_other¦発見{count}件¦{count} hallazgos¦{count} achados¦{count} découvertes
+recap.foundStories_one¦物語{count}件¦{count} historia¦{count} história¦{count} récit
+recap.foundStories_other¦物語{count}件¦{count} historias¦{count} histórias¦{count} récits
+recap.foundSpots_one¦スポット{count}件¦{count} lugar¦{count} lugar¦{count} coin
+recap.foundSpots_other¦スポット{count}件¦{count} lugares¦{count} lugares¦{count} coins
+recap.questProgress¦クエスト：{done} / {total}¦Misión: {done} de {total}¦Missão: {done} de {total}¦Quête : {done} sur {total}
+recap.levelUp¦レベル{level}になりました¦Llegaste al nivel {level}¦Você chegou ao nível {level}¦Tu as atteint le niveau {level}
+recap.campfire¦{place}にたき火がともりました¦Se encendió una fogata: {place}¦Uma fogueira se acendeu: {place}¦Un feu de camp s'est allumé : {place}
+recap.vehicle¦乗り物の速さで移動した{duration}はカウントしていません¦No contamos {duration} a velocidad de vehículo¦Não contamos {duration} em velocidade de veículo¦{duration} en véhicule : non compté
+recap.gap¦さんぽの途中で信号が途切れました¦Se perdió la señal en parte de la caminata¦O sinal caiu em parte da caminhada¦Le signal a coupé pendant une partie de la balade
+recap.fix¦地図を直す¦Corregir el mapa¦Corrigir o mapa¦Corriger la carte
+recap.postcard¦ポストカードをつくる¦Crear una postal¦Criar um cartão-postal¦Créer une carte postale
+recap.tooShort.title¦ちょっと短いさんぽでした¦Fue un paseo cortito¦Essa foi rapidinha¦C'était une toute petite sortie
+recap.tooShort.body¦保存するものはまだありません。¦Todavía no hay nada que guardar.¦Ainda não há nada para salvar.¦Rien à enregistrer pour l'instant.
+recap.catchUp¦歩いた道を見てみよう¦Por aquí anduviste¦Olha por onde você andou¦Voici ton parcours
+recap.catchUp.skip¦タップでスキップ¦Toca para saltar¦Toque para pular¦Touche pour passer
+recap.confirmed¦さんぽを確認して、残りを追加しました。¦Revisamos tu caminata y sumamos el resto.¦Conferimos sua caminhada e adicionamos o resto.¦Balade vérifiée, le reste a été ajouté.
+recap.more¦くわしく¦Detalles¦Detalhes¦Détails
+recap.envelope.a11y¦{petName}がさんぽのまとめを持っています。ダブルタップで読みます。¦{petName} tiene el resumen de tu caminata. Toca dos veces para leerlo.¦{petName} está com o resumo da sua caminhada. Toque duas vezes para ler.¦{petName} a le résumé de ta balade. Touche deux fois pour le lire.
+recap.freeLeft¦無料の道はあと{distance}¦Calles gratis disponibles: {distance}¦Ruas grátis restantes: {distance}¦Rues gratuites restantes : {distance}
+recap.demoSaved¦{distance}分を雲の下に保存しました。アンロックすると表示されます。¦Guardado bajo las nubes: {distance}. Aparecerá al desbloquear.¦Guardado sob as nuvens: {distance}. Aparece quando você desbloquear.¦En réserve sous les nuages : {distance}. Visible après le déblocage.
+recap.storyOffer¦近くに物語があったら知らせる¦Avísame cuando haya una historia cerca¦Avisar quando houver uma história por perto¦M'avertir quand un récit est proche
+journal.title¦手帳¦Diario¦Diário¦Journal
+journal.tab.stamps¦スタンプ¦Sellos¦Carimbos¦Étampes
+journal.tab.stories¦物語¦Historias¦Histórias¦Récits
+journal.tab.walks¦さんぽ¦Caminatas¦Caminhadas¦Balades
+journal.group.areas¦エリア¦Zonas¦Áreas¦Secteurs
+journal.group.parks¦公園¦Parques¦Parques¦Parcs
+journal.group.food¦グルメ¦Comida¦Comida¦Restos
+journal.group.spots¦地元スポット¦Rincones locales¦Cantinhos locais¦Coins du quartier
+journal.group.quests¦クエスト¦Misiones¦Missões¦Quêtes
+journal.count¦{found} / {total}¦{found} de {total}¦{found} de {total}¦{found} sur {total}
+journal.level¦レベル{level}¦Nivel {level}¦Nível {level}¦Niveau {level}
+journal.level.next¦レベル{next}まで新しい道をあと{distance}¦Calles nuevas para el nivel {next}: {distance}¦Ruas novas até o nível {next}: {distance}¦Nouvelles rues avant le niveau {next} : {distance}
+journal.stamp.a11y¦{name}、{date}にスタンプ獲得¦{name}, sello del {date}¦{name}, carimbo de {date}¦{name}, étampe du {date}
+journal.stamp.missing.a11y¦空のスタンプ欄¦Sello vacío¦Carimbo vazio¦Étampe vide
+journal.empty.stamps.title¦手帳はまだまっしろ¦Tu diario está en blanco¦Seu diário está em branco¦Ton journal est vierge
+journal.empty.stamps.body¦場所のそばを歩くと、ここにスタンプが押されます。¦Pasa por un lugar para sellarlo aquí.¦Passe por um lugar para carimbar aqui.¦Passe devant un lieu pour l'étamper ici.
+journal.empty.stories¦読んだ物語はここに残ります。¦Aquí se guardan las historias que leas.¦As histórias que você ler ficam aqui.¦Les récits que tu lis sont gardés ici.
+journal.empty.walks¦さんぽの記録はここに並びます。¦Aquí aparecerán tus caminatas.¦Suas caminhadas vão aparecer aqui.¦Tes balades s'afficheront ici.
+journal.walk.row¦{date} - {distance}¦{date} - {distance}¦{date} - {distance}¦{date} - {distance}
+journal.walk.show¦地図で見る¦Ver en el mapa¦Ver no mapa¦Voir sur la carte
+journal.walk.delete¦このさんぽを削除¦Eliminar esta caminata¦Excluir esta caminhada¦Supprimer cette balade
+journal.walk.delete.body¦このさんぽだけで晴らした場所には、雲が戻ります。¦Las nubes vuelven donde solo esta caminata las había despejado.¦As nuvens voltam onde só esta caminhada as tinha aberto.¦Les nuages reviennent là où seule cette balade les avait dissipés.
+journal.byHand¦手で追加：{distance}¦Agregado a mano: {distance}¦Adicionado à mão: {distance}¦Ajouté à la main : {distance}
+journal.walk.title¦{date}のさんぽ¦Caminata del {date}¦Caminhada de {date}¦Balade du {date}
+journal.walk.new¦新しい道¦Calles nuevas¦Ruas novas¦Nouvelles rues
+journal.walk.found¦発見¦Hallazgos¦Achados¦Découvertes
+journal.walk.fix¦地図を直す¦Corregir el mapa¦Corrigir o mapa¦Corriger la carte
+journal.walk.noNew¦新しい道なし¦sin calles nuevas¦sem ruas novas¦aucune nouvelle rue
+journal.story.found¦{date}に発見¦Descubierta: {date}¦Descoberta em {date}¦Trouvé le {date}
+journal.story.notFound¦読了・未発見¦Leída, aún sin descubrir¦Lida, ainda por descobrir¦Lu, pas encore trouvé
+quest.title¦今週のクエスト¦Esta semana¦Esta semana¦Cette semaine
+quest.type.newStreets¦新しい道を{distance}開拓しよう¦Despeja {distance} de calles nuevas¦Revele {distance} de ruas novas¦Dégage {distance} de nouvelles rues
+quest.type.story¦現地で物語を見つけよう¦Descubre una historia en persona¦Descubra uma história no local¦Trouve un récit sur place
+quest.type.area¦{area}で知らない道を歩こう¦Camina por algo nuevo en {area}¦Caminhe por um canto novo em {area}¦Explore du nouveau : {area}
+quest.progress¦{done} / {total}¦{done} de {total}¦{done} de {total}¦{done} sur {total}
+quest.newOnMonday¦月曜に新しいクエスト¦Nueva misión el lunes¦Missão nova na segunda¦Nouvelle quête lundi
+quest.swap¦クエストを変える¦Cambiar misión¦Trocar missão¦Changer de quête
+quest.swap.used¦変更できるのは週に1回です。¦Puedes cambiarla una vez por semana.¦Dá para trocar uma vez por semana.¦Un seul changement par semaine.
+quest.remind¦月曜に知らせる¦Avisarme los lunes¦Avisar às segundas¦M'avertir le lundi
+quest.done.title¦クエスト達成！¦Misión cumplida¦Missão cumprida¦Quête réussie
+quest.done.body¦手帳にスタンプが増えました。¦Un sello para tu diario.¦Um carimbo para o seu diário.¦Une étampe pour ton journal.
+quest.none.title¦クエストはまだありません¦Aún no hay misión¦Ainda sem missão¦Pas encore de quête
+quest.none.body¦地図が近くのようすを覚えると、クエストが登場します。¦Las misiones aparecen cuando tu mapa conoce lo que hay cerca.¦As missões aparecem quando o mapa conhece o que há por perto.¦Les quêtes arrivent quand ta carte sait ce qu'il y a près de toi.
+quest.needsLocation¦クエストは歩いて達成するので、位置情報が必要です。¦Las misiones se completan caminando, así que necesitan la ubicación.¦As missões se cumprem caminhando, por isso precisam da localização.¦Les quêtes se réussissent en marchant, il faut donc la position.
+quest.type.food_one¦グルメスポットを{count}か所訪れよう¦Visita {count} lugar para comer¦Visite {count} lugar para comer¦Visite {count} coin gourmand
+quest.type.food_other¦グルメスポットを{count}か所訪れよう¦Visita {count} lugares para comer¦Visite {count} lugares para comer¦Visite {count} coins gourmands
+quest.type.parks_one¦公園を{count}か所訪れよう¦Entra a {count} parque¦Passe por {count} parque¦Va faire un tour dans {count} parc
+quest.type.parks_other¦公園を{count}か所訪れよう¦Entra a {count} parques¦Passe por {count} parques¦Va faire un tour dans {count} parcs
+quest.crown¦探検かんむりをかぶれるようになりました。¦Ya puedes usar la corona de exploración.¦Agora você pode usar a coroa de exploração.¦Tu peux maintenant porter la couronne d'exploration.
+quest.saved¦保存したさんぽは、アンロックするとカウントされます。¦Las caminatas guardadas contarán al desbloquear.¦As caminhadas salvas vão contar quando você desbloquear.¦Les balades enregistrées compteront après le déblocage.
+places.title¦マイスポット¦Mis lugares¦Meus lugares¦Mes lieux
+places.fires¦たき火¦Fogatas¦Fogueiras¦Feux de camp
+places.pins¦ピン¦Pines¦Marcadores¦Repères
+places.empty.title¦スポットはまだありません¦Aún no hay lugares¦Nenhum lugar ainda¦Aucun lieu pour l'instant
+places.empty.body¦地図を長押ししましょう。何度も通う場所には、自然とたき火がともります。¦Mantén presionado el mapa, o sigue volviendo y se encenderá una fogata sola.¦Toque e segure no mapa, ou continue voltando e uma fogueira se acende sozinha.¦Appuie longuement sur la carte, ou reviens souvent : un feu s'allumera tout seul.
+campfire.defaultName¦{place}のたき火¦Fogata · {place}¦Fogueira · {place}¦Feu de camp · {place}
+campfire.visits_one¦訪問{count}回¦{count} visita¦{count} visita¦{count} visite
+campfire.visits_other¦訪問{count}回¦{count} visitas¦{count} visitas¦{count} visites
+campfire.jump¦ここへジャンプ¦Saltar aquí¦Pular para cá¦Aller voir
+campfire.putOut¦火を消す¦Apagar fogata¦Apagar fogueira¦Éteindre
+campfire.putOut.done¦火を消しました。この場所にはもうともりません。¦Apagada. Ahí no se volverá a encender.¦Apagada. Ela não vai acender aí de novo.¦Éteint. Il ne se rallumera pas là.
+campfire.privacy¦このiPhoneの中で計算しています。ポストカードには表示されません。¦Se calcula en este iPhone. Nunca aparece en las postales.¦Calculado neste iPhone. Nunca aparece nos cartões-postais.¦Calculé sur cet iPhone. Jamais montré sur les cartes postales.
+campfire.tooMany.title¦たき火が5つあります¦Ya tienes cinco fogatas¦Você já tem cinco fogueiras¦Tu as déjà cinq feux de camp
+campfire.tooMany.body¦新しくともすには、どれかひとつ消してください。¦Apaga una para encender otra.¦Apague uma para acender outra.¦Éteins-en un pour en allumer un autre.
+pin.new¦新しいピン¦Nuevo pin¦Novo marcador¦Nouveau repère
+pin.type.home¦自宅¦Casa¦Casa¦Maison
+pin.type.cafe¦カフェ¦Café¦Café¦Café
+pin.type.memory¦思い出¦Recuerdo¦Lembrança¦Souvenir
+pin.holding¦そのまま押してピンを置く¦Sigue presionando para poner el pin¦Continue segurando para marcar¦Maintiens pour poser un repère
+pin.addHere¦現在地にピン¦Marcar donde estoy¦Marcar onde estou¦Marquer ma position
+pin.name.label¦名前¦Nombre¦Nome¦Nom
+pin.note.label¦メモ¦Nota¦Nota¦Note
+pin.note.placeholder¦ここで何があった？¦¿Qué pasó aquí?¦O que rolou aqui?¦Que s'est-il passé ici?
+pin.private¦見られるのはあなただけです。¦Solo tú puedes verlo.¦Só você pode ver isto.¦Visible seulement par toi.
+pin.home.note¦自宅のピンはポストカードに表示されません。¦Tu pin de Casa no sale en las postales.¦Seu marcador Casa não aparece nos cartões-postais.¦Ton repère Maison n'apparaît pas sur les cartes postales.
+pin.delete.title¦このピンを削除しますか？¦¿Eliminar este pin?¦Excluir este marcador?¦Supprimer ce repère?
+pin.discardNote¦保存せずに閉じると、このピンは消えます。¦Si cierras sin guardar, el pin se borra.¦Se fechar sem salvar, este marcador será removido.¦Si tu fermes sans enregistrer, ce repère disparaît.
+pin.discard.title¦このピンを破棄しますか？¦¿Descartar este pin?¦Descartar este marcador?¦Abandonner ce repère?
+pin.edit¦編集¦Editar¦Editar¦Modifier
+postcard.title¦ポストカード¦Postal¦Cartão-postal¦Carte postale
+postcard.showName¦エリア名を表示¦Mostrar nombre de la zona¦Mostrar o nome da área¦Afficher le nom du secteur
+postcard.caption¦{percent}を探検¦{percent} explorado¦{percent} explorado¦Exploré à {percent}
+postcard.caption.named¦{area}の{percent}を探検¦{percent} de {area} explorado¦{percent} de {area} explorado¦{area} : exploré à {percent}
+postcard.credit¦© OpenMapTiles - Map data from OpenStreetMap - openstreetmap.org/copyright¦© OpenMapTiles - Map data from OpenStreetMap - openstreetmap.org/copyright¦© OpenMapTiles - Map data from OpenStreetMap - openstreetmap.org/copyright¦© OpenMapTiles - Map data from OpenStreetMap - openstreetmap.org/copyright
+postcard.send¦画像を共有¦Compartir imagen¦Compartilhar imagem¦Partager l'image
+postcard.shareTitle¦わたしの探検マップ¦Mi mapa explorado¦Meu mapa explorado¦Ma carte explorée
+postcard.rendering¦ポストカードを描いています¦Pintando tu postal¦Pintando seu cartão-postal¦On peint ta carte postale
+postcard.error¦画像を作れませんでした。¦No se pudo crear la imagen.¦Não foi possível criar a imagem.¦L'image n'a pas pu être créée.
+postcard.empty.title¦まだ送れるものがありません¦Aún no hay nada que enviar¦Ainda não há nada para enviar¦Rien à envoyer pour l'instant
+postcard.empty.body¦一度さんぽしてから、また来てください。¦Da una caminata y vuelve.¦Faça uma caminhada e volte aqui.¦Fais une balade, puis reviens.
+postcard.a11y¦ポストカードのプレビュー、{percent}を探検。¦Vista previa de la postal, {percent} explorado.¦Prévia do cartão-postal, {percent} explorado.¦Aperçu de la carte postale, exploré à {percent}.
+postcard.hidePrivate¦プライベートな場所を隠す¦Ocultar lugares privados¦Ocultar locais privados¦Masquer les lieux privés
+postcard.hidePrivate.note¦自宅などプライベートな場所のまわりは含まれません。ピンとたき火は表示されません。¦Se deja fuera lo cercano a tu casa y otros lugares privados. Los pines y las fogatas nunca se muestran.¦A área perto de casa e de outros locais privados fica de fora. Marcadores e fogueiras nunca aparecem.¦Les environs de chez toi et des autres lieux privés sont écartés. Les repères et feux de camp n'apparaissent jamais.
+postcard.showPrivate.title¦自宅周辺を表示しますか？¦¿Mostrar la zona de tu casa?¦Mostrar a região da sua casa?¦Montrer les environs de chez toi?
+postcard.showPrivate.body¦この画像を見た人に、住んでいる場所がわかるかもしれません。¦Cualquiera que vea esta imagen podría deducir dónde vives.¦Quem vir esta imagem pode descobrir onde você mora.¦Quiconque voit cette image pourrait deviner où tu habites.
+postcard.showPrivate.show¦表示する¦Mostrarla¦Mostrar¦Montrer
+postcard.showPrivate.keep¦隠したままにする¦Dejarla oculta¦Manter oculta¦Garder masqué
+postcard.tooCloseToHome¦自宅からもう少し遠くまで歩くと、道がここに表示されます。¦Camina un poco más lejos de casa y tus calles aparecerán aquí.¦Caminhe um pouco mais longe de casa e suas ruas aparecem aqui.¦Marche un peu plus loin de chez toi et tes rues apparaîtront ici.
+postcard.caption.distance¦新しい道を{distance}探検¦{distance} de calles nuevas exploradas¦{distance} de ruas novas exploradas¦{distance} de nouvelles rues explorées
+postcard.a11y.hidden¦プライベートな場所は含まれません。¦Sin lugares privados.¦Locais privados ficaram de fora.¦Lieux privés exclus.
+wardrobe.title¦きせかえ¦Vestidor¦Guarda-roupa¦Garde-robe
+wardrobe.tab.explorer¦探検家¦Personaje¦Personagem¦Personnage
+wardrobe.tab.pet¦ペット¦Mascota¦Pet¦Compagnon
+wardrobe.keep¦この見た目にする¦Quedarme así¦Ficar assim¦Garder ce look
+wardrobe.owned¦所持中¦Tuyo¦Seu¦À toi
+wardrobe.tab.sets¦セット¦Sets¦Conjuntos¦Collections
+wardrobe.inSet¦{set}セットのアイテム¦Del set {set}¦Do conjunto {set}¦Dans la collection {set}
+wardrobe.seeOffers¦アンロックのプランを見る¦Ver opciones de desbloqueo¦Ver opções de desbloqueio¦Voir les offres de déblocage
+wardrobe.revertSet¦「{item}」は{set}セットのアイテムなので、反映されませんでした。¦“{item}” es del set {set}, así que no se guardó.¦“{item}” faz parte do conjunto {set}, então não foi salvo.¦« {item} » vient avec la collection {set}, ce choix n'a donc pas été gardé.
+wardrobe.revertQuest¦「{item}」は最初の週間クエストを達成すると使えるので、反映されませんでした。¦“{item}” se desbloquea con tu primera misión semanal, así que no se guardó.¦“{item}” é liberado após sua primeira missão semanal, então não foi salvo.¦« {item} » se débloque après ta première quête de la semaine, ce choix n'a donc pas été gardé.
+unlock.title¦{appName}をアンロック¦Desbloquea {appName}¦Desbloqueie {appName}¦Débloquer {appName}
+unlock.tagline¦買い切り。広告もサブスクもなし。¦Un solo pago. Sin anuncios ni suscripción.¦Pagamento único. Sem anúncios, sem assinatura.¦Un seul paiement. Pas de pub, pas d'abonnement.
+unlock.free¦新しい道は{distance}まで無料です。¦Tus primeros {distance} de calles nuevas son gratis.¦Os primeiros {distance} de ruas novas são grátis.¦Tes nouvelles rues sont gratuites jusqu'à {distance}.
+unlock.left¦無料の道はあと{distance}¦Calles gratis disponibles: {distance}¦Ruas grátis restantes: {distance}¦Rues gratuites restantes : {distance}
+unlock.counts¦数えるのは、徒歩・車いす・自転車で通った新しい道だけ。車、電車、バス、フェリーは数えません。¦Solo cuentan las calles nuevas a pie, en silla de ruedas o en bici. En auto, tren, autobús o ferry nunca cuentan.¦Só contam ruas novas a pé, de cadeira de rodas ou de bicicleta. Carro, trem, ônibus e balsa nunca contam.¦Seules comptent les nouvelles rues à pied, en fauteuil roulant ou à vélo. Jamais en auto, en train, en autobus ou en traversier.
+unlock.ended¦新しいさんぽは引き続き保存され、アンロックすると表示されます。¦Las caminatas nuevas se siguen guardando. Aparecerán al desbloquear.¦Novas caminhadas continuam sendo salvas e aparecem quando você desbloquear.¦Les nouvelles balades sont toujours enregistrées. Elles apparaîtront après le déblocage.
+unlock.app.name¦アプリ本体¦La app¦O app¦L'appli
+unlock.app.body¦すべての道を、距離の制限なしで。¦Todas las calles, sin límite de distancia.¦Todas as ruas, sem limite de distância.¦Toutes les rues, sans limite de distance.
+unlock.appSet.name¦本体＋セット1つ¦La app y un set¦O app e um conjunto¦L'appli et une collection
+unlock.appSet.body¦「雨の日」「トレイル」「星あかり」から選べます。¦Elige Día de lluvia, Senderos o Luz estelar.¦Escolha Dia de chuva, Trilhas ou Luz das estrelas.¦Au choix : Jour de pluie, Sentiers ou Clair d'étoiles.
+unlock.appAll.name¦本体＋3セット全部¦La app y los tres sets¦O app e os três conjuntos¦L'appli et les 3 collections
+unlock.appAll.body¦「雨の日」「トレイル」「星あかり」の3つ。¦Día de lluvia, Senderos y Luz estelar.¦Dia de chuva, Trilhas e Luz das estrelas.¦Jour de pluie, Sentiers et Clair d'étoiles.
+unlock.appAll.badge¦ぜんぶ入り¦Todo incluido¦Tudo incluído¦Tout inclus
+unlock.pickSet¦セットを選ぶ¦Elige tu set¦Escolha seu conjunto¦Choisis ta collection
+unlock.buy¦{price}でアンロック¦Desbloquear por {price}¦Desbloquear por {price}¦Débloquer pour {price}
+set.rain.name¦雨の日¦Día de lluvia¦Dia de chuva¦Jour de pluie
+set.trail.name¦トレイル¦Senderos¦Trilhas¦Sentiers
+set.starlight.name¦星あかり¦Luz estelar¦Luz das estrelas¦Clair d'étoiles
+set.buy¦{set}を{price}で購入¦Obtener {set} por {price}¦Levar {set} por {price}¦Obtenir {set} pour {price}
+shop.restore¦購入を復元¦Restaurar compras¦Restaurar compras¦Restaurer les achats
+shop.restore.done¦購入を復元しました。¦Compras restauradas.¦Compras restauradas.¦Achats restaurés.
+shop.restore.none¦以前の購入は見つかりませんでした。¦No encontramos compras anteriores.¦Nenhuma compra anterior encontrada.¦Aucun achat antérieur trouvé.
+shop.pending¦承認待ちです。承認されるとここに反映されます。¦Esperando aprobación. Aparecerá aquí cuando se apruebe.¦Aguardando aprovação. Vai aparecer aqui quando for aprovada.¦En attente d'approbation. L'achat apparaîtra ici une fois approuvé.
+shop.failed¦購入が完了しませんでした。¦La compra no se completó.¦A compra não foi concluída.¦L'achat n'a pas abouti.
+shop.unavailable¦ストアに接続できません。あとでもう一度お試しください。¦No se puede conectar con la tienda. Inténtalo más tarde.¦Não foi possível acessar a loja. Tente mais tarde.¦Impossible de joindre la boutique. Réessaie plus tard.
+shop.thanks.title¦ありがとう！¦¡Gracias!¦Valeu!¦Merci!
+shop.thanks.body¦あなたのものになりました。探検家がさっそく身につけています。¦Ya es tuyo. Tu personaje ya lo trae puesto.¦É seu. Seu personagem já está usando.¦C'est à toi. Ton personnage le porte déjà.
+fix.title¦地図を直す¦Corregir el mapa¦Corrigir o mapa¦Corriger la carte
+fix.erase¦雲を戻す¦Volver a nublar¦Devolver as nuvens¦Remettre les nuages
+fix.gap¦すき間を埋める¦Rellenar un hueco¦Preencher uma falha¦Combler un trou
+fix.hint.erase¦行っていない場所をなぞってください。¦Pinta los lugares por donde no pasaste.¦Pinte os lugares por onde você não passou.¦Peins les endroits que tu n'as pas parcourus.
+fix.hint.gap¦すき間の始まり、次に終わりをタップします。¦Toca donde empieza el hueco y luego donde termina.¦Toque onde a falha começa e depois onde termina.¦Touche le début du trou, puis la fin.
+fix.gap.tooFar¦2つの点が離れすぎています。¦Esos puntos están demasiado separados.¦Esses pontos estão longe demais.¦Ces deux points sont trop éloignés.
+fix.byHand¦手で追加した場所は、手帳に記録されます。¦Lo que agregues a mano queda marcado en tu diario.¦O que for adicionado à mão fica marcado no diário.¦Les ajouts à la main sont indiqués dans ton journal.
+fix.discard.title¦変更を破棄しますか？¦¿Descartar los cambios?¦Descartar as alterações?¦Abandonner les changements?
+fix.discard.confirm¦破棄¦Descartar¦Descartar¦Abandonner
+fix.discard.keep¦編集を続ける¦Seguir editando¦Continuar editando¦Continuer à modifier
+fix.none¦直せるさんぽはまだありません。¦Aún no hay caminatas que corregir.¦Ainda não há caminhadas para corrigir.¦Aucune balade à corriger pour l'instant.
+nearby.title¦近くの場所¦Cerca de aquí¦Por perto¦À proximité
+nearby.filter.all¦すべて¦Todo¦Tudo¦Tout
+nearby.filter.stories¦物語¦Historias¦Histórias¦Récits
+nearby.filter.food¦グルメ¦Comida¦Comida¦Restos
+nearby.filter.spots¦スポット¦Rincones¦Cantinhos¦Coins
+nearby.filter.pins¦ピン¦Pines¦Marcadores¦Repères
+nearby.filter.campfires¦たき火¦Fogatas¦Fogueiras¦Feux de camp
+nearby.summary¦現在地：{place}（{area}）。{percent}探検済み。¦Ubicación: {place}, {area}. {percent} explorado.¦Sua posição: {place}, {area}. {percent} explorado.¦Ta position : {place}, {area}. Exploré à {percent}.
+nearby.row¦{name}、{direction}に{distance}¦{name}, {distance} {direction}¦{name}, {distance} {direction}¦{name}, {distance} {direction}
+nearby.empty¦近くに目印はありません。¦No hay nada marcado cerca.¦Nada marcado por perto.¦Rien de marqué tout près.
+nearby.summaryNoLocation¦地図の中心あたり（{area}）。¦Alrededor del centro del mapa, en {area}.¦Ao redor do centro do mapa, em {area}.¦Autour du centre de la carte : {area}.
+settings.title¦設定¦Configuración¦Ajustes¦Réglages
+settings.recording¦記録¦Grabación¦Gravação¦Enregistrement
+settings.recording.button¦「さんぽ」ボタン¦Botón Caminar¦Botão Caminhar¦Bouton En route
+settings.recording.auto¦自動¦Automático¦Automático¦Automatique
+settings.battery¦バッテリー節約¦Ahorrar batería¦Economizar bateria¦Économiser la batterie
+settings.battery.note¦位置の確認を減らします。雲のふちが少し粗くなることがあります。¦Revisa la ubicación menos veces. El borde de las nubes puede verse más irregular.¦Verifica a localização menos vezes. As bordas das nuvens podem ficar mais irregulares.¦Moins de relevés de position. Le contour des nuages peut être moins net.
+settings.tapToFinish¦長押しではなくタップで終了¦Terminar con un toque, sin mantener¦Terminar com um toque, sem segurar¦Terminer d'une touche, sans maintenir
+settings.sound¦サウンドと触覚¦Sonido y vibración¦Som e vibração¦Son et vibrations
+settings.sfx¦効果音¦Efectos de sonido¦Efeitos sonoros¦Effets sonores
+settings.ambience¦環境音¦Sonido ambiente¦Som ambiente¦Ambiance sonore
+settings.ambience.walking¦さんぽ中¦Al caminar¦Ao caminhar¦En balade
+settings.ambience.always¦常に¦Siempre¦Sempre¦Toujours
+settings.ambience.off¦オフ¦Desactivado¦Desativado¦Désactivée
+settings.haptics¦触覚フィードバック¦Vibración¦Vibração¦Vibrations
+settings.sound.note¦消音モードに従います。再生中の音楽は止まりません。¦Se respeta el modo silencio. Tu música sigue sonando.¦O modo silencioso é respeitado. Sua música continua tocando.¦Le mode silencieux est respecté. Ta musique continue.
+settings.map¦地図¦Mapa¦Mapa¦Carte
+settings.weather¦リアルタイムの天気¦Clima en vivo¦Clima ao vivo¦Météo en direct
+settings.daylight¦昼と夜¦Día y noche¦Dia e noite¦Jour et nuit
+settings.daylight.sun¦太陽に合わせる¦Según el sol¦Seguir o sol¦Suivre le soleil
+settings.daylight.day¦いつも昼¦Siempre de día¦Sempre de dia¦Toujours le jour
+settings.calm¦おだやかな地図¦Mapa tranquilo¦Mapa calmo¦Carte calme
+settings.calm.note¦地図の動きをひかえめにします。¦Menos movimiento en el mapa.¦Menos movimento no mapa.¦Moins de mouvement sur la carte.
+settings.plainFont¦読みやすいフォント¦Letra sencilla¦Fonte simples¦Police simple
+settings.units¦単位¦Unidades¦Unidades¦Unités
+settings.units.system¦iPhoneの設定に従う¦Según el iPhone¦Como no iPhone¦Selon l'iPhone
+settings.units.km¦キロメートル¦Kilómetros¦Quilômetros¦Kilomètres
+settings.units.mi¦マイル¦Millas¦Milhas¦Milles
+settings.language¦言語¦Idioma¦Idioma¦Langue
+settings.language.note¦iPhoneの「設定」が開きます。¦Abre Configuración del iPhone.¦Abre os Ajustes do iPhone.¦Ouvre Réglages sur l'iPhone.
+settings.notifications¦通知¦Notificaciones¦Notificações¦Notifications
+settings.notifications.recording¦記録のトラブル¦Problemas de grabación¦Problemas de gravação¦Problèmes d'enregistrement
+settings.notifications.recap¦さんぽの保存¦Caminata guardada¦Caminhada salva¦Balade enregistrée
+settings.notifications.quest¦月曜のクエスト¦Misión del lunes¦Missão de segunda¦Quête du lundi
+settings.notifications.story¦近くの物語¦Historia cerca¦História por perto¦Récit tout près
+settings.notifications.denied¦{appName}の通知はオフです。¦Las notificaciones de {appName} están desactivadas.¦As notificações de {appName} estão desativadas.¦Les notifications sont désactivées pour {appName}.
+settings.privacy¦プライバシー¦Privacidad¦Privacidade¦Confidentialité
+settings.backup¦バックアップと復元¦Respaldo y restauración¦Backup e restauração¦Sauvegarde et restauration
+settings.help¦ヘルプ¦Ayuda¦Ajuda¦Aide
+settings.help.report¦問題を報告¦Reportar un problema¦Informar um problema¦Signaler un problème
+settings.help.rate¦{appName}を評価¦Calificar {appName}¦Avaliar {appName}¦Noter {appName}
+settings.credits¦クレジットとライセンス¦Créditos y licencias¦Créditos e licenças¦Mentions et licences
+settings.policy¦プライバシーポリシー¦Política de privacidad¦Política de Privacidade¦Politique de confidentialité
+settings.terms¦利用規約¦Términos de uso¦Termos de Uso¦Conditions d'utilisation
+settings.version¦バージョン{version}¦Versión {version}¦Versão {version}¦Version {version}
+settings.leftHanded¦左手用レイアウト¦Modo para zurdos¦Modo canhoto¦Mode gaucher
+settings.notifications.limit¦物語の通知は、さんぽ1回につき1件まで、1日3件までです。¦Avisos de historias: máximo uno por caminata y tres al día.¦Alertas de história: no máximo um por caminhada e três por dia.¦Alertes de récit : au plus une par balade, trois par jour.
+privacy.title¦プライバシー¦Privacidad¦Privacidade¦Confidentialité
+privacy.stays.title¦このiPhoneに残るもの¦Se queda en este iPhone¦Fica neste iPhone¦Reste sur cet iPhone
+privacy.stays.body¦さんぽの記録、晴らした場所、ピン、たき火、手帳、探検家。¦Caminatas, zonas despejadas, pines, fogatas, diario y tu personaje.¦Caminhadas, áreas reveladas, marcadores, fogueiras, diário e seu personagem.¦Balades, terrain dégagé, repères, feux de camp, journal et ton personnage.
+privacy.leaves.title¦このiPhoneの外に送られるもの¦Sale de este iPhone¦Sai deste iPhone¦Sort de cet iPhone
+privacy.leaves.map¦地図の画像：地図サービスに、インターネット上のアドレスと読み込む範囲が伝わります。¦Imágenes del mapa: el servicio de mapas ve tu dirección de internet y qué zona cargas.¦Imagens do mapa: o serviço de mapas vê seu endereço de internet e a área que você carrega.¦Images de la carte : le service de cartes voit ton adresse Internet et la zone que tu charges.
+privacy.leaves.weather¦天気：Appleにおおよその位置が送られます。¦Clima: Apple recibe una ubicación aproximada.¦Clima: a Apple recebe uma localização aproximada.¦Météo : Apple reçoit une position approximative.
+privacy.leaves.purchases¦購入：Appleが処理します。¦Compras: las gestiona Apple.¦Compras: processadas pela Apple.¦Achats : gérés par Apple.
+privacy.leaves.backup¦バックアップ：オンにすると、自分のiCloudに保存されます。¦Respaldo: va a tu propio iCloud, si lo activas.¦Backup: vai para o seu próprio iCloud, se você ativar.¦Sauvegarde : dans ton propre iCloud, si tu l'actives.
+privacy.pause¦すべての記録を一時停止¦Pausar toda la grabación¦Pausar toda a gravação¦Suspendre tout enregistrement
+privacy.delete.walks¦さんぽの履歴を削除¦Eliminar historial de caminatas¦Excluir histórico de caminhadas¦Supprimer l'historique des balades
+privacy.delete.walks.body¦ルートと時刻を削除します。晴らした場所は残ります。¦Borra rutas y horarios. Las zonas despejadas se quedan.¦Apaga rotas e horários. As áreas reveladas ficam.¦Efface les trajets et les heures. Le terrain dégagé reste.
+privacy.delete.pins¦すべてのピンを削除¦Eliminar todos los pines¦Excluir todos os marcadores¦Supprimer tous les repères
+privacy.delete.pins.body¦このiPhoneからすべてのピンを削除します。¦Borra todos los pines de este iPhone.¦Remove todos os marcadores deste iPhone.¦Retire tous les repères de cet iPhone.
+privacy.delete.clouds¦すべての雲を戻す¦Volver a poner todas las nubes¦Trazer todas as nuvens de volta¦Ramener tous les nuages
+privacy.delete.clouds.body¦晴らした場所とパーセントがゼロに戻ります。ピンと手帳は残ります。¦Lo despejado y el porcentaje vuelven a cero. Los pines y el diario se quedan.¦Áreas reveladas e porcentagem voltam a zero. Marcadores e diário ficam.¦Le terrain dégagé et le pourcentage retombent à zéro. Les repères et le journal restent.
+privacy.delete.all¦すべて削除¦Eliminar todo¦Excluir tudo¦Tout supprimer
+privacy.delete.all.body¦さんぽ、晴らした場所、ピン、たき火、手帳、探検家をこのiPhoneから削除します。購入内容はApple Accountに残ります。¦Borra de este iPhone caminatas, zonas despejadas, pines, fogatas, diario y tu personaje. Las compras siguen en tu cuenta de Apple.¦Remove deste iPhone caminhadas, áreas reveladas, marcadores, fogueiras, diário e seu personagem. As compras continuam na sua Conta Apple.¦Retire de cet iPhone les balades, le terrain dégagé, les repères, les feux de camp, le journal et ton personnage. Les achats restent liés à ton compte Apple.
+privacy.delete.icloud¦iCloudのバックアップも削除¦Eliminar también mis respaldos de iCloud¦Excluir também meus backups do iCloud¦Supprimer aussi mes sauvegardes iCloud
+privacy.delete.hold¦長押しで削除¦Mantén para eliminar¦Segure para excluir¦Maintenir pour supprimer
+privacy.deleted¦削除しました。¦Eliminado.¦Excluído.¦Supprimé.
+privacy.summary¦広告なし。アカウントなし。追跡なし。¦Sin anuncios. Sin cuenta. Sin rastreo.¦Sem anúncios. Sem conta. Sem rastreamento.¦Pas de pub. Pas de compte. Pas de pistage.
+privacy.leaves.email¦問題の報告：送信するメールに書かれた内容だけです。¦Reportes de problemas: solo lo que va en el correo que envíes.¦Relatos de problemas: só o que vai no e-mail que você enviar.¦Signalements : seulement le contenu du courriel que tu envoies.
+backup.title¦バックアップと復元¦Respaldo y restauración¦Backup e restauração¦Sauvegarde et restauration
+backup.fileName¦{appName}の地図 {date}¦{appName} mapa {date}¦{appName} mapa {date}¦{appName} carte {date}
+backup.icloud¦自分のiCloudにバックアップ¦Respaldar en mi iCloud¦Fazer backup no meu iCloud¦Sauvegarder dans mon iCloud
+backup.last¦前回のバックアップ：{date}¦Último respaldo: {date}¦Último backup: {date}¦Dernière sauvegarde : {date}
+backup.never¦まだバックアップしていません¦Aún sin respaldo¦Ainda sem backup¦Aucune sauvegarde pour l'instant
+backup.now¦今すぐバックアップ¦Respaldar ahora¦Fazer backup agora¦Sauvegarder maintenant
+backup.export¦「ファイル」にコピーを保存¦Guardar una copia en Archivos¦Salvar uma cópia em Arquivos¦Enregistrer une copie dans Fichiers
+backup.import¦ファイルから復元¦Restaurar desde un archivo¦Restaurar de um arquivo¦Restaurer à partir d'un fichier
+backup.restoreICloud¦iCloudから復元¦Restaurar desde iCloud¦Restaurar do iCloud¦Restaurer à partir d'iCloud
+backup.confirm.title¦このバックアップを復元しますか？¦¿Restaurar este respaldo?¦Restaurar este backup?¦Restaurer cette sauvegarde?
+backup.confirm.body¦{date}のバックアップ（晴らした道{distance}）。¦Respaldo del {date} con {distance} de calles despejadas.¦Backup de {date} com {distance} de ruas reveladas.¦Sauvegarde du {date} : {distance} de rues dégagées.
+backup.confirm.replace¦今のデータと置きかえる¦Reemplazar lo que hay¦Substituir o que está aqui¦Remplacer ce qui est ici
+backup.confirm.combine¦両方をまとめる¦Combinar ambos¦Juntar os dois¦Fusionner les deux
+backup.working¦地図を荷造り中¦Empacando tu mapa¦Empacotando seu mapa¦On emballe ta carte
+backup.restoring¦地図を荷ほどき中¦Desempacando tu mapa¦Desempacotando seu mapa¦On déballe ta carte
+backup.done¦バックアップしました。¦Respaldo listo.¦Backup concluído.¦Sauvegarde terminée.
+backup.restored¦おかえりなさい。地図はここにあります。¦Qué bueno que volviste. Aquí está tu mapa.¦Que bom te ver de novo. Seu mapa está aqui.¦Bon retour! Ta carte est là.
+backup.none¦バックアップが見つかりません。¦No se encontraron respaldos.¦Nenhum backup encontrado.¦Aucune sauvegarde trouvée.
+backup.error.icloudOff¦iCloudを使えません。「設定」でiCloudにサインインするか、「ファイル」にコピーを保存してください。¦iCloud no está disponible. Inicia sesión en iCloud en Configuración o guarda una copia en Archivos.¦O iCloud não está disponível. Entre no iCloud em Ajustes ou salve uma cópia em Arquivos.¦iCloud n'est pas disponible. Ouvre une session iCloud dans Réglages ou enregistre une copie dans Fichiers.
+backup.error.icloudFull¦iCloudの空き容量がありません。代わりに「ファイル」にコピーを保存してください。¦Tu iCloud está lleno. Mejor guarda una copia en Archivos.¦Seu iCloud está cheio. Salve uma cópia em Arquivos.¦Ton espace iCloud est plein. Enregistre plutôt une copie dans Fichiers.
+backup.error.badFile¦そのファイルは{appName}のバックアップではありません。¦Ese archivo no es un respaldo de {appName}.¦Esse arquivo não é um backup de {appName}.¦Ce fichier n'est pas une sauvegarde {appName}.
+backup.error.newer¦このバックアップは新しいバージョンのものです。先にアプリをアップデートしてください。¦Este respaldo es de una versión más nueva. Actualiza la app primero.¦Este backup é de uma versão mais nova. Atualize o app primeiro.¦Cette sauvegarde vient d'une version plus récente. Mets d'abord l'appli à jour.
+backup.error.failed¦バックアップが完了しませんでした。このiPhoneの地図は無事です。¦El respaldo no se completó. Tu mapa en este iPhone está a salvo.¦O backup não foi concluído. O mapa neste iPhone está seguro.¦La sauvegarde n'a pas abouti. Ta carte sur cet iPhone est intacte.
+backup.export.warning¦このファイルには自宅周辺とさんぽの記録が含まれます。人に見られない場所に保管してください。¦Este archivo incluye la zona de tu casa y tus caminatas. Guárdalo en un lugar privado.¦Este arquivo guarda a área da sua casa e suas caminhadas. Deixe-o em um lugar privado.¦Ce fichier contient les environs de chez toi et tes balades. Garde-le en lieu sûr.
+credits.title¦クレジットとライセンス¦Créditos y licencias¦Créditos e licenças¦Mentions et licences
+credits.map¦地図：OpenFreeMap © OpenMapTiles。データはOpenStreetMapのもので、Open Database Licenseの下で提供されています。¦Mapa: OpenFreeMap © OpenMapTiles. Datos de OpenStreetMap, disponibles bajo la Open Database License.¦Mapa: OpenFreeMap © OpenMapTiles. Dados do OpenStreetMap, disponíveis sob a Open Database License.¦Carte : OpenFreeMap © OpenMapTiles. Données d'OpenStreetMap, offertes sous l'Open Database License.
+credits.weather¦天気データ：Apple Weather¦Datos del clima de Apple Weather¦Dados do clima do Apple Weather¦Données météo d'Apple Weather
+credits.weather.sources¦そのほかのデータ提供元¦Otras fuentes de datos¦Outras fontes de dados¦Autres sources de données
+credits.weather.unavailable¦現在、リアルタイムの天気を利用できません。¦El clima en vivo no está disponible ahora.¦O clima ao vivo não está disponível agora.¦La météo en direct n'est pas disponible pour le moment.
+credits.city¦自治体データ：{source}¦Datos de la ciudad: {source}¦Dados da cidade: {source}¦Données municipales : {source}
+credits.stories¦各物語には出典を表示しています。¦Cada historia indica su fuente.¦Cada história mostra sua fonte.¦Chaque récit indique sa source.
+credits.fonts¦フォント：Jersey 15、DotGothic16（SIL Open Font License 1.1）。¦Fuentes Jersey 15 y DotGothic16, SIL Open Font License 1.1.¦Fontes Jersey 15 e DotGothic16, SIL Open Font License 1.1.¦Polices Jersey 15 et DotGothic16, SIL Open Font License 1.1.
+error.data.title¦保存した地図を開けませんでした¦No se pudo abrir tu mapa guardado¦Não foi possível abrir seu mapa salvo¦Impossible d'ouvrir ta carte enregistrée
+error.data.body¦何も削除されていません。もう一度試すか、バックアップから復元してください。¦No se borró nada. Reintenta o restaura un respaldo.¦Nada foi apagado. Tente de novo ou restaure um backup.¦Rien n'a été supprimé. Réessaie ou restaure une sauvegarde.
+error.data.restore¦バックアップから復元¦Restaurar un respaldo¦Restaurar um backup¦Restaurer une sauvegarde
+error.link¦そのページを開けませんでした。¦No se pudo abrir esa página.¦Não foi possível abrir essa página.¦Impossible d'ouvrir cette page.
+widget.explorer.name¦探検¦Exploración¦Exploração¦Exploration
+widget.explorer.description¦ペットと、探検の進みぐあい。¦Tu mascota y cuánto has explorado.¦Seu pet e o quanto você já explorou.¦Ton compagnon et ce que tu as exploré.
+widget.quest.name¦今週のクエスト¦Esta semana¦Esta semana¦Cette semaine
+widget.quest.description¦毎週のクエストを表示します。¦Tu misión semanal.¦Sua missão da semana.¦Ta quête de la semaine.
+widget.percent¦{percent}を探検¦{percent} explorado¦{percent} explorado¦{percent} exploré
+widget.walk¦さんぽ¦Caminar¦Caminhar¦En route
+widget.empty¦はじめてのさんぽへ¦Da tu primera caminata¦Faça sua primeira caminhada¦Fais ta première balade
+widget.questProgress¦{done}/{total}¦{done}/{total}¦{done}/{total}¦{done}/{total}
+widget.config.title¦表示する地名¦Nombre del lugar¦Nome do lugar¦Nom du lieu
+widget.config.city¦街¦Ciudad¦Cidade¦Ville
+widget.config.area¦エリア¦Barrio¦Bairro¦Quartier
+intent.startWalk¦さんぽを始める¦Iniciar una caminata¦Iniciar uma caminhada¦Commencer une balade
+intent.finishWalk¦さんぽを終える¦Terminar la caminata¦Terminar a caminhada¦Terminer la balade
+live.walking¦さんぽ中¦Caminando¦Caminhando¦En balade
+live.newStreets¦新規{distance}¦Nuevo: {distance}¦Novo: {distance}¦Nouveau : {distance}
+live.finish¦終了¦Terminar¦Terminar¦Terminer
+live.finish.confirm¦もう一度タップで終了¦Toca para confirmar¦Toque para confirmar¦Touche pour confirmer
+live.resting¦ひと休み中¦Descansando¦Descansando¦Petite pause
+live.vehicle¦乗り物の速さ：カウントなし¦Vas en vehículo: no cuenta¦Em veículo: não conta¦En véhicule : non compté
+live.stale¦開いて記録を確認¦Abre para revisar¦Abra para conferir¦Ouvre pour vérifier
+live.saved¦さんぽを保存しました¦Caminata guardada¦Caminhada salva¦Balade enregistrée
+live.finding¦現在地を確認中¦Buscándote¦Procurando você¦On te cherche
+notification.stopped.title¦記録が止まりました¦Se detuvo la grabación¦A gravação parou¦Enregistrement arrêté
+notification.stopped.body¦{appName}を開くと、また雲を晴らせます。¦Abre {appName} para seguir despejando nubes.¦Abra {appName} para continuar abrindo as nuvens.¦Ouvre {appName} pour continuer à dissiper les nuages.
+notification.permission.title¦位置情報の設定が変わりました¦Cambió el ajuste de ubicación¦O ajuste de localização mudou¦Réglage de position modifié
+notification.permission.body¦位置情報を「常に」にするまで、自動記録はオフです。¦La grabación automática queda desactivada hasta que la ubicación esté en “Siempre”.¦A gravação automática fica desativada até a localização estar em “Sempre”.¦L'enregistrement automatique reste désactivé tant que la position n'est pas sur « Toujours ».
+notification.recap.title¦さんぽを保存しました¦Caminata guardada¦Caminhada salva¦Balade enregistrée
+notification.recap.body¦新しい道{distance}。¦{distance} de calles nuevas.¦{distance} de ruas novas.¦{distance} de nouvelles rues.
+notification.quest.title¦新しい1週間¦Nueva semana¦Semana nova¦Nouvelle semaine
+notification.quest.body¦今週：{quest}¦Esta semana: {quest}¦Esta semana: {quest}¦Cette semaine : {quest}
+notification.story.title¦近くに物語があります¦Hay una historia cerca¦Tem uma história por perto¦Un récit est tout près
+notification.story.body¦立ち止まったときに読んでみてください。¦Algo para leer cuando te detengas.¦Algo para ler quando você parar.¦De quoi lire quand tu t'arrêtes.
+plist.NSLocationWhenInUseUsageDescription¦位置情報を使って、歩いたり走ったり自転車に乗ったりした場所の雲を晴らし、地図に探検家を表示します。¦Tu ubicación despeja las nubes donde caminas, corres o andas en bici, y pone a tu personaje en el mapa.¦Sua localização abre as nuvens por onde você caminha, corre ou pedala e coloca seu personagem no mapa.¦Ta position sert à dissiper les nuages là où tu marches, cours ou roules à vélo, et à placer ton personnage sur la carte.
+plist.NSLocationAlwaysAndWhenInUseUsageDescription¦「常に」にすると、アプリを閉じていてもさんぽを自動で記録できます。いつでもオフにできます。¦Con “Siempre”, las caminatas pueden grabarse solas, incluso con la app cerrada. Puedes desactivarlo cuando quieras.¦Com “Sempre”, as caminhadas podem ser gravadas sozinhas, mesmo com o app fechado. Você pode desativar quando quiser.¦Avec « Toujours », tes balades peuvent s'enregistrer seules, même quand l'app est fermée. Tu peux désactiver cette option en tout temps.
+plist.NSLocationTemporaryUsageDescription.ClearClouds¦正しい道の雲を晴らすには、正確な位置情報が必要です。¦Se necesita la ubicación precisa para despejar las nubes en la calle correcta.¦A localização precisa é necessária para abrir as nuvens na rua certa.¦La position exacte est nécessaire pour dissiper les nuages sur la bonne rue.
+plist.NSMotionUsageDescription¦モーションデータで徒歩や自転車と車の移動を見分け、自分で移動した分だけ雲を晴らします。¦El movimiento ayuda a distinguir caminar y andar en bici de ir en auto, para que solo tus propios recorridos despejen nubes.¦O movimento ajuda a distinguir caminhada e bicicleta de carro, para que só os seus próprios trajetos abram as nuvens.¦Les données de mouvement distinguent la marche et le vélo de la conduite, pour que seuls tes propres déplacements dissipent les nuages.
+plist.NSPhotoLibraryAddUsageDescription¦地図のポストカードを「写真」に保存できるようにします。¦Permite guardar la postal de tu mapa en Fotos.¦Permite salvar o cartão-postal do seu mapa no app Fotos.¦Permet d'enregistrer ta carte postale dans Photos.
