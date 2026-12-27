@@ -12,3 +12,4 @@ Throwaway design work, not app code.
 Map data © OpenStreetMap contributors, available under the ODbL: https://www.openstreetmap.org/copyright
 Building heights: City of Vancouver open data.
 - `glass.src.html`, `toon.src.html`: fogged-glass prototypes (night city, 1930s cartoon city). `glass_night.py` and `glass_toon.py` draw their `city.jpg` and `meta.json`; they read `style_studies.py` (as `styles.py`) and the record data. Build with `python3 build_glass.py <dir> out.html [toon.src.html]`.
+- `reel.src.html`: cinematic 1930s 3D map. `reel_export.py` writes its `data.json` (reads `style_studies.py` as `styles.py`); paste that into the `/*DATA*/null` slot.
