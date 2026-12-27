@@ -13,3 +13,4 @@ Map data © OpenStreetMap contributors, available under the ODbL: https://www.op
 Building heights: City of Vancouver open data.
 - `glass.src.html`, `toon.src.html`: fogged-glass prototypes (night city, 1930s cartoon city). `glass_night.py` and `glass_toon.py` draw their `city.jpg` and `meta.json`; they read `style_studies.py` (as `styles.py`) and the record data. Build with `python3 build_glass.py <dir> out.html [toon.src.html]`.
 - `reel.src.html`: cinematic 1930s 3D map. `reel_export.py` writes its `data.json` (reads `style_studies.py` as `styles.py`); paste that into the `/*DATA*/null` slot.
+- `candy.src.html`: map-first candy prototype (MapLibre, OpenFreeMap tiles). `candy_tiles.py` downloads tiles (writes to `t/`, `f/`, needs `tj.json` from https://tiles.openfreemap.org/planet), `candy_routes.py` plans the sample walks (needs `mapbox-vector-tile`), then `python3 build_candy.py <dir> out.html`.
