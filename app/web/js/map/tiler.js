@@ -2,7 +2,7 @@
    It runs inside worker.js; where a worker cannot start, the map runs it on the main thread instead. */
 import { decodeTile } from './mvt.js';
 import { paintTile } from './raster.js';
-import { buildLut } from './palette.js';
+import { buildLut, buildVeil } from './palette.js';
 import { TILE, mod, lonToX, latToY } from './geo.js';
 
 const TILEJSON = 'https://tiles.openfreemap.org/planet';
@@ -19,7 +19,7 @@ const SPOTS = /^(cafe|restaurant|railway|park)$/;
 export function createTiler(post) {
   let lang = 'en', template = null, templateJob = null;
   const cache = new Map();                    // 'z/x/y' -> { data } | { job, abort }
-  let queue = [], light = 'day', season = 'summer', stamp = 0, luts = buildLut(), lutKey = 'day|summer';
+  let queue = [], light = 'day', season = 'summer', stamp = 0, luts = buildLut(), veils = buildVeil(), lutKey = 'day|summer';
   let loading = 0, pumping = false, dead = false;
 
   async function getTemplate() {
@@ -107,9 +107,9 @@ export function createTiler(post) {
       if (i >= 0) {
         const t = queue.splice(i, 1)[0], v = vectorOf(t), layers = cache.get(v.key).data;
         try {
-          const { pixels, sparks, built } = paintTile({ layers, L: t.L, x: t.x, y: t.y, zv: v.zv, light, season, luts });
+          const { pixels, veil, sparks, built } = paintTile({ layers, L: t.L, x: t.x, y: t.y, zv: v.zv, light, season, luts, veils });
           const names = collect(layers, t, v);
-          post({ type: 'tile', key: t.key, L: t.L, x: t.x, y: t.y, stamp, pixels: pixels.buffer, sparks, built, labels: names.labels, pois: names.pois }, [pixels.buffer]);
+          post({ type: 'tile', key: t.key, L: t.L, x: t.x, y: t.y, stamp, pixels: pixels.buffer, veil: veil.buffer, sparks, built, labels: names.labels, pois: names.pois }, [pixels.buffer, veil.buffer]);
         } catch (err) {
           console.warn('tile failed', t.key, err);
           post({ type: 'fail', key: t.key });
@@ -216,7 +216,7 @@ export function createTiler(post) {
       if (msg.type === 'init') { lang = String(msg.lang || 'en').slice(0, 2).toLowerCase(); getTemplate().catch(() => {}); }
       else if (msg.type === 'want') {
         light = msg.light; season = msg.season; stamp = msg.stamp;
-        if (lutKey !== light + '|' + season) { lutKey = light + '|' + season; luts = buildLut(light, season); }
+        if (lutKey !== light + '|' + season) { lutKey = light + '|' + season; luts = buildLut(light, season); veils = buildVeil(light, season); }
         queue = msg.tiles;
         const needed = new Set(queue.map(t => vectorOf(t).key));
         for (const [k, e] of cache) if (!e.data && !e.pinned && !needed.has(k) && loading >= PARALLEL) { e.abort.abort(); cache.delete(k); }

@@ -16,8 +16,8 @@ import { storyCard, foodCard, pinCard, newPin, campfireCard } from './cards.js';
 
 const CITY_ZOOM = 12;          // stories only when looking at a city or closer
 const FOOD_ZOOM = 16.3;        // one step closer than home, so the first view stays a map
-const HOME_ZOOM = 14;          // about 2.5 km across a phone: your part of town and what is around it
-const WIDEST_HOME = 10;        // where there is little on the map, open out as far as this (about 40 km)
+const HOME_ZOOM = 15.5;        // a few blocks each side, close enough for houses to read as little blocks
+const WIDEST_HOME = 13;        // where there is little on the map, open out one step: still close enough to be about you
 
 let state, cells, tracker, map;
 let position = null;           // {lat, lon, accuracy, t}
@@ -205,7 +205,7 @@ async function locate() {
     return;
   }
   if (!position || !running) { askLocation(); return; }
-  const v = map.getView(), near = v.zoom >= HOME_ZOOM;
+  const v = map.getView(), near = v.zoom >= HOME_ZOOM - .2;      // (the map rounds to whole pixels)
   map.setView({ lat: position.lat, lon: position.lon, zoom: near ? v.zoom : HOME_ZOOM }, { animate: true });
   map.setFollow(true);
   setFollowing(true);
@@ -376,15 +376,6 @@ function welcome() {
     button(t('welcome.locate'), askLocation, { kind: 'go' }),
     h('button', { class: 'textbtn', type: 'button', onclick: () => { closeWelcome(); save(0); } }, t('welcome.browse'))));
   paintSkin();
-  clearTheCard($('#layer .welcome'));
-}
-/** on a short phone the card would sit on half the world: move the world up so the lived-in part shows above it */
-function clearTheCard(card) {
-  const size = 256 * 2 ** map.getView().zoom;                        // the whole world, in screen pixels
-  if (state.view || size >= innerHeight) return;
-  const middle = Math.min(innerHeight / 2, card.offsetTop - .19 * size - 6);   // Cape Horn is .69 of the way down
-  const y = .5 + (innerHeight / 2 - middle) / size;
-  map.setView({ lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI });
 }
 function closeWelcome() {
   const card = $('#layer .welcome');
@@ -394,8 +385,12 @@ function closeWelcome() {
   state.seen = true;
 }
 
-/** the whole world (the engine stops at its widest), turned to the side the phone's clock says you are on */
-const worldView = () => ({ lat: 28, lon: Math.max(-180, Math.min(180, -new Date().getTimezoneOffset() / 4)), zoom: 0 });
+/** the whole world, as wide as the engine goes (the height of the screen), turned to the side the phone's clock
+    says you are on: the Americas, Europe and Africa, or Asia and Australia */
+function worldView() {
+  const east = -new Date().getTimezoneOffset() / 4;             // degrees east, roughly
+  return { lat: 20, lon: east < -15 ? -96 : east > 60 ? 108 : 16, zoom: 0 };
+}
 
 /* ---------- what the menu and cards may do ---------- */
 const app = {
@@ -523,7 +518,7 @@ async function start() {
     let permission = '';
     if (!native) { try { permission = (await navigator.permissions.query({ name: 'geolocation' })).state; } catch (e) { /* not offered */ } }
     if (permission !== 'denied') {
-      flyZoom = state.view && state.view.zoom >= 14 ? state.view.zoom : HOME_ZOOM;
+      flyZoom = state.view && state.view.zoom >= HOME_ZOOM - .2 ? state.view.zoom : HOME_ZOOM;
       startLocation();
     }
   } else if (state.paused) post({ type: 'pause' });

@@ -16,34 +16,18 @@ const C = {};
 const col = key => (C[key] === undefined ? (C[key] = ci(key)) : C[key]);
 const g = n => col('ground:' + n);
 
-/* buildings are the quietest thing on the map: warm neutrals, with a soft roof colour here and there.
-   Far out (flat roofs) they are one family of sand; close up a town reads as blocks, not confetti. */
-const FLAT = ['sand.deep', 'sand.deep', 'sand.trim'];
-const LOW = [
-  { roof: 'sand.trim', wall: 'earth.5', hi: 'earth.2' },
-  { roof: 'earth.3', wall: 'earth.4', hi: 'earth.1' },
-  { roof: 'earth.1', wall: 'sand.deep', hi: 'paper.white' },
-  { roof: 'sand.lo', wall: 'sand.deep', hi: 'sand.hi' },
-  { roof: 'orange.mid', wall: 'orange.lo', hi: 'orange.hi' }
-];
-const CALM = [
-  { roof: 'sand.trim', wall: 'earth.5', hi: 'earth.2' },
-  { roof: 'earth.1', wall: 'sand.deep', hi: 'paper.white' },
-  { roof: 'sand.lo', wall: 'sand.deep', hi: 'sand.hi' },
-  { roof: 'mist.hi', wall: 'mist.lo', hi: 'paper.white' }
-];
-const TALL = [
-  { roof: 'mist.hi', wall: 'mist.lo', hi: 'paper.white' },
-  { roof: 'paper.cream', wall: 'glass.lo', hi: 'paper.white' },
-  { roof: 'earth.1', wall: 'sand.deep', hi: 'paper.white' },
-  { roof: 'mist.hi', wall: 'glass.mid', hi: 'paper.white' }
-];
+/* buildings have coloured roofs and a darker side face. Mostly warm, with cream between so a dense town
+   reads as blocks and not confetti. */
+const roofOf = hue => ({ roof: hue + '.mid', wall: hue + '.lo', hi: hue + '.hi' });
+const LOW = ['terra', 'cream', 'mustard', 'terra', 'jade', 'cream', 'brick', 'terra', 'mustard', 'cream', 'jade', 'denim', 'brick', 'plum'].map(roofOf);
+const SMALL = ['terra', 'cream', 'mustard', 'terra', 'cream', 'jade', 'brick', 'terra', 'mustard', 'cream'].map(roofOf);
+const TALL = [roofOf('denim'), roofOf('cream'), roofOf('jade'), { roof: 'mist.hi', wall: 'glass.lo', hi: 'paper.white' }, roofOf('terra'), roofOf('plum')];
 
 /* road widths in art pixels by drawn level; the level below is used when one is missing */
 const WIDTHS = {
   motorway: { 6: 1, 9: 2, 12: 3, 14: 4, 15: 6, 16: 10, 17: 16, 18: 26 },
   trunk: { 7: 1, 10: 2, 12: 3, 14: 4, 15: 6, 16: 10, 17: 16, 18: 26 },
-  primary: { 8: 1, 11: 2, 13: 3, 14: 3, 15: 5, 16: 9, 17: 14, 18: 22 },
+  primary: { 8: 1, 11: 2, 13: 2, 14: 3, 15: 5, 16: 9, 17: 14, 18: 22 },
   secondary: { 9: 1, 12: 2, 14: 3, 15: 5, 16: 8, 17: 12, 18: 20 },
   tertiary: { 11: 1, 13: 2, 14: 2, 15: 4, 16: 7, 17: 11, 18: 18 },
   minor: { 12: 1, 14: 2, 15: 3, 16: 5, 17: 9, 18: 14 },
@@ -102,6 +86,42 @@ const PEAK2 = () => small('peak2', ['..#..', '.#w#.', '.#ws#', '#ssS#'], { '#': 
 const DUNE = () => small('dune', ['..##...', '.#..##.', '#.....#'], { '#': 'sand.trim' }, [3, 1]);
 const PINE = () => small('pine', ['.#.', '###', '.#.'], { '#': 'leaf.deep' }, [1, 2]);
 
+/* ---------- houses ----------
+   Close to home a real house is only a few art pixels across and comes out as a stripe. Small footprints are
+   drawn as little houses instead: a clear roof, a light wall, a dark outline and a shadow, one roof colour to a
+   neighbourhood. Each list is for one drawn level: the sizes to try, biggest first. */
+const HOUSE_HUES = ['terra', 'brick', 'mustard', 'terra', 'jade', 'mustard', 'terra', 'denim', 'brick', 'mustard'];
+const FAR_HUES = ['terra', 'mustard', 'terra', 'brick', 'mustard'];
+const HOUSES = {
+  15: [[
+    ['....kk....', '...khrk...', '..khhrrk..', '.khhhrrrk.', 'khhhhrrrrk', 'kkkkkkkkkk', '.kwwwwwsk.', '.kgwoowgk.', '.kwwoowsk.', '.kkkkkkkk.'],
+    ['.kkkkkkkk.', 'khhhhhhhhk', 'khhhhhhhhk', 'krrrrrrrrk', 'krrrrrrrrk', 'kddddddddk', '.kwwwwwsk.', '.kgwgoosk.', '.kwwwoosk.', '.kkkkkkkk.']
+  ], [
+    ['...kk...', '..khrk..', '.khhrrk.', 'khhhrrrk', 'kkkkkkkk', '.kgwosk.', '.kwwosk.', '.kkkkkk.'],
+    ['.kkkkkk.', 'khhhhhhk', 'krrrrrrk', 'krrrrrrk', 'kddddddk', '.kgwosk.', '.kwwosk.', '.kkkkkk.']
+  ]],
+  14: [[
+    ['...k...', '..khk..', '.khrrk.', 'khhrrrk', 'kkkkkkk', '.kgosk.', '.kkkkk.'],
+    ['.kkkkk.', 'khhhhhk', 'krrrrrk', 'kdddddk', '.kgosk.', '.kwosk.', '.kkkkk.']
+  ]],
+  13: [[
+    ['.hhh.', 'hrrrr', 'ddddd', '.wks.'],
+    ['hhhh.', 'rrrrr', 'ddddd', '.wws.']
+  ]]
+};
+/* a footprint this small becomes a house: [most area, most side], in art pixels of the level */
+const SMALLEST = { 13: [16, 6], 14: [36, 9], 15: [96, 14] };
+const NUDGE = [0, 0, 0, -2, 0, 2, -2, 0, 2, 0, -3, -3, 3, 3, 3, -3, -3, 3, 0, -4, 0, 4, -5, 0, 5, 0];
+function houseSprite(level, size, shape, hue, night) {
+  return art(`h${level}.${size}.${shape}.${hue}.${night ? 1 : 0}`, () => {
+    const rows = HOUSES[level][size][shape];
+    return compileSprite(rows, {
+      k: level === 13 ? hue + '.lo' : 'ink.1', h: hue + '.hi', r: hue + '.mid', d: hue + '.lo',
+      w: 'cream.hi', s: 'sand.lo', g: night ? 'gold.hi' : 'blue.mid', o: 'earth.5'
+    }, [0, 0]);
+  });
+}
+
 /* ---------- geometry ---------- */
 function bboxOf(f) {
   if (f.bb) return f.bb;
@@ -134,13 +154,13 @@ function footprints(l, tx, ty, zv) {
     const cut = x0 < 0 || y0 < 0 || x1 > e || y1 > e;          // cut by the tile edge: both halves must match
     const wx = Math.round(((tx + (x0 + x1) / 2 / e) / n) * 4e6), wy = Math.round(((ty + (y0 + y1) / 2 / e) / n) * 4e6);
     b.seed = cut ? h32(Math.round(b.h), 7, 3) : h32(wx, wy, 5);
-    b.block = cut ? b.seed : h32(Math.round(wx / 7), Math.round(wy / 7), 6);
+    b.block = cut ? b.seed : h32(Math.round(wx / 10), Math.round(wy / 10), 6);
   }
   out.sort((a, b) => a.bb[3] - b.bb[3]);
   return (l.groups = out);
 }
 
-export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
+export function paintTile({ layers, L, x, y, zv, light, season, luts, veils }) {
   const f = 2 ** (L - zv), vx = Math.floor(x / f), vy = Math.floor(y / f), subx = x - vx * f, suby = y - vy * f;
   const world = 2 ** L * N;                                  // art pixels round the world at this level
   const gx0 = x * N - P, gy0 = y * N - P;                    // global art pixel of the buffer's corner
@@ -165,7 +185,7 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
   }
 
   const far = L <= 6;
-  const ice = L <= 4 ? 'glass.mid' : 'paper.white';       // a whole continent of white looks like a hole in the map
+  const ice = 'ice.mid';                                  // pale blue: a whole continent of white looks like a hole
   layer.clear(g(far ? 'leaf.mid' : 'leaf.hi'));
   const { idx, flg, zone, occ } = layer;
 
@@ -202,6 +222,10 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     for (const r of rings) layer.stroke(r, wd, toWater);
   }, 16);
 
+  /* open country: few buildings (or, farther out, few roads) in the whole vector tile, so some of its ground is sown */
+  const rural = L >= 13 ? !layers.building || footprints(layers.building, vx, vy, zv).length < 60
+    : (layers.transportation ? layers.transportation.features.length : 0) < 60;
+  paintMeadows();
   paintTextures();
 
   /* ----- piers ----- */
@@ -215,7 +239,7 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     else for (const r of rings) layer.stroke(r, clamp(5 / mpp, 1, 8), deck);
   });
 
-  /* ----- paving around buildings, so towns are streets and squares rather than houses on a lawn ----- */
+  /* ----- paving around the big buildings, so towns are streets and squares; houses keep their lawns ----- */
   const blocks = L >= 13 && layers.building ? footprints(layers.building, vx, vy, zv) : [];
   const bs = layers.building ? (N * f) / layers.building.extent : 0;
   const box = P - subx * N, boy = P - suby * N;
@@ -225,24 +249,41 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     if (x0 * bs + box > W + 16 || x1 * bs + box < -16 || y0 * bs + boy > W + 40 || y1 * bs + boy < -16) continue;
     near.push({ b, rings: b.geom.map(r => move(r, bs, box, boy)) });
   }
+  const big = [], homes = [];
+  const house = SMALLEST[L];
+  for (const n of near) {
+    const r = n.rings[0];
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < r.length; i += 2) {
+      x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]);
+    }
+    const area = (x1 - x0) * (y1 - y0);
+    if (house && area < house[0] && Math.max(x1 - x0, y1 - y0) < house[1] && (n.b.h || 5) <= 16) {
+      /* sheds and garages are dropped; a house belongs to the one tile its middle is in */
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      if (area >= (L === 15 ? 5 : L === 14 ? 1.5 : 0.4) && cx >= P && cy >= P && cx < P + N && cy < P + N) homes.push({ cx, cy, seed: n.b.seed });
+    } else big.push(n);
+  }
   if (L >= 15) {
     const halo = L >= 17 ? 9 : L === 16 ? 7 : 4;
     const pave = i => { const k = zone[i]; if (k === Z.LAND || k === Z.HOMES) { zone[i] = Z.PAVED; idx[i] = g('sand.mid'); } };
-    for (const n of near) for (const r of n.rings) layer.stroke([...r, r[0], r[1]], halo, pave);
+    for (const n of big) for (const r of n.rings) layer.stroke([...r, r[0], r[1]], halo, pave);
   }
-
   paintRoads();
   paintBorders();
-  paintBuildings(near);
+  paintBuildings(big);
+  paintHouses(homes);
+  paintMosaic();
   paintDecor();
 
   /* ----- indexes to colours, cropped to the tile ----- */
-  const lut = luts, out = new Uint32Array(N * N);
+  const lut = luts, out = new Uint32Array(N * N), veil = new Uint32Array(N * N);
   let built = 0;                                             // road and building pixels: is there anything here?
   for (let j = 0; j < N; j++) {
     let i = (j + P) * W + P;
     for (let k = j * N, end = k + N; k < end; k++, i++) {
       out[k] = lut[flg[i]][idx[i]];
+      veil[k] = veils[flg[i]][idx[i]];
       if (occ[i] & (OCC.ROAD | OCC.BUILDING)) built++;
     }
   }
@@ -251,14 +292,14 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     const k = (sparks[i + 1] + P) * W + sparks[i] + P;
     if (zone[k] === Z.WATER && !(occ[k] & (OCC.ROAD | OCC.BUILDING | OCC.RAIL))) open.push(sparks[i], sparks[i + 1], sparks[i + 2]);
   }
-  return { pixels: out, sparks: open, built };
+  return { pixels: out, veil, sparks: open, built };
 
   /* ===================================================================== */
   function useOrder(c) { return c === 'residential' ? 0 : c === 'pitch' || c === 'playground' || c === 'track' ? 30 : 5; }
   function useStyle(c) {
     switch (c) {
       case 'residential': case 'suburb': case 'neighbourhood': case 'quarter':
-        return c !== 'residential' ? null : L <= 12 ? ['sand.mid', Z.HOMES] : ['leaf.hi', Z.HOMES];
+        return c !== 'residential' ? null : L <= 13 ? ['sand.mid', Z.HOMES] : ['leaf.hi', Z.HOMES];
       case 'commercial': case 'retail': return ['sand.mid', Z.PAVED];
       case 'industrial': case 'garages': case 'military': case 'quarry': case 'railway': return ['sand.lo', Z.PAVED];
       case 'school': case 'university': case 'college': case 'kindergarten': case 'hospital': case 'library': case 'bus_station': return ['sand.hi', Z.PAVED];
@@ -391,6 +432,38 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     }
   }
 
+  /** open ground is not one flat green: calm uneven meadows, a few mown or sown, hedges between some */
+  function paintMeadows() {
+    if (far || L < 11) return;
+    const S = L >= 15 ? 64 : L === 14 ? 44 : L === 13 ? 34 : 26;
+    /* one seed to a square: worked out once, then every pixel looks at the nine round it */
+    const a0 = Math.floor(gx0 / S) - 1, b0 = Math.floor(gy0 / S) - 1, n = Math.ceil(W / S) + 3;
+    const seed = new Int32Array(n * n * 3);
+    for (let b = 0, o = 0; b < n; b++) for (let a = 0; a < n; a++, o += 3) {
+      const q = h32(a0 + a, b0 + b, 31);
+      seed[o] = (a0 + a) * S + (q % S); seed[o + 1] = (b0 + b) * S + ((q >>> 8) % S); seed[o + 2] = q >>> 16;
+    }
+    const mid = g('leaf.mid'), low = g('leaf.lo'), wheat = g('sand.hi'), stubble = g('sand.lo');
+    for (let j = 0, k = 0; j < W; j++) {
+      const gy = gy0 + j, row = (Math.floor(gy / S) - b0 - 1) * n;
+      for (let i = 0; i < W; i++, k++) {
+        if (zone[k] !== Z.LAND) continue;
+        const gx = gx0 + i, at = row + Math.floor(gx / S) - a0 - 1;
+        let d1 = 1e9, d2 = 1e9, kind = 0, next = 0;
+        for (let b = 0; b < 3; b++) for (let a = 0; a < 3; a++) {
+          const o = (at + b * n + a) * 3, dx = seed[o] - gx, dy = (seed[o + 1] - gy) * 1.3, d = dx * dx + dy * dy;
+          if (d < d1) { d2 = d1; d1 = d; next = kind; kind = seed[o + 2]; } else if (d < d2) { d2 = d; next = seed[o + 2]; }
+        }
+        const look = kind % 8;
+        if (L >= 13 && ((kind ^ next) & 3) === 0 && Math.sqrt(d2) - Math.sqrt(d1) < 2.2) { if (((gx + 2 * gy) % 3 + 3) % 3) idx[k] = low; }
+        else if (look < 2) idx[k] = mid;
+        else if (look === 2) { if ((((gy - (gx >> 2)) % 5) + 5) % 5 === 0) idx[k] = mid; }
+        else if (look === 3 && rural) idx[k] = (((gx + (gy >> 1)) % 4) + 4) % 4 ? wheat : stubble;
+        else if (L >= 15 && look === 4 && h32(gx, gy, 1) % 61 === 0) idx[k] = col(h32(gx, gy, 2) & 1 ? 'gold.hi' : 'paper.white');
+      }
+    }
+  }
+
   /** tufts, furrows and paving lines: what makes the flat colours read as ground */
   function paintTextures() {
     const tuft = g('leaf.mid'), dark = g('leaf.lo'), deep = g('leaf.deep'), line = g('sand.lo'), trim = g('sand.trim');
@@ -442,7 +515,8 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
       if (ft.type === 2 && p.class === 'ferry') { ferries.push(...rings); return; }
       if (p.class === 'rail' || p.class === 'transit') { if (ft.type === 2 && p.brunnel !== 'tunnel' && L >= 10 && !(p.service && L < 15)) rails.push(...rings); return; }
       const cls = roadClass(p);
-      if (!cls) return;
+      /* back lanes, driveways and parking aisles are only noise until you are right up close */
+      if (!cls || (cls === 'service' && L <= 15)) return;
       const w = widthOf(cls, L);
       if (!w) return;
       if (ft.type === 3) {                                          // pedestrian squares
@@ -451,6 +525,8 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
       }
       if (ft.type !== 2 || p.brunnel === 'tunnel') return;
       const walk = cls === 'path';
+      /* nor sidewalks and crossings: trails and pedestrian streets are what a map at this size is for */
+      if (walk && L <= 15 && p.subclass !== 'path' && p.subclass !== 'pedestrian') return;
       let width = w;
       if (walk && p.subclass === 'pedestrian') width = widthOf('minor', L) || w;
       if (walk && L >= 15 && (p.subclass === 'platform' || p.subclass === 'corridor')) return;
@@ -487,9 +563,9 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
         for (const ring of r.rings) layer.stroke(ring, r.w, road(fill));
       }
       if (street && L >= 15) for (const r of cars) {
-        if (r.w < 5 || r.rank < RANK.tertiary) continue;
-        const c = r.rank >= RANK.secondary && r.cls !== 'motorway' ? col('gold.mid') : col('paper.cream');
-        for (const ring of r.rings) layer.dashes(ring, 4, 5, (a, b, c2, d) => layer.line(a, b, c2, d, i => { idx[i] = c; }));
+        if (r.w < 5 || r.rank < (L === 15 ? RANK.primary : RANK.secondary)) continue;
+        const c = r.cls !== 'motorway' ? col('gold.mid') : col('paper.cream');
+        for (const ring of r.rings) layer.dashes(ring, 3, 7, (a, b, c2, d) => layer.line(a, b, c2, d, i => { idx[i] = c; }));
       }
     }
 
@@ -514,14 +590,16 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
       if (r.cls === 'motorway' || r.cls === 'trunk') return col('gold.lo');
       return L >= 15 ? g('sand.hi') : 0;
     }
-    if (r.w < 2) return 0;
+    if (r.w < 2 || (L >= 9 && r.cls !== 'motorway' && r.cls !== 'trunk')) return 0;
     return col(r.cls === 'motorway' ? 'orange.lo' : r.cls === 'trunk' || r.cls === 'primary' ? 'gold.deep' : 'sand.deep');
   }
   function fillOf(r, street) {
-    if (street) return r.cls === 'service' ? col('stone.hi') : col('stone.mid');
+    if (street) return r.rank >= RANK.secondary ? col('road.main') : col('road.side');
     if (r.cls === 'motorway') return col('orange.mid');
-    if (r.cls === 'trunk' || r.cls === 'primary') return col('gold.mid');
-    return col(r.cls === 'minor' ? (L >= 12 ? 'paper.cream' : 'sand.hi') : 'paper.white');
+    const soft = L >= 11 && L <= 13;                         // the town is the picture there, not the streets
+    if (r.cls === 'trunk' || (r.cls === 'primary' && !soft)) return col('gold.mid');
+    if (r.cls === 'primary') return col('gold.hi');
+    return col(r.cls === 'minor' ? (soft ? 'sand.hi' : 'paper.cream') : soft ? 'paper.cream' : L >= 12 ? 'paper.white' : r.cls === 'secondary' || r.cls === 'tertiary' ? 'paper.white' : 'sand.hi');
   }
   function paintPath(r) {
     if (L < 14) return;
@@ -557,13 +635,14 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
 
   function paintBuildings(list) {
     if (!list.length) return;
-    const lo = L <= 14 ? 1 : L === 15 ? 1 : L === 16 ? 3 : L === 17 ? 5 : 8;
-    const hi = L <= 14 ? 2 : L === 15 ? 5 : L === 16 ? 11 : L === 17 ? 20 : 30;
+    const lo = L <= 13 ? 1 : L === 14 ? 2 : L === 15 ? 3 : L === 16 ? 4 : L === 17 ? 6 : 8;
+    const hi = L <= 13 ? 1 : L === 14 ? 4 : L === 15 ? 7 : L === 16 ? 14 : L === 17 ? 22 : 30;
     /* up to walking zoom a roof never hides a street: the map comes first */
     const blocked = L <= 16 ? OCC.ROAD : 0;
     const night = light !== 'day';
     for (const { b, rings } of list) {
-      const hm = b.h || 5, h = clamp(Math.round((hm * (L <= 15 ? 0.25 : 0.4)) / mpp), lo, hi);
+      const hm = b.h || 5;
+      let h = clamp(lo - 1 + Math.round((hm * (L <= 15 ? 0.3 : 0.4)) / mpp), lo, hi);
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (let i = 0; i < rings[0].length; i += 2) {
         x0 = Math.min(x0, rings[0][i]); x1 = Math.max(x1, rings[0][i]);
@@ -571,29 +650,37 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
       }
       const area = (x1 - x0) * (y1 - y0);
       if (area < (L <= 13 ? 5 : 2)) continue;
-      /* small houses share their block's colour, mostly a warm one, so a dense town reads as blocks, not confetti */
-      const tiny = area < (L <= 15 ? 60 : 110);
-      const tall = hm > 24, pick = tiny && b.seed % 4 ? b.block : b.seed;
-      const ramp = tall ? TALL[b.seed % TALL.length] : tiny && b.seed % 5 ? CALM[pick % CALM.length] : LOW[pick % LOW.length];
-      const farRoof = L <= 14 ? col(FLAT[b.block % FLAT.length]) : 0;
+      if (L <= 15) h = Math.min(h, Math.max(lo, Math.round(Math.sqrt(area) / 3)));       // a small house is not all wall
+      /* small houses mostly share their block's colour, so a dense town reads as blocks, not confetti */
+      const tiny = area < (L <= 15 ? 42 : 110);
+      const tall = hm > (L <= 15 ? 40 : 24), pick = area < 300 && b.seed % 4 ? b.block : b.seed;
+      const hues = area < 300 ? SMALL : LOW;
+      /* from home outwards a neighbourhood shares its roof colour, houses and blocks alike: a town, not confetti */
+      const shared = L <= 15 && (L <= 13 || (area < 360 && b.seed % 5)) ? roofOf(hueAt(gx0 + Math.round((x0 + x1) / 2), gy0 + Math.round((y0 + y1) / 2))) : null;
+      const ramp = tall ? TALL[b.seed % TALL.length] : shared || hues[pick % hues.length];
       const roof = col(ramp.roof), wall = col(ramp.wall), light_ = col(ramp.hi);
       const paint = (i, c) => { if (occ[i] & blocked) return; idx[i] = c; flg[i] = 0; occ[i] |= OCC.BUILDING; };
       const put = c => i => paint(i, c);
       const fillWith = (rs, c) => layer.scan(rs, (row, a, z) => { for (let i = row * W + a; i < row * W + z; i++) paint(i, c); });
 
+      /* up to walking zoom a small courtyard is only a dark speck: leave it under the roof */
+      const shape = L <= 16 ? rings.filter((r, i) => !i || Math.abs(area2(r)) > 90) : rings;
+
       /* shadow to the south east */
       const sx = Math.max(1, Math.round(h * 0.55)), sy = Math.max(1, Math.round(h * 0.25));
-      const cast = rings.map(r => r.map((v, i) => v + (i & 1 ? sy : sx)));
+      const cast = shape.map(r => r.map((v, i) => v + (i & 1 ? sy : sx)));
       layer.scan(cast, (row, a, z) => { for (let i = row * W + a; i < row * W + z; i++) if (!(occ[i] & OCC.BUILDING)) flg[i] |= SHADOW_BIT; });
 
-      if (L <= 14) {
-        fillWith(rings.map(r => r.map((v, i) => (i & 1 ? v - 1 : v))), farRoof);
+      /* a pinch out, a block is a flat roof standing one pixel off its shadow */
+      if (L <= 13) {
+        fillWith(shape, wall);
+        fillWith(shape.map(r => r.map((v, i) => (i & 1 ? v - 1 : v))), roof);
         continue;
       }
 
       /* walls: every edge swept upwards, the ones facing south seen */
       const faces = [];
-      for (const r of rings) {
+      for (const r of shape) {
         const n = r.length;
         for (let i = 0; i < n; i += 2) {
           const ax = r[i], ay = r[i + 1], bx = r[(i + 2) % n], by = r[(i + 3) % n];
@@ -604,18 +691,19 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
         }
       }
       faces.sort((a, b2) => Math.max(a.ay, a.by) - Math.max(b2.ay, b2.by));
-      fillWith(rings, wall);
+      fillWith(shape, wall);
       for (const fc of faces) {
-        const sunlit = fc.nx < -0.4;
-        fillWith([[fc.ax, fc.ay, fc.bx, fc.by, fc.bx, fc.by - h, fc.ax, fc.ay - h]], sunlit ? roof : wall);
+        fillWith([[fc.ax, fc.ay, fc.bx, fc.by, fc.bx, fc.by - h, fc.ax, fc.ay - h]], wall);
         const left = Math.min(fc.ax, fc.bx), right = Math.max(fc.ax, fc.bx);
-        if (h >= 4 && right - left >= 5) {
-          const stepX = L >= 17 ? 5 : 3, stepY = L >= 17 ? 5 : 3, size = L >= 17 ? 2 : 1;
+        /* windows from walking zoom, or lit after dark; at home zoom by day they are only speckle */
+        if ((L >= 16 || night) && h >= (night ? 3 : 4) && right - left >= (L >= 16 ? 5 : 4)) {
+          const stepX = L >= 17 ? 5 : L === 16 || night ? 3 : 4, stepY = L >= 17 ? 5 : 3, size = L >= 17 ? 2 : 1;
           for (let px = Math.ceil(left) + 2; px <= Math.floor(right) - 1 - size; px += stepX) {
             const base = Math.round(fc.ay + ((fc.by - fc.ay) * (px + 0.5 - fc.ax)) / (fc.bx - fc.ax));
             for (let v = 2; v + size <= h; v += stepY) {
               const q = h32(px + gx0, base + gy0 - v, 21) % 10;
-              const glass = night ? (q < 4 ? col('gold.hi') : col('blue.lo')) : tall ? (q < 1 ? col('gold.hi') : col('blue.lo')) : (q < 4 ? col('gold.hi') : col('ink.1'));
+              const glass = night ? (q < 6 ? col('gold.hi') : col('blue.lo')) : tall ? (q < 2 ? col('water.sky') : col('blue.mid'))
+                : (q < 3 ? col('gold.hi') : L >= 16 ? col('ink.1') : wall);
               for (let a = 0; a < size; a++) for (let c = 0; c < size; c++) {
                 const k = (base - v - c - 1) * W + px + a;
                 if (idx[k] === wall || idx[k] === roof) layer.set(px + a, base - v - c - 1, glass);
@@ -632,7 +720,7 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
 
       /* upright edges only where the outline turns a real corner, so a round tower is not a picket fence;
          drawn before the roof, which then covers the ones round the back */
-      if (L >= 16) for (const r of rings) {
+      if (L >= 16) for (const r of shape) {
         const n = r.length;
         for (let i = 0; i < n; i += 2) {
           const px = r[i], py = r[i + 1];
@@ -646,7 +734,7 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
         }
       }
 
-      const top = rings.map(r => r.map((v, i) => (i & 1 ? v - h : v)));
+      const top = shape.map(r => r.map((v, i) => (i & 1 ? v - h : v)));
       fillWith(top, roof);
 
       /* roof detail */
@@ -671,18 +759,112 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
       }
 
       /* light on the north and west edges, then a dark outline */
-      const edge = L >= 16 ? col('ink.0') : tiny ? wall : col('ink.1');
+      /* up to home zoom a block is edged in its own dark shade: the dark outline is what picks the houses out */
+      const edge = L >= 16 ? col('ink.0') : wall;
       for (const r of top) {
         const n = r.length;
         for (let i = 0; i < n; i += 2) {
           const ax = r[i], ay = r[i + 1], bx = r[(i + 2) % n], by = r[(i + 3) % n];
           const len = Math.hypot(bx - ax, by - ay) || 1, nx = (by - ay) / len, ny = -(bx - ax) / len;
-          if (L >= 16 && (ny < -0.5 || nx < -0.6)) layer.line(ax - nx, ay - ny, bx - nx, by - ny, k => { if (idx[k] === roof) idx[k] = light_; });
+          if (L >= 15 && !tiny && (ny < -0.5 || nx < -0.6)) layer.line(ax - nx, ay - ny, bx - nx, by - ny, k => { if (idx[k] === roof) idx[k] = light_; });
           if (L >= 16 && area > 500 && len > 10) layer.line(ax - nx * 3.5, ay - ny * 3.5, bx - nx * 3.5, by - ny * 3.5, k => { if (idx[k] === roof) idx[k] = wall; });
           if (!tiny) layer.line(ax - nx * 0.4, ay - ny * 0.4, bx - nx * 0.4, by - ny * 0.4, put(edge));
         }
       }
       for (const fc of faces) layer.line(fc.ax - fc.nx * 0.4, fc.ay - fc.ny * 0.4, fc.bx - fc.nx * 0.4, fc.by - fc.ny * 0.4, put(edge));
+    }
+  }
+
+  /** the roof colour of the neighbourhood round a global art pixel: uneven patches a few houses across */
+  function hueAt(gx, gy) {
+    const S = L >= 15 ? 58 : L === 14 ? 40 : L === 13 ? 32 : 34, ci_ = Math.floor(gx / S), cj = Math.floor(gy / S);
+    let best = 1e9, hue = 0;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
+      const q = h32(ci_ + a, cj + b, 33);
+      const d = Math.hypot((ci_ + a) * S + (q % S) - gx, (cj + b) * S + ((q >>> 8) % S) - gy);
+      if (d < best) { best = d; hue = q >>> 16; }
+    }
+    /* farther out the roofs are two pixels each: warm ones only, or it is speckle */
+    return L <= 12 ? FAR_HUES[hue % FAR_HUES.length] : HOUSE_HUES[hue % HOUSE_HUES.length];
+  }
+
+  /** nothing built, no road and no water under this patch, with one pixel clear round it */
+  function clearFor(x0, y0, w, h) {
+    for (let y = y0 - 1; y <= y0 + h; y++) {
+      const inner = y >= y0 && y < y0 + h;
+      for (let x = x0 - 1; x <= x0 + w; x++) {
+        const o = occ[y * W + x];
+        if (o & OCC.BUILDING) return false;
+        if (inner && x >= x0 && x < x0 + w && (o & (OCC.ROAD | OCC.WATER | OCC.RAIL))) return false;
+      }
+    }
+    return true;
+  }
+
+  function stamp(sprite, x0, y0) {
+    for (let j = 0; j < sprite.h; j++) for (let i = 0; i < sprite.w; i++) {
+      if (sprite.px[j * sprite.w + i] === 255) continue;
+      const k = (y0 + j + 1) * W + x0 + i + 2;
+      if (!(occ[k] & OCC.BUILDING)) flg[k] |= SHADOW_BIT;
+    }
+    layer.sprite(sprite, x0, y0, OCC.BUILDING);
+    for (let j = 0; j < sprite.h; j++) occ.fill(OCC.BUILDING, (y0 + j) * W + x0, (y0 + j) * W + x0 + sprite.w);
+  }
+
+  function paintHouses(list) {
+    const sizes = HOUSES[L];
+    if (!sizes) return;
+    const night = light !== 'day';
+    list.sort((a, b) => a.cy - b.cy || a.cx - b.cx);
+    for (const home of list) {
+      const hue = hueAt(gx0 + Math.round(home.cx), gy0 + Math.round(home.cy));
+      /* the first size that finds room, nudged a little; a house with none is part of its neighbours */
+      placed: for (let size = 0; size < sizes.length; size++) {
+        const sprite = houseSprite(L, size, (home.seed >>> 5) % sizes[size].length, hue, night);
+        for (let n = 0; n < NUDGE.length; n += 2) {
+          const x0 = clamp(Math.round(home.cx - sprite.w / 2) + NUDGE[n], P, P + N - sprite.w - 2);
+          const y0 = clamp(Math.round(home.cy - sprite.h / 2) + NUDGE[n + 1], P, P + N - sprite.h - 1);
+          if (!clearFor(x0, y0, sprite.w, sprite.h)) continue;
+          stamp(sprite, x0, y0);
+          break placed;
+        }
+      }
+    }
+  }
+
+  /** streets on at least two sides, close by: a town even where the data does not say who lives there */
+  function meshed(x, y) {
+    let sides = 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      for (let d = 2; d <= 9; d++) if (occ[(y + dy * d) * W + x + dx * d] & OCC.ROAD) { sides++; break; }
+    }
+    return sides >= 3;
+  }
+
+  /** a step farther out the data has no houses, only "people live here": a mosaic of little roofs says it */
+  function paintMosaic() {
+    if (L !== 12 && L !== 13) return;
+    const step = 4;
+    for (let y = P + ((step - ((gy0 + P) % step)) % step); y + 4 < P + N; y += step) {
+      for (let x = P + ((step - ((gx0 + P) % step)) % step); x + 4 < P + N; x += step) {
+        const h = h32(gx0 + x, gy0 + y, 35);
+        const z = zone[(y + 1) * W + x + 2];
+        if (h % 9 === 0 || (z !== Z.HOMES && !(z === Z.LAND && meshed(x + 2, y + 1)))) continue;
+        if (occ[(y + 1) * W + x + 2] & (OCC.BUILDING | OCC.WATER)) continue;
+        if (z === Z.LAND) for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) {   // town ground, not lawn
+          const k = (y + b) * W + x + a;
+          if (zone[k] === Z.LAND && !(occ[k] & (OCC.ROAD | OCC.WATER))) idx[k] = g('sand.mid');
+        }
+        const hue = hueAt(gx0 + x, gy0 + y);
+        for (let a = 0; a < 3; a++) {
+          for (let row = 1; row <= 2; row++) {
+            const k = (y + row) * W + x + 1 + a;
+            if (occ[k] & (OCC.ROAD | OCC.BUILDING | OCC.WATER)) continue;
+            layer.set(x + 1 + a, y + row, col(hue + (row === 2 ? '.lo' : a ? '.mid' : '.hi')));
+          }
+          if (!(occ[(y + 3) * W + x + 2 + a] & OCC.ROAD)) flg[(y + 3) * W + x + 2 + a] |= SHADOW_BIT;
+        }
+      }
     }
   }
 
@@ -702,17 +884,20 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
     const put = (px, py, sprite, shadow) => items.push([py, px, sprite, shadow]);
     if (L <= 9) {
       /* a map from an old adventure: peaks along the ranges, little pines in the forests */
-      if (L <= 5 && L >= 2) for (const range of RANGES) for (const turn of [-1, 0, 1]) {
+      if (L <= 5 && L >= 1) for (const range of RANGES) for (const turn of [-1, 0, 1]) {
         const pts = [];
         for (const [la, lo] of range) pts.push((lonToX(lo) + turn) * world - gx0, latToY(la) * world - gy0);     // the whole range moves together
-        layer.dashes(pts, 1, L >= 5 ? 11 : L >= 3 ? 7 : 5, (a, b) => {
+        layer.dashes(pts, 1, L >= 5 ? 12 : L >= 3 ? 11 : 24, (a, b) => {
           const h = h32(Math.round(a + gx0), Math.round(b + gy0), 4);
-          const spread = L >= 5 ? 9 : L >= 3 ? 4 : 2;
-          for (let n = 0; n < (L >= 3 ? 3 : 1); n++) {
+          if (h % 6 === 0) return;                                  // a pass: ranges are not fences
+          const spread = L >= 5 ? 9 : 5;
+          for (let n = 0; n < 3; n++) {
             const q = h32(h, n, 6);
-            const px = Math.round(a + (n ? (q % (spread * 4)) - spread * 2 : (q % 3) - 1)), py = Math.round(b + (n ? ((q >>> 8) % (spread * 3)) - spread : 0));
+            /* far out the three stand shoulder to shoulder, one little massif */
+            const px = Math.round(a + (L < 3 ? [0, -4, 4][n] : n ? (q % (spread * 4)) - spread * 2 : (q % 5) - 2));
+            const py = Math.round(b + (L < 3 ? [1, -1, 0][n] : n ? ((q >>> 8) % (spread * 3)) - spread : ((q >>> 4) % 5) - 2));
             const under = px > 4 && py > 6 && px < W - 5 && py < W - 2 ? zone[py * W + px] : Z.WATER;
-            if (under !== Z.WATER && under !== Z.HOMES && under !== Z.PAVED) put(px, py, L >= 4 && n === 0 ? PEAK() : PEAK2());
+            if (under !== Z.WATER && under !== Z.HOMES && under !== Z.PAVED) put(px, py, L !== 3 && n === 0 ? PEAK() : PEAK2());
           }
         });
       }
@@ -725,7 +910,7 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
         if (k === Z.WOOD && h % 3) put(px, py, PINE());
         else if (k === Z.DESERT && h % 11 === 0) put(px, py, DUNE());
       }
-    } else if (L >= 13) {
+    } else if (L >= 12) {
       const size = L >= 17 ? 'l' : L === 16 ? 'm' : L === 15 ? 's' : 'xs';
       const gap = L >= 17 ? 17 : L === 16 ? 9 : L === 15 ? 7 : 6;
       const half = L >= 17 ? 5 : L === 16 ? 2 : 1;
@@ -744,7 +929,8 @@ export function paintTile({ layers, L, x, y, zv, light, season, luts }) {
           if (roll < 30 && free(px, py, half, PARKS)) put(px, py, treeSprite(roll < 6 ? 'fir' : 'round', size, roll < 6 ? '' : hue), true);
           else if (L >= 16 && roll < 36 && free(px, py, half, PARKS)) put(px, py, worldSprite(roll < 33 ? 'bush.leaf' : ['flowers.rose', 'flowers.gold', 'flowers.white', 'flowers.tulip'][h % 4]), false);
         } else if (k === Z.HOMES || k === Z.LAND) {
-          const want = k === Z.HOMES ? 16 : 3;
+          /* open ground has its trees in groves, the rest of it stays a meadow */
+          const want = k === Z.HOMES ? (L >= 13 ? 20 : 0) : swell(gx * 1.4, gy * 0.9) > 0.62 ? 62 : L >= 13 ? 5 : 1;
           if (roll < want && free(px, py, half, OPEN)) put(px, py, treeSprite(roll & 1 ? 'fir' : 'round', size, roll & 1 ? '' : hue), true);
           else if (L >= 16 && k === Z.LAND && roll > 98 && free(px, py, half, OPEN)) put(px, py, worldSprite(h & 1 ? 'bush.flower' : 'rock'), false);
         } else if (k === Z.PAVED && L >= 15) {

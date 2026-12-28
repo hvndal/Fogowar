@@ -37,6 +37,7 @@ const CORE = [
   'js/tracker.js',
   'js/ui.js',
   'js/map/canvas.js',
+  'js/map/clouds.js',
   'js/map/fog.js',
   'js/map/geo.js',
   'js/map/geography.js',

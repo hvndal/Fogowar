@@ -10,9 +10,9 @@ const FACES = [
 const CJK = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/;
 
 const STYLES = {
-  street: { fill: 'paper.white', line: 'ink.0' },
+  street: { fill: 'paper.white', line: 'ink.1' },
   path: { fill: 'sand.hi', line: 'ink.1' },
-  area: { fill: 'paper.cream', line: 'ink.0', upper: true },
+  area: { fill: 'paper.cream', line: 'ink.1', upper: true },
   city: { fill: 'paper.white', line: 'ink.0', big: true },
   town: { fill: 'paper.white', line: 'ink.0' },
   country: { fill: 'gold.hi', line: 'ink.0', upper: true },
@@ -145,7 +145,7 @@ export function ranking(l, z) {
   if (l.t === 'place') {
     switch (l.k) {
       case 'continent': return z < 2.6 && l.n !== 'Americas' && l.y < 0.8 ? [5, 'continent'] : null;   // no one walks Antarctica
-      case 'country': return z >= 1.6 && z < 6.5 && l.r <= (z < 2.5 ? 1 : z < 3.5 ? 2 : z < 4.5 ? 3 : z < 5.5 ? 4 : 20) ? [10 + l.r * 2, 'country'] : null;
+      case 'country': return z >= 1.6 && z < 6.5 && l.r <= (z < 3.5 ? 2 : z < 4.5 ? 3 : z < 5.5 ? 4 : 20) ? [10 + l.r * 2, 'country'] : null;
       case 'state': case 'province': return z >= 5.6 && z < 7.8 ? [40 + l.r, 'area'] : null;
       case 'city': return z >= 2.8 && z < 14.5 && l.r <= (z < 3.6 ? 1 : z < 4.5 ? 2 : z < 6 ? 4 : z < 8 ? 7 : 20) ? [14 + l.r * 2 - (l.cap === 2 ? 3 : 0), z < 5.6 ? 'town' : 'city'] : null;
       case 'town': return z >= 9 && z < 14.5 ? [50 + l.r, 'town'] : null;
@@ -161,7 +161,7 @@ export function ranking(l, z) {
     return z >= a && z < b ? [l.k === 'ocean' ? 8 : 90, 'water'] : null;
   }
   if (l.t === 'park') return z >= 13.5 ? [100 + Math.min(l.r, 30), 'park'] : null;
-  if (l.t === 'station') return z >= 15.4 ? [110, 'station'] : null;
+  if (l.t === 'station') return z >= 16 ? [110, 'station'] : null;
   if (l.t === 'mark') return z >= 3 && z < 11 ? [6, 'mark'] : null;          // the name under a famous place
   if (l.t === 'river') return z >= 13 ? [140, 'water'] : null;
   if (l.t === 'street') {
@@ -188,11 +188,13 @@ function along(p, lengths, at) {
  * budget: milliseconds. Drawing a new name is slow on a phone, so once the budget is spent the list is
  * returned as it is, marked `more`; names already drawn are cheap on the next call.
  */
-export function placeLabels(painter, labels, view, taken, budget = Infinity) {
+export function placeLabels(painter, labels, view, taken, budget = Infinity, busy = null) {
   const until = performance.now() + budget, before = painter.made();
   const { z, W, H, dpr } = view;
   const out = [], seen = new Map();
-  const hit = r => taken.some(o => r[0] < o[2] && o[0] < r[2] && r[1] < o[3] && o[1] < r[3]);
+  /* `busy` marks points a name should not lie on (the cloud bank): three points along the box are tried */
+  const hit = r => taken.some(o => r[0] < o[2] && o[0] < r[2] && r[1] < o[3] && o[1] < r[3])
+    || (!!busy && [0.1, 0.5, 0.9].some(k => busy(r[0] + (r[2] - r[0]) * k, (r[1] + r[3]) / 2)));
   const centreX = W / 2, centreY = H / 2;
   const queue = [];
   const streets = new Map();
@@ -210,7 +212,8 @@ export function placeLabels(painter, labels, view, taken, budget = Infinity) {
   for (const s of streets.values()) queue.push({ l: s.l, rank: s.rank, runs: s.runs, d: 0 });
   queue.sort((a, b) => a.rank[0] - b.rank[0] || a.d - b.d);
 
-  const limit = Math.round(6 + (W * H) / (dpr * dpr) / 33000);            // about 16 on a phone: a map, not a list
+  /* about 11 on a phone, fewer close to home where the little town is the thing to look at: a map, not a list */
+  const limit = Math.round((z >= 14.5 && z < 16.5 ? 1 : 5) + (W * H) / (dpr * dpr) / 55000);
   const gap = 4 * dpr;
   /* "34th Street - Penn Station" and "34th Street-Penn Station" are one name */
   const same = name => name.toLocaleLowerCase().replace(/[\s\-\u2010-\u2015.,'\u2019()]+/g, '');

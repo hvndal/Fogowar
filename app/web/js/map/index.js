@@ -1,4 +1,4 @@
-/* The map engine: a camera over the whole world, pixel-art tiles painted in a worker, a flat veil over what
+/* The map engine: a camera over the whole world, pixel-art tiles painted in a worker, soft cloud fog over what
    has not been explored, and the explorer, pet, markers and names on top.
 
    createMap(container, {lat, lon, zoom, lang}) -> {
@@ -10,10 +10,11 @@
    Zoom is Web Mercator zoom for 256 CSS px tiles. Events: 'marker'(id), 'longpress'({lat,lon}),
    'tap'({lat,lon}), 'move'(view), 'follow'(bool). */
 import { TILE, CELL_Z, clamp, lerp, mod, h32, lonToX, latToY, xToLon, yToLat, metresPerWorld } from './geo.js';
-import { cssOf, buildLut, ci } from './palette.js';
+import { cssOf, buildLut, buildVeil, ci } from './palette.js';
 import { compileSprite } from './canvas.js';
 import { ICONS, WORLD } from './sprites.js';
-import { createFog } from './fog.js';
+import { createFog, veilStrength } from './fog.js';
+import { LOOKS, BIG, cloudCanvas } from './clouds.js';
 import { loadFonts, createTextPainter, placeLabels, createGazetteer, ranking } from './labels.js';
 import { attachGestures } from './gestures.js';
 
@@ -27,7 +28,7 @@ const smooth = t => t * t * (3 - 2 * t);
 
 export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' } = {}) {
   const dpr = Math.min(3, window.devicePixelRatio || 1);
-  const KMIN = Math.max(2, Math.round(1.45 * dpr));        // fewest device pixels an art pixel gets at rest
+  const KMIN = Math.max(2, Math.round(1.3 * dpr));         // fewest device pixels an art pixel gets at rest
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const abort = new AbortController();
   const canvas = document.createElement('canvas');
@@ -36,6 +37,10 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
   container.prepend(canvas);
   const ctx = canvas.getContext('2d', { alpha: false });
+  /* ground, water and cloud are put together one canvas pixel to one art pixel, then enlarged onto the screen
+     once: a fraction of the work of blending each layer at the screen's size */
+  const scene = document.createElement('canvas');
+  const sctx = scene.getContext('2d', { alpha: false });
 
   let cssW = 0, cssH = 0, W = 0, H = 0;
   const cam = { x: lonToX(lon), y: latToY(lat), z: zoom };
@@ -48,6 +53,8 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   const painter = createTextPainter(dpr);
   const gazetteer = createGazetteer();
   let names = [], namesZoom = 0, namesDue = 0;
+  /* arriving somewhere new there is nothing to show until its tiles are painted: cloud covers the screen, then parts */
+  const cloak = { on: true, since: now(), at: now(), amount: 1 };
   const player = { on: false, x: 0, y: 0, from: null, to: null, t0: 0, dur: 0, moving: false, frames: null, pet: null, at: 0, dir: [-1, 0.2], petAt: null };
 
   const emit = (name, arg) => { for (const fn of events.get(name) || []) { try { fn(arg); } catch (e) { console.error(e); } } };
@@ -56,7 +63,8 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   const moved = () => { dirty = true; changedAt = now(); rested = false; };
 
   /* ---------- camera ---------- */
-  const minZoom = () => Math.max(0.5, Math.log2(Math.max(cssW, 320) / TILE));
+  /* the widest view still fills the screen, top to bottom: never a small map afloat in empty sea */
+  const minZoom = () => Math.max(0.5, Math.log2(Math.max(cssW, cssH, 320) / TILE));
   const levelFor = z => clamp(Math.floor(z - Math.log2(KMIN / dpr) + 1e-4), 0, MAX_LEVEL);
   /** the zoom nearest z at which every art pixel is a whole number of screen pixels */
   function crisp(z) {
@@ -78,8 +86,8 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   function frameOf(c, w, h, ratio) {
     const wpd = TILE * 2 ** c.z * ratio;                   // device pixels round the world
     return { c, wpd, W: w, H: h, ox: Math.round(w / 2 - c.x * wpd), oy: Math.round(h / 2 - c.y * wpd), z: c.z, dpr: ratio,
-      sx(x) { return this.ox + nearX(x, c.x) * wpd; }, sy(y) { return this.oy + y * wpd; },
-      wx(px) { return (px - this.ox) / wpd; }, wy(py) { return (py - this.oy) / wpd; } };
+      sx(x) { return this.ox + nearX(x, c.x) * this.wpd; }, sy(y) { return this.oy + y * this.wpd; },
+      wx(px) { return (px - this.ox) / this.wpd; }, wy(py) { return (py - this.oy) / this.wpd; } };
   }
   const screen = () => frameOf(cam, W, H, dpr);
   const worldAt = (x, y) => { const v = screen(); return { x: v.wx(x * dpr), y: v.wy(y * dpr) }; };
@@ -111,6 +119,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     const fit = Math.log2(cssW / TILE / Math.max(dist, 1e-9));
     const dip = screens > 1.5 ? Math.max(0, Math.min(cam.z, to.z) - Math.max(fit, minZoom())) : 0;
     const dur = clamp(320 + dip * 130 + Math.abs(to.z - cam.z) * 70, 300, 1800);
+    if ((screens > 1.5 || Math.abs(to.z - cam.z) > 3) && !cloak.on) { cloak.on = true; cloak.since = now(); }
     tween = { kind: 'fly', x0: cam.x, y0: cam.y, z0: cam.z, x1: cam.x + dx, y1: to.y, z1: to.z, dip, t0: now(), dur };
     moved();
   }
@@ -166,7 +175,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       c.width = c.height = TILE;
       const g = c.getContext('2d');
       g.putImageData(new ImageData(new Uint8ClampedArray(msg.pixels), TILE, TILE), 0, 0);
-      tiles.set(msg.key, { canvas: c, stamp: msg.stamp, labels: msg.labels, pois: msg.pois, sparks: msg.sparks, built: msg.built || 0, L: msg.L, x: msg.x, y: msg.y, used: frame });
+      tiles.set(msg.key, { canvas: c, veil: new Uint32Array(msg.veil), stamp: msg.stamp, labels: msg.labels, pois: msg.pois, sparks: msg.sparks, built: msg.built || 0, L: msg.L, x: msg.x, y: msg.y, used: frame });
       failed.delete(msg.key);
       gazetteer.add(msg.labels);
       trimTiles();
@@ -287,6 +296,15 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
   }
 
+  /** the veiled pixels under one chunk of fog (a quarter of a tile), from a coarser tile if need be */
+  function veilSource(L, cx, cy) {
+    for (let d = 0; d <= Math.min(L, STRETCH); d++) {
+      const t = tiles.get(`${L - d}/${cx >> (d + 1)}/${cy >> (d + 1)}`);
+      if (t && t.veil) { t.used = frame; return { px: t.veil, d }; }
+    }
+    return null;
+  }
+
   /* ---------- sprites on the screen ---------- */
   const art = new Map();
   let lut = buildLut();
@@ -316,7 +334,6 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   /** glints on open water and a boat here and there */
   function drawWaterLife(g, v, cover, t) {
     const a = v.wpd / (TILE * 2 ** cover.L);
-    if (a < 2) return;
     const s = calm.matches ? 0 : t / 1000, unit = Math.round(a);
     const foam = cssOf(light === 'night' ? 'blue.hi' : 'water.foam'), shine = cssOf(light === 'night' ? 'blue.mid' : 'water.shine');
     for (const q of cover.list) {
@@ -333,7 +350,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
         if (phase < 0.7) { g.fillStyle = foam; g.fillRect(x, y, unit, unit); }
         else if (phase < 1.6) { g.fillStyle = shine; g.fillRect(x - unit, y, unit * 3, unit); g.fillStyle = foam; g.fillRect(x, y - unit, unit, unit); }
       }
-      if (boat >= 0 && h32(q.x, q.y, 19) % 3 === 0 && cover.L >= 3) {
+      if (boat >= 0 && (cover.L <= 2 || h32(q.x, q.y, 19) % 3 === 0)) {
         const small = cover.L <= 9;
         const name = small ? 'sail' : h32(q.x, q.y, 23) % 2 ? 'boat.sail' : 'boat.ferry.sky';
         const spec = small ? SAIL : WORLD[name];
@@ -389,19 +406,20 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   /** which markers show, in what size, without piling up */
   function layoutMarkers(v) {
     const shown = [];
+    const far = v.z < DOT_BELOW && player.on;                  // the "you are here" dot keeps its own space
     const list = markers
       .filter(m => (m.kind === 'food' ? v.z >= 14.5 : m.kind === 'story' || m.kind === 'place' ? true : v.z >= 7))
       .sort((a, b) => MARKER_RANK[a.kind] - MARKER_RANK[b.kind]);
-    const placed = [];
+    const placed = far ? [[v.sx(player.x), v.sy(player.y)]] : [];
     for (const m of list) {
       const x = v.sx(m.x), y = v.sy(m.y);
       if (x < -30 * dpr || y < -20 * dpr || x > v.W + 30 * dpr || y > v.H + 60 * dpr) continue;
       const k = Math.max(1, Math.round((v.z < 10 ? 1.34 : m.kind === 'campfire' ? 1.7 : 2) * dpr));
-      const room = (m.kind === 'place' && v.z < 5 ? 28 : v.z < 10 ? 17 : m.kind === 'food' ? 30 : 24) * dpr;
+      const room = (m.kind === 'place' && v.z < 5 ? 46 : v.z < 10 ? 20 : m.kind === 'food' ? 30 : 24) * dpr;
       if (placed.some(p => Math.abs(p[0] - x) < room && Math.abs(p[1] - y) < room)) continue;
       placed.push([x, y]);
       shown.push({ m, x: Math.round(x), y: Math.round(y), k });
-      if (shown.length >= 80) break;
+      if (shown.length >= (v.z < 3 ? 7 : 80)) break;
     }
     return shown;
   }
@@ -425,8 +443,10 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
   }
 
-  function drawLabels(g, v, list) {
+  /* names over unexplored ground step back a little */
+  function drawLabels(g, v, list, L) {
     for (const l of list) {
+      g.globalAlpha = L !== undefined && store && fog.veiled(L, l.wx, l.wy) ? 0.72 : 1;
       const x = v.sx(l.wx), y = v.sy(l.wy);
       if (l.dot) {
         const d = Math.round(2 * dpr);
@@ -435,6 +455,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       }
       g.drawImage(l.bmp.canvas, Math.round(x + l.dx - l.bmp.w / 2), Math.round(y + l.dy - l.bmp.h / 2), l.bmp.w, l.bmp.h);
     }
+    g.globalAlpha = 1;
   }
 
   function gatherNames(cover) {
@@ -458,47 +479,59 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
     if (player.on) {
       const x = v.sx(player.x), y = v.sy(player.y), far = v.z < DOT_BELOW;
-      taken.push([x - (far ? 12 : 24) * dpr, y - (far ? 12 : 54) * dpr, x + (far ? 12 : 24) * dpr, y + (far ? 12 : 10) * dpr]);
+      /* close in, names keep off the clearing round you: that is the thing to look at */
+      const side = far ? 12 : v.z >= 12 ? 70 : 24, up = far ? 12 : v.z >= 12 ? 84 : 54, down = far ? 12 : v.z >= 12 ? 56 : 10;
+      taken.push([x - side * dpr, y - up * dpr, x + side * dpr, y + down * dpr]);
     }
-    names = placeLabels(painter, marks.concat(gatherNames(cover)), v, taken, 8);
+    const bank = store && v.z >= 12 ? (x, y) => fog.bank(cover.L, v.wx(x), v.wy(y)) : null;
+    names = placeLabels(painter, marks.concat(gatherNames(cover)), v, taken, 8, bank);
     namesZoom = v.z;
     if (names.more) namesDue = now() + 30;                  // the rest in a later frame
   }
 
-  const fogAlpha = z => clamp(0.3 + 0.024 * (z - 3), 0.3, 0.5);
-  function drawFog(g, v, cover, engine, source = store) {
-    const scale = v.wpd / (TILE * 2 ** cover.L);
-    const f = engine.render({ store: source, L: cover.L, scale, ox: v.ox, oy: v.oy, W: v.W, H: v.H, light });
-    g.globalAlpha = fogAlpha(v.z);
-    g.drawImage(f.canvas, Math.round(f.x), Math.round(f.y), Math.round(f.w), Math.round(f.h));
-    g.globalAlpha = 1;
-    /* far out a whole neighbourhood is smaller than a fingertip: one gold star stands for each patch explored */
-    if (f.spots.length) {
-      const k = Math.round(1.7 * dpr), grid = 34 * dpr, done = new Set(), star = sprite('star', STAR);
-      for (let i = 0; i < f.spots.length; i += 2) {
-        const x = f.x + f.spots[i] * scale, y = f.y + f.spots[i + 1] * scale;
-        if (x < -20 || y < -20 || x > v.W + 20 || y > v.H + 20) continue;
-        const key = (Math.round((x - v.ox) / grid) + 4096) * 16384 + Math.round((y - v.oy) / grid);
-        if (done.has(key)) continue;
-        done.add(key);
-        blit(g, star, x, y, 3, 3, k);
-      }
-    }
+  /** the cloud fog; `extra` overrides for a shared picture. Returns true while some of it is still to paint */
+  function drawFog(g, v, cover, engine, extra) {
+    return engine.draw(g, {
+      store, L: cover.L, scale: v.wpd / (TILE * 2 ** cover.L), ox: v.ox, oy: v.oy, W: v.W, H: v.H, light,
+      time: calm.matches ? 0 : now() / 1000, sight: player.on ? player : null, hurry: !!tween && tween.kind === 'fly', veil: veilSource, ...extra
+    });
   }
 
   /* Zoomed right out, the world is shorter than a phone is tall. The sea carries on past it, north and south,
      so the screen is all map. */
   let edges = null;
-  function drawEdges(g, v) {
+  function drawEdges(g, v, L) {
     const top = v.oy, bottom = v.oy + v.wpd;
     if (top <= 0 && bottom >= v.H) return;
-    if (!edges || edges.stamp !== stamp) {
-      const c = buildLut(light, season)[0][ci('water.mid')];
-      edges = { stamp, sea: `rgb(${c & 255},${(c >>> 8) & 255},${(c >>> 16) & 255})` };
+    const k = store ? veilStrength(L) : 0, key = stamp + k;
+    if (!edges || edges.key !== key) {
+      const c = buildLut(light, season)[0][ci('water.mid')], u = buildVeil(light, season)[0][ci('water.mid')];
+      const mix = shift => Math.round(((c >>> shift) & 255) * (1 - k) + ((u >>> shift) & 255) * k);
+      edges = { key, sea: `rgb(${mix(0)},${mix(8)},${mix(16)})` };
     }
     g.fillStyle = edges.sea;
     if (top > 0) g.fillRect(0, 0, v.W, top);
     if (bottom < v.H) g.fillRect(0, bottom, v.W, v.H - bottom);
+  }
+
+  /** the cloud that covers an arrival: whole at 1, parting to both sides and thinning on the way to 0 */
+  function drawCloak(g, v, amount) {
+    const a = smooth(amount), k = Math.max(2, Math.round(2 * dpr)), look = LOOKS[light] || LOOKS.day;
+    g.globalAlpha = a * a;
+    g.fillStyle = look.veil;
+    g.fillRect(0, 0, v.W, v.H);
+    const stepX = 62 * k, stepY = 34 * k;
+    for (let row = 0; row * stepY < v.H + stepY; row++) {
+      for (let col = -1; col * stepX < v.W + stepX; col++) {
+        const h = h32(col, row, 41);
+        const x = col * stepX + ((row & 1) * stepX) / 2 + ((h % 41) - 20) * k, y = row * stepY + (((h >>> 6) % 31) - 15) * k;
+        const c = cloudCanvas(light, BIG + ((h >>> 12) % 2), (h >>> 16) % 4);
+        const part = calm.matches ? 0 : (x < v.W / 2 ? -1 : 1) * (1 - a) * v.W * 0.55;
+        g.globalAlpha = Math.min(1, a * 1.3);
+        g.drawImage(c.canvas, Math.round(x + part - c.ax * k), Math.round(y - c.ay * k), c.w * k, c.h * k);
+      }
+    }
+    g.globalAlpha = 1;
   }
 
   /** passing birds by day: a small sign the map is alive */
@@ -520,20 +553,58 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
   }
 
+  /** after dark the explorer carries a warm light: three soft steps of it, in art pixels */
+  function lantern(g, art) {
+    const x = Math.round(art.sx(player.x)), y = Math.round(art.sy(player.y));
+    g.globalCompositeOperation = 'screen';
+    g.fillStyle = '#ffac3c';
+    for (const r of [70, 50, 30]) {
+      g.globalAlpha = 0.09;
+      g.beginPath();
+      for (let dy = -r; dy <= r; dy++) { const half = Math.round(Math.sqrt(r * r - dy * dy)); g.rect(x - half, y + dy, half * 2, 1); }
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  /** the ground and the fog over it, composed in art pixels and laid on the screen in one go */
+  function drawScene(v, cover, t) {
+    const scale = v.wpd / (TILE * 2 ** cover.L);
+    const ax = Math.floor(-v.ox / scale), ay = Math.floor(-v.oy / scale);
+    const w = Math.ceil(v.W / scale) + 2, h = Math.ceil(v.H / scale) + 2;
+    /* a little to spare, so a pinch does not reallocate the canvas at every step */
+    if (scene.width < w || scene.height < h || scene.width > w + 160 || scene.height > h + 320) { scene.width = w + 48; scene.height = h + 96; }
+    sctx.imageSmoothingEnabled = false;
+    const art = { ...v, W: w, H: h, ox: -ax, oy: -ay, wpd: TILE * 2 ** cover.L };
+    const flat = { L: cover.L, n: cover.n, size: TILE, list: cover.list };
+    drawEdges(sctx, art, cover.L);
+    drawTiles(sctx, art, flat);
+    if (scale >= 2) drawWaterLife(sctx, art, flat, t);
+    if (drawFog(sctx, art, flat, fog)) dirty = true;
+    if (light === 'night' && player.on && cover.L >= 12) lantern(sctx, art);
+    ctx.drawImage(scene, 0, 0, w, h, Math.round(v.ox + ax * scale), Math.round(v.oy + ay * scale), Math.round(w * scale), Math.round(h * scale));
+  }
+
   function render(t) {
     if (!W || !H) return;
     frame++;
+    const dt = clamp(t - cloak.at, 0, 64);
+    cloak.at = t;
     const v = screen(), cover = covering(v);
     request(cover, t);
     ctx.imageSmoothingEnabled = false;
-    drawEdges(ctx, v);
-    drawTiles(ctx, v, cover);
-    drawWaterLife(ctx, v, cover, t);
-    drawFog(ctx, v, cover, fog);
+    drawScene(v, cover, t);
     if (names.length && Math.abs(v.z - namesZoom) > 0.7) names = [];
     if (namesDue && t >= namesDue && !gesture && !tween && !fling) { namesDue = 0; placeNames(v, cover); }
-    drawLabels(ctx, v, names);
+    drawLabels(ctx, v, names, cover.L);
     drawMarkers(ctx, v, layoutMarkers(v), t);
+    if (cloak.on) {
+      cloak.amount = Math.min(1, cloak.amount + dt / 180);
+      /* part once landed with the ground painted; a slow or missing connection is not kept waiting */
+      if (!tween && t - cloak.since > 250 && (t - cloak.since > 5000 || cover.list.every(q => tiles.get(q.key)?.stamp === stamp))) cloak.on = false;
+    } else if (cloak.amount > 0) cloak.amount = Math.max(0, cloak.amount - dt / 700);
+    if (cloak.amount > 0) { drawCloak(ctx, v, cloak.amount); dirty = true; }
     drawPlayer(ctx, v, t);
     drawSky(ctx, v, t);
   }
@@ -659,9 +730,9 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
           out.width = width; out.height = height;
           const g = out.getContext('2d');
           g.imageSmoothingEnabled = false;
-          drawEdges(g, v);
+          drawEdges(g, v, cover.L);
           drawTiles(g, v, cover);
-          if (store) drawFog(g, v, cover, createFog(), hide.length ? without(store, hide) : store);
+          if (store) drawFog(g, v, cover, createFog(), { store: hide.length ? without(store, hide) : store, time: 0, sight: null, hurry: false, whole: true });
           /* area names only: street names would say too much */
           const list = gatherNames(cover).filter(l => (l.t === 'place' && l.k !== 'neighbourhood') || l.t === 'water');
           drawLabels(g, v, placeLabels(createTextPainter(ratio), list, v, []));
@@ -705,7 +776,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       moved();
     },
     setExplored(s) { store = s; fog.reset(); poke(); },
-    redrawFog() { fog.reset(); poke(); },
+    redrawFog() { poke(); },                        // the fog notices what changed by itself
     setPlayer(p) {
       if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) { player.on = false; player.to = null; poke(); return; }
       const t = now(), x = lonToX(p.lon), y = latToY(p.lat);
@@ -799,11 +870,6 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
   };
 }
-
-const STAR = {
-  legend: { k: 'ink.0', Y: 'gold.hi', y: 'gold.mid' },
-  anchor: [3, 3], frames: [['...k...', '..kYk..', 'kkYYYkk', 'kYYYYyk', '.kYYyk.', '.kyyyk.', 'kyk.kyk']]
-};
 
 const GULL = {
   legend: { k: 'ink.1', w: 'paper.white', c: 'mist.hi' }, anchor: [4, 2],
