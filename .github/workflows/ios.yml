@@ -16,7 +16,12 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # GitHub runs short of Apple-chip Macs at times and drops the job, so try two kinds at once.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     env:
       PROJECT: app/ios/Mosswalk.xcodeproj
@@ -121,7 +126,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: actions/upload-artifact@v6
         with:
-          name: Mosswalk-iphone-unsigned
+          name: Mosswalk-iphone-unsigned-${{ matrix.runner }}
           path: build/Mosswalk-unsigned.ipa
           if-no-files-found: error
 
@@ -129,7 +134,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: screenshot
+          name: screenshot-${{ matrix.runner }}
           path: build/screenshot.png
           if-no-files-found: warn
 
@@ -137,7 +142,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: logs
+          name: logs-${{ matrix.runner }}
           path: |
             build/*.log
             build/destinations.txt
