@@ -1,0 +1,76 @@
+{
+ "locales": {
+  "en-US": {
+   "name": "Mosswalk: Fog Walking Map",
+   "subtitle": "Explore and uncover your city",
+   "keywords": "run,bike,hike,travel,tracker,gps,pixel,adventure,discover,neighborhood,visited,places,world,war",
+   "promo": "The whole world starts under soft pixel clouds. Walk, run or cycle and watch your streets appear. No ads, no accounts.",
+   "description": "The whole world starts under cloud. It clears where you walk, run or cycle.\n\nMosswalk is a map first: the real world in bright pixel art, with your own explored ground filling in as you go.\n\nWHAT YOU CAN DO\n• Clear the clouds street by street, anywhere in the world\n• Keep recording with your iPhone locked in your pocket\n• Leave car and bus rides out: motion sensing is there so your own travel counts\n• Read short stories from Wikipedia about places around you, and stamp the ones you reach\n• Drop private pins with a note\n• Find campfires where you spend your time\n• Take on one weekly quest\n• Dress your pixel explorer and pick a dog, cat or raccoon\n• Share a postcard of your map, with home and private places left out\n\nYOURS\n• No ads and no accounts\n• Your walks stay on your phone. The map and stories are fetched for the area on screen\n• Pause location at any time. Save a backup file, or erase everything\n\nAlso in Japanese, Spanish, Portuguese and Canadian French.\n\nMap data from OpenStreetMap. Stories from Wikipedia, CC BY-SA 4.0. Maps and stories need a connection; your walk still counts without one."
+  },
+  "en-CA": {
+   "name": "Mosswalk: Fog Walking Map",
+   "subtitle": "See streets you have walked",
+   "keywords": "explore,run,cycle,bike,hiking,trail,neighbourhood,city,travel,gps,pixel,discover,places,world,war",
+   "promo": "Your city starts under soft pixel clouds. Walk, run or cycle to clear it, one block at a time. No ads, no accounts.",
+   "description": "The whole world starts under cloud. It clears where you walk, run or cycle.\n\nMosswalk is a map first: the real world in bright pixel art, with your own explored ground filling in as you go.\n\nWHAT YOU CAN DO\n• Clear the clouds street by street, anywhere in the world\n• Keep recording with your iPhone locked in your pocket\n• Leave car and bus rides out: motion sensing is there so your own travel counts\n• Read short stories from Wikipedia about places around you, and stamp the ones you reach\n• Drop private pins with a note\n• Find campfires where you spend your time\n• Take on one weekly quest\n• Pick colours and a hat for your pixel explorer and pick a dog, cat or raccoon\n• Share a postcard of your map, with home and private places left out\n\nYOURS\n• No ads and no accounts\n• Your walks stay on your phone. The map and stories are fetched for the area on screen\n• Pause location at any time. Save a backup file, or erase everything\n\nIn English and French, plus Japanese, Spanish and Portuguese.\n\nMap data from OpenStreetMap. Stories from Wikipedia, CC BY-SA 4.0. Maps and stories need a connection; your walk still counts without one."
+  },
+  "fr-CA": {
+   "name": "Mosswalk : carte à explorer",
+   "subtitle": "Marche, dissipe le brouillard",
+   "keywords": "vélo,course,quartier,ville,voyage,gps,pixel,randonnée,découverte,monde,aventure,sentier,quête",
+   "promo": "Le monde entier commence sous des nuages en pixels. Marche, cours ou pédale et vois tes rues apparaître. Sans pub ni compte.",
+   "description": "Le monde entier est sous les nuages. Ils se dissipent là où tu marches, cours ou pédales.\n\nMosswalk est d’abord une carte : le vrai monde en pixel art coloré, qui se révèle au fil de tes sorties.\n\nCE QUE TU PEUX FAIRE\n• Dissiper les nuages rue par rue, partout dans le monde\n• Continuer l’enregistrement avec l’iPhone verrouillé dans ta poche\n• Écarter les trajets en auto ou en autobus grâce à la détection du mouvement\n• Lire de courtes histoires tirées de Wikipédia sur les lieux autour de toi\n• Déposer des épingles privées avec une note\n• Trouver des feux de camp là où tu passes du temps\n• Relever une quête chaque semaine\n• Habiller ton explorateur et choisir un chien, un chat ou un raton laveur\n• Partager une carte postale en laissant de côté ta maison et tes lieux privés\n\nÀ TOI\n• Sans publicité ni compte\n• Tes marches restent sur ton téléphone. La carte et les histoires sont chargées pour la zone à l’écran\n• Mets la localisation en pause quand tu veux. Sauvegarde un fichier ou efface tout\n\nDonnées cartographiques d’OpenStreetMap. Histoires de Wikipédia, CC BY-SA 4.0. La carte et les histoires demandent une connexion."
+  },
+  "ja": {
+   "name": "Mosswalk: 歩いて霧が晴れる地図",
+   "subtitle": "散歩で街が現れるドット絵マップ",
+   "keywords": "お出かけ,ウォーキング,旅行,記録,探索,冒険,ランニング,サイクリング,世界地図,足跡,街歩き,塗りつぶし,白地図,ピクセル,位置情報",
+   "promo": "世界はふんわりしたドット絵の雲の下。歩く・走る・自転車で進むと、街が少しずつ現れます。広告もアカウント登録もありません。",
+   "description": "世界中が雲におおわれています。歩いた場所、走った場所、自転車で通った場所の雲が晴れていきます。\n\nMosswalkはまず地図です。本物の世界を明るいドット絵で表示し、自分で行った場所が少しずつ現れます。\n\nできること\n• 世界のどこでも、通りごとに雲を晴らす\n• iPhoneをロックしてポケットに入れたまま記録を続ける\n• モーションの情報を使って、車やバスでの移動を除く\n• まわりの場所についてのWikipediaの短いストーリーを読み、訪れたらスタンプ\n• 自分だけのピンとメモを残す\n• 長く過ごした場所にたき火が灯る\n• 週に一度のクエスト\n• ドット絵の探検家を着せ替え、犬・猫・アライグマから相棒を選ぶ\n• 自宅やプライベートな場所を除いて、地図の絵はがきを共有\n\n安心して使える\n• 広告もアカウント登録もありません\n• 歩いた記録はiPhoneに保存されます。地図とストーリーは画面に表示している範囲の分を読み込みます\n• いつでも位置情報を一時停止できます。バックアップの保存や全消去もできます\n\n地図データ: OpenStreetMap。ストーリー: Wikipedia（CC BY-SA 4.0）。地図とストーリーの表示には通信が必要です。"
+  },
+  "es-MX": {
+   "name": "Mosswalk: mapa para caminar",
+   "subtitle": "Explora y despeja la niebla",
+   "keywords": "correr,bici,senderismo,viaje,gps,pixel,aventura,ciudad,barrio,mundo,paseo,lugares,descubrir",
+   "promo": "El mundo empieza bajo nubes de píxeles. Camina, corre o pedalea y mira cómo aparecen tus calles. Sin anuncios ni cuentas.",
+   "description": "El mundo entero está bajo las nubes. Se despejan donde caminas, corres o andas en bici.\n\nMosswalk es ante todo un mapa: el mundo real en pixel art, que se va revelando con tus salidas.\n\nLO QUE PUEDES HACER\n• Despejar las nubes calle por calle, en cualquier parte del mundo\n• Seguir grabando con el iPhone bloqueado en el bolsillo\n• Dejar fuera los viajes en auto o autobús gracias a la detección de movimiento\n• Leer historias breves de Wikipedia sobre los lugares cercanos\n• Poner pines privados con una nota\n• Encontrar fogatas donde pasas tu tiempo\n• Cumplir una misión cada semana\n• Vestir a tu explorador y elegir perro, gato o mapache\n• Compartir una postal de tu mapa sin mostrar tu casa ni tus lugares privados\n\nTUYO\n• Sin anuncios ni cuentas\n• Tus caminatas se quedan en tu teléfono. El mapa y las historias se descargan para la zona en pantalla\n• Pausa la ubicación cuando quieras. Guarda una copia o borra todo\n\nDatos del mapa de OpenStreetMap. Historias de Wikipedia, CC BY-SA 4.0. El mapa y las historias necesitan conexión."
+  },
+  "pt-BR": {
+   "name": "Mosswalk: mapa de caminhada",
+   "subtitle": "Explore e descubra sua cidade",
+   "keywords": "névoa,corrida,bike,pedalar,trilha,viagem,gps,pixel,aventura,bairro,mundo,passeio,lugares,neblina",
+   "promo": "O mundo começa coberto por nuvens em pixel art. Caminhe, corra ou pedale e veja suas ruas aparecerem. Sem anúncios e sem conta.",
+   "description": "O mundo inteiro está sob as nuvens. Elas se abrem onde você caminha, corre ou pedala.\n\nMosswalk é antes de tudo um mapa: o mundo real em pixel art, revelado pelos seus trajetos.\n\nO QUE VOCÊ PODE FAZER\n• Abrir as nuvens rua por rua, em qualquer lugar do mundo\n• Continuar gravando com o iPhone bloqueado no bolso\n• Deixar de fora viagens de carro e ônibus com a detecção de movimento\n• Ler histórias curtas da Wikipédia sobre lugares por perto\n• Marcar pins particulares com uma nota\n• Encontrar fogueiras onde você passa o tempo\n• Cumprir uma missão por semana\n• Vestir seu explorador e escolher cachorro, gato ou guaxinim\n• Compartilhar um cartão-postal do mapa sem mostrar sua casa nem lugares particulares\n\nSEU\n• Sem anúncios e sem conta\n• Suas caminhadas ficam no seu celular. O mapa e as histórias são baixados para a área na tela\n• Pause a localização quando quiser. Salve um backup ou apague tudo\n\nDados do mapa do OpenStreetMap. Histórias da Wikipédia, CC BY-SA 4.0. O mapa e as histórias precisam de conexão."
+  }
+ },
+ "cpps": [
+  {
+   "name": "Stories",
+   "locale": "en-US",
+   "keywords": [
+    "travel",
+    "places"
+   ],
+   "promo": "Walk up to a place and read its story. Short reads from Wikipedia, on a pixel map of the real world."
+  },
+  {
+   "name": "Pixel explorer",
+   "locale": "en-US",
+   "keywords": [
+    "pixel",
+    "adventure"
+   ],
+   "promo": "A pixel explorer, a pet and a real map that opens up as you walk."
+  },
+  {
+   "name": "Run and ride",
+   "locale": "en-US",
+   "keywords": [
+    "run",
+    "bike",
+    "tracker"
+   ],
+   "promo": "Every run and ride clears new ground on your own map."
+  }
+ ]
+}

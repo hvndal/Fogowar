@@ -7,6 +7,8 @@
   --mint:#3fbf7f;--orange:#ffab52;--violet:#624b9a;--violethi:#b388eb;--gold:#ffcf4a;
   --paper:var(--cream);--text:var(--ink0);--panel:var(--white);--link:var(--violet);--line:var(--trim);--dim:#4a4166;
   --f1:18px;--f2:22px;--f3:27px;--f4:36px;
+  --t-press:100ms;--t-s:160ms;--t-m:280ms;--t-l:400ms;--t-out:180ms;
+  --enter:cubic-bezier(.2,.8,.2,1);
   --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);
 }
 :root:lang(ja){--f1:14px;--f2:16px;--f3:21px;--f4:30px}
@@ -34,7 +36,8 @@ button:disabled{cursor:default;opacity:.55}
 .px{background-color:transparent;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(42,31,61,.4))}
 .px[data-px="go"],.px[data-px="sel"]{color:#2a1f3d}
 .px[data-px="warn"]{color:#fff}
-button.px:active:not(:disabled){translate:0 3px;filter:none}
+button.px{transition:translate var(--t-press) steps(2)}
+button.px:active:not(:disabled){translate:0 3px;filter:none;transition:none}
 button.px:focus-visible{outline:none;filter:drop-shadow(3px 0 0 var(--link)) drop-shadow(-3px 0 0 var(--link)) drop-shadow(0 3px 0 var(--link)) drop-shadow(0 -3px 0 var(--link))}
 
 /* ---------- on the map: a place chip, two buttons, the credit */
@@ -42,8 +45,10 @@ button.px:focus-visible{outline:none;filter:drop-shadow(3px 0 0 var(--link)) dro
 #hud button,#hud a{pointer-events:auto}
 #chip{position:absolute;top:calc(var(--top) + 8px);left:50%;translate:-50% 0;max-width:calc(100% - 32px);min-width:132px;height:42px;
   padding:9px 21px 12px;font-size:17px;font-weight:600;line-height:21px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toast{position:absolute;top:calc(var(--top) + 60px);left:12px;right:12px;display:flex;justify-content:center}
-.toast{max-width:400px;padding:9px 18px 12px;font-size:var(--f1);text-align:center;text-wrap:balance;min-height:42px;animation:drop .2s ease-out}
+#top{position:absolute;top:calc(var(--top) + 60px);left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:9px}
+#toast{display:flex;justify-content:center}
+#net{max-width:400px;padding:9px 18px 12px;font-size:var(--f1);text-align:center;text-wrap:balance;min-height:42px;animation:drop var(--t-m) var(--enter)}
+.toast{max-width:400px;padding:9px 18px 12px;font-size:var(--f1);text-align:center;text-wrap:balance;min-height:42px;animation:drop var(--t-m) var(--enter)}
 #corner{position:absolute;right:calc(var(--right) + 12px);bottom:calc(var(--bottom) + 30px);display:flex;flex-direction:column;gap:12px}
 #corner button{width:57px;height:57px;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
 #credit{position:absolute;left:calc(var(--left) + 6px);bottom:calc(var(--bottom) + 6px);white-space:nowrap;
@@ -55,11 +60,12 @@ button.px:focus-visible{outline:none;filter:drop-shadow(3px 0 0 var(--link)) dro
 .win{border:18px solid transparent;border-image:var(--win) 6 fill / 18px / 0 stretch;image-rendering:pixelated;color:var(--text)}
 #layer{position:fixed;inset:0;pointer-events:none;z-index:10}
 #layer>*{pointer-events:auto}
-.welcome{position:absolute;left:12px;right:12px;bottom:calc(var(--bottom) + 44px);margin:0 auto;max-width:380px;display:flex;flex-direction:column;gap:9px;text-align:center;animation:rise .3s ease-out}
+.welcome{position:absolute;left:12px;right:12px;bottom:calc(var(--bottom) + 44px);margin:0 auto;max-width:380px;display:flex;flex-direction:column;gap:9px;text-align:center;animation:rise var(--t-l) var(--enter)}
 .welcome h1{font-weight:400;font-size:var(--f4);text-transform:uppercase;letter-spacing:3px}
 .welcome p{font-size:var(--f2);text-wrap:balance}
 
-.sheet{position:absolute;left:0;right:0;bottom:var(--bottom);margin:0 auto;max-width:460px;max-height:min(78%,720px);display:flex;flex-direction:column;border-width:15px;animation:rise .25s ease-out}
+.sheet{position:absolute;left:0;right:0;bottom:var(--bottom);margin:0 auto;max-width:460px;max-height:min(78%,720px);display:flex;flex-direction:column;border-width:15px;animation:rise var(--t-m) var(--enter);transition:translate var(--t-s) var(--enter)}
+.sheet-head{touch-action:none;cursor:grab}
 .sheet-head{display:flex;align-items:center;gap:6px;min-height:48px;flex:none}
 .sheet-head h2{flex:1;min-width:0;font-weight:400;font-size:var(--f3);line-height:1.15;padding-left:3px;overflow-wrap:anywhere}
 .sheet-head h2:focus{outline:none}
@@ -125,18 +131,90 @@ textarea{min-height:90px;resize:none}
 .postcard .picture{display:block;width:100%;height:auto;max-height:44vh;object-fit:contain;image-rendering:auto}
 .fire{margin:0 auto}
 
-.scrim{position:absolute;inset:0;background:rgba(42,31,61,.55);display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .15s}
-.dialog{width:100%;max-width:330px;display:flex;flex-direction:column;gap:12px;text-align:center;max-height:100%;overflow-y:auto;animation:rise .2s ease-out}
+.scrim{position:absolute;inset:0;background:rgba(42,31,61,.55);display:flex;align-items:center;justify-content:center;padding:18px;animation:fade var(--t-s)}
+.dialog{width:100%;max-width:330px;display:flex;flex-direction:column;gap:12px;text-align:center;max-height:100%;overflow-y:auto;animation:rise var(--t-m) var(--enter)}
 .dialog h2{font-weight:400;font-size:var(--f3)}
 
-#boot{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:9px;background:#4a4166;color:#fff6e0;padding:24px;text-align:center;font-family:system-ui,sans-serif;font-size:16px}
-#boot i{width:12px;height:12px;background:#bdb0e8;animation:blink .9s steps(3) infinite}
-#boot i:nth-child(2){animation-delay:.3s}
-#boot i:nth-child(3){animation-delay:.6s}
+#boot{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:9px;background:#c6c0ea;color:#2a1f3d;padding:24px;text-align:center;font-family:system-ui,sans-serif;font-size:16px}
+#boot i{width:12px;height:12px;background:#624b9a;animation:fade .2s .7s both,blink .9s .7s steps(3) infinite}
+#boot i:nth-child(2){animation-delay:.8s,1s}
+#boot i:nth-child(3){animation-delay:.9s,1.3s}
 
-@keyframes rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-@keyframes drop{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+/* ---------- motion. The app's one idea: clouds part, and things drop into place in pixel steps ---------- */
+.listrow:active,.switch:active{background:rgba(201,166,107,.22)}
+.textbtn,.iconbtn,.swatch{transition:scale var(--t-press) steps(2)}
+.textbtn:active,.iconbtn:active,.swatch:active{scale:.94;transition:none}
+.switch .knob::after{transition:translate var(--t-s) steps(4)}
+.switch[aria-checked="true"] .knob::after{left:0;translate:27px 0}
+
+.welcome>*{animation:step-in var(--t-m) var(--enter) backwards}
+.welcome>p{animation-delay:50ms}
+.welcome>.btn{animation-delay:90ms}
+.welcome>.textbtn{animation-delay:130ms}
+#corner button{animation:pop var(--t-m) var(--enter) backwards}
+#corner button+button{animation-delay:60ms}
+#chip.changed{animation:fade var(--t-m)}
+
+.sheet-body.from-right{animation:from-right var(--t-m) var(--enter)}
+.sheet-body.from-left{animation:from-left var(--t-m) var(--enter)}
+.sheet-body.arrive .bar i{transform-origin:left;animation:grow var(--t-l) 120ms steps(8) backwards}
+.empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sheet-body.arrive .empty>*{animation:step-in var(--t-l) var(--enter) backwards}
+.preview.hop{animation:hop var(--t-m) steps(5)}
+.tile.shake,.toast.bad{animation:shake 340ms steps(8)}
+.toast.bad{animation:drop var(--t-m) var(--enter),shake 340ms var(--t-m) steps(8)}
+.stamp.land{animation:stamp var(--t-m) var(--enter) both}
+
+.dots{display:inline-flex;gap:3px;margin-left:6px}
+.dots i{width:5px;height:5px;background:currentColor;animation:blink .9s steps(3) infinite}
+.dots i:nth-child(2){animation-delay:.3s}
+.dots i:nth-child(3){animation-delay:.6s}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skeleton{display:flex;flex-direction:column;gap:12px;padding:6px 0;animation:fade var(--t-s) 250ms both}
+.skeleton i,.ghost{display:block;height:12px;background:linear-gradient(100deg,rgba(201,166,107,.3) 40%,rgba(201,166,107,.6) 50%,rgba(201,166,107,.3) 60%) 0 0/300% 100%;animation:shine 1.4s linear infinite}
+.skeleton i:last-child{width:62%}
+.ghost{height:44vh}
+.came{animation:fade var(--t-m)}
+.bar.busy{overflow:hidden}
+.bar.busy i{width:30%;animation:sweep 1.2s steps(14) infinite}
+.postcard .picture{animation:print 560ms steps(10) both}
+
+.burst{position:absolute;left:50%;top:38%;pointer-events:none}
+.burst canvas{position:absolute;image-rendering:pixelated;translate:-50% -50%;animation:burst 1.2s var(--enter) both}
+
+.leaving{pointer-events:none!important}
+.sheet.leaving,.welcome.leaving{animation:sink var(--t-out) ease-in forwards}
+.toast.leaving{animation:lift var(--t-out) ease-in forwards}
+.scrim.leaving{animation:out 140ms forwards}
+#boot.leaving{animation:out var(--t-out) forwards}
+
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@keyframes sink{to{opacity:0;translate:0 calc(var(--drag,0px) + 100%)}}
+@keyframes drop{from{opacity:0;translate:0 -16px}}
+@keyframes lift{to{opacity:0;translate:0 -9px}}
+@keyframes step-in{from{opacity:0;translate:0 9px}}
+@keyframes pop{from{opacity:0;scale:.9}}
+@keyframes from-right{from{opacity:0;translate:18px 0}}
+@keyframes from-left{from{opacity:0;translate:-18px 0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes hop{40%{translate:0 -9px}}
+@keyframes shake{20%{translate:-6px 0}45%{translate:6px 0}70%{translate:-3px 0}}
+@keyframes stamp{from{opacity:0;scale:1.25;rotate:-3deg}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes sweep{from{translate:-100% 0}to{translate:340% 0}}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes burst{from{opacity:1;scale:.4}70%{opacity:1}to{opacity:0;translate:calc(var(--dx) - 50%) calc(var(--dy) - 50%);scale:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes out{to{opacity:0}}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Reduce Motion: nothing travels, shakes or shines; things simply fade, and every message stays */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .welcome,.sheet,.sheet-body.from-right,.sheet-body.from-left,.scrim,.dialog,.toast,#net,#chip.changed,.came,.stamp.land,.postcard .picture,.sheet-body.arrive .empty>*{animation:fade .2s!important}
+  .sheet.leaving,.welcome.leaving,.scrim.leaving,.toast.leaving,#boot.leaving{animation:out var(--t-out) forwards!important}
+  .skeleton{animation:fade .2s 250ms both!important}
+  .bar.busy{display:none}
+}
 @media (max-height:480px){.sheet{max-height:100%}}

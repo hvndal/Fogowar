@@ -5,6 +5,8 @@ export default {
  "common.save": "保存",
  "common.delete": "削除",
  "common.edit": "編集",
+ "common.retry": "もう一度",
+ "net.offline": "接続がありません。歩いた分は記録されます。",
  "welcome.line": "世界はまるごと雲の下。歩く、走る、自転車で進んだところから晴れていきます。",
  "welcome.locate": "現在地を表示",
  "welcome.browse": "まず地図を見る",

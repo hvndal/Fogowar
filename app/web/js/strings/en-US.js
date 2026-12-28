@@ -5,6 +5,8 @@ export default {
  "common.save": "Save",
  "common.delete": "Delete",
  "common.edit": "Edit",
+ "common.retry": "Try again",
+ "net.offline": "No connection. Your walk still counts.",
  "welcome.line": "The whole world is under cloud. It clears where you walk, run or cycle.",
  "welcome.locate": "Show where I am",
  "welcome.browse": "Look around first",

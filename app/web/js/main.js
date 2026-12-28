@@ -8,7 +8,7 @@ import { nearby, wikiLang } from './stories.js';
 import { famous } from './famous.js';
 import { loadStrings, t, setUnits, lang } from './i18n.js';
 import { heroFrames, petFrames, icon, px, paintSkin } from './art.js';
-import { h, $, button, toast, closeSheet, confirm, refreshSheet, sheetOpen, sheetAge, sheetTitle } from './ui.js';
+import { h, $, button, toast, closeSheet, confirm, refreshSheet, sheetOpen, sheetAge, sheetTitle, leave, replay, celebrate } from './ui.js';
 import { feel, play, haptic, listenForTaps } from './sound.js';
 import { native, post } from './native.js';
 import { openMenu, questGoal } from './menu.js';
@@ -24,6 +24,7 @@ let position = null;           // {lat, lon, accuracy, t}
 let facing = 'down', moving = false, stillTimer = 0;
 let running = false, watchId = null, denied = false, flyZoom = 0, wakeLock = null, erased = false;
 let following = false;
+let arriving = false;          // "Show where I am" was pressed: mark the landing when the map gets there
 let stories = [], known = [], food = [], fires = [], markerKey = '';
 
 /* ---------- saving ---------- */
@@ -139,6 +140,7 @@ function onFixes(list, fromPhone) {
   if (added) {
     keepSafe();
     map.redrawFog();
+    if (position) map.puff(position.lat, position.lon);
     const now = Date.now();
     if (now - lastCloud > 9000) { lastCloud = now; play('cloud'); }
     if (now - lastBuzz > 30000) { lastBuzz = now; haptic('light'); }
@@ -159,8 +161,8 @@ function onBrowserError(e) {
     state.locWanted = false;
     save(0);
     updatePlayer();
-    toast(t('loc.denied.web'), 10000);
-  } else if (!position) toast(t('loc.unavailable'), 5000);
+    toast(t('loc.denied.web'), 10000, { bad: true });
+  } else if (!position) toast(t('loc.unavailable'), 5000, { bad: true });
 }
 
 function startLocation() {
@@ -190,12 +192,13 @@ async function wake() {
 function askLocation() {
   closeWelcome();
   state.locWanted = true;
+  arriving = true;
   flyZoom = HOME_ZOOM;
   roughlyAt = 0;
   save(0);
-  if (native && denied) { toast(t('loc.denied.app'), 10000); post({ type: 'start' }); return; }
+  if (native && denied) { toast(t('loc.denied.app'), 10000, { bad: true }); post({ type: 'start' }); return; }
   if (position && running) { fly(); return; }
-  toast(t('loc.finding'), 20000);
+  toast(t('loc.finding'), 20000, { busy: true });
   startLocation();
 }
 
@@ -235,6 +238,7 @@ function checkQuest() {
   const first = !state.questsDone;
   if (!tracker.settle(questGoal())) return;                // last week counts too, if its walk arrived late
   play('quest'); haptic('success');
+  if (first) celebrate();
   toast(t('quest.done') + (first ? ' ' + t('quest.crown') : ''), 8000);
 }
 
@@ -271,7 +275,7 @@ function refreshMarkers() {
 
 function openMarker(id) {
   const kind = String(id)[0], rest = String(id).slice(2);
-  play('tap'); haptic('light');
+  haptic('light');
   closeWelcome();
   if (kind === 's') { const s = allStories().find(x => x.id === rest); if (s) storyCard(app, s); }
   else if (kind === 'f') { const f = food.find(x => String(x.id) === rest); if (f) foodCard(app, f); }
@@ -319,6 +323,7 @@ function updateChip() {
   const chip = $('#chip');
   chip.textContent = text;
   chip.hidden = !text;
+  if (text) replay(chip, 'changed');
 }
 
 function setFollowing(on) {
@@ -360,11 +365,22 @@ function buildHud() {
   $('#map').setAttribute('aria-label', t('map.label'));
   px($('#chip'));
   px(locateButton); px(menuButton);
-  locateButton.addEventListener('click', () => { play('tap'); haptic('light'); locate(); });
+  locateButton.addEventListener('click', () => { locate(); });
   for (const touch of ['pointerdown', 'wheel', 'keydown']) $('#map').addEventListener(touch, stopWidening, { passive: true });
-  menuButton.addEventListener('click', () => { play('tap'); haptic('light'); closeWelcome(); openMenu(app); });
+  menuButton.addEventListener('click', () => { closeWelcome(); openMenu(app); });
   paintHudIcons();
   paintSkin();
+
+  const net = $('#net');
+  px(net);
+  const connection = () => {
+    const off = navigator.onLine === false;
+    net.textContent = off ? t('net.offline') : '';
+    net.hidden = !off;
+  };
+  window.addEventListener('online', connection);
+  window.addEventListener('offline', connection);
+  connection();
 }
 
 /* ---------- first open ---------- */
@@ -378,9 +394,9 @@ function welcome() {
   paintSkin();
 }
 function closeWelcome() {
-  const card = $('#layer .welcome');
+  const card = $('#layer .welcome:not(.leaving)');
   if (!card) return;
-  card.remove();
+  leave(card);
   document.documentElement.classList.remove('first');
   state.seen = true;
 }
@@ -428,7 +444,7 @@ const app = {
       location.reload();
     } catch (e) {
       erased = false;
-      toast(t('backup.failed'));
+      toast(t('backup.failed'), 3500, { bad: true });
     }
   }
 };
@@ -449,8 +465,9 @@ function bridge() {
     status(s) {
       if (!s) return;
       if (s.authorized === 'denied') {
+        const news = !denied;                             // the phone repeats it each time the app comes back
         denied = true; flyZoom = 0;
-        if (state.locWanted) toast(t('loc.denied.app'), 10000);
+        if (news && state.locWanted) toast(t('loc.denied.app'), 10000, { bad: true });
       } else {
         denied = false;
         if (s.precise === false && s.authorized !== 'notDetermined' && state.locWanted && !roughTold) { roughTold = true; toast(t('loc.rough'), 6000); }
@@ -486,7 +503,11 @@ async function start() {
   map = createMap($('#map'), { ...opening, lang });
   map.setExplored(cells);
   map.on('marker', openMarker);
-  map.on('longpress', ({ lat, lon }) => { closeWelcome(); haptic('medium'); play('pin'); newPin(app, lat, lon); });
+  map.on('longpress', ({ lat, lon }) => { closeWelcome(); haptic('medium'); newPin(app, lat, lon); });
+  // "this is you": felt when the explorer touches down, or on arrival if already standing there
+  const landed = () => { if (arriving && position && !flyZoom) { arriving = false; haptic('light'); } };
+  map.on('arrive', () => { if (!map.dropDue()) landed(); });
+  map.on('land', landed);
   map.on('follow', on => { if (!on) flyZoom = 0; setFollowing(on); });   // you moved the map: stay put
   // a tap on the bare map puts the card away (the engine reports taps a moment late, so never a brand new card)
   map.on('tap', () => { if (sheetAge() > 500) closeSheet(); });
@@ -539,7 +560,7 @@ async function start() {
   });
   window.addEventListener('pagehide', () => { flush().catch(saveFailed); });
   registerWorker();
-  $('#boot').remove();
+  leave($('#boot'));
 }
 
 start().catch(err => {

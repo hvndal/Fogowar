@@ -5,6 +5,8 @@ export default {
  "common.save": "Salvar",
  "common.delete": "Excluir",
  "common.edit": "Editar",
+ "common.retry": "Tentar de novo",
+ "net.offline": "Sem conexão. Sua caminhada continua valendo.",
  "welcome.line": "O mundo inteiro está sob as nuvens. Elas se abrem por onde você caminha, corre ou pedala.",
  "welcome.locate": "Mostrar onde estou",
  "welcome.browse": "Ver o mapa primeiro",

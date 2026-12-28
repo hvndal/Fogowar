@@ -5,7 +5,7 @@ import { download } from './postcard.js';
 import { native } from './native.js';
 import { toast, closeSheet } from './ui.js';
 import { t } from './i18n.js';
-import { play } from './sound.js';
+import { play, haptic } from './sound.js';
 
 const CHUNKS_WIDE = SIZE / 64;
 
@@ -94,7 +94,7 @@ export async function exportBackup(app) {
     download(blob, name);
   } catch (e) {
     console.warn(e);
-    toast(t('backup.failed'));
+    toast(t('backup.failed'), 3500, { bad: true });
   }
 }
 
@@ -111,17 +111,17 @@ export function importBackup(app) {
     try {
       if (file.size > 60e6) throw new Error('too big');
       data = unpack(await file.text());
-    } catch (e) { toast(t('backup.bad')); return; }
+    } catch (e) { toast(t('backup.bad'), 3500, { bad: true }); return; }
     try {
       merge(app.state, app.cells, data);
       await app.save(0);
       closeSheet(true);
       app.restored();
-      play('stamp');
+      play('stamp'); haptic('success');
       toast(t('backup.restored'));
     } catch (e) {
       console.warn(e);
-      toast(t('backup.failed'));
+      toast(t('backup.failed'), 3500, { bad: true });
     }
   });
   document.body.append(input);

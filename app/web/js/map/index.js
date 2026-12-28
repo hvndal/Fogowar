@@ -8,7 +8,9 @@
      snapshot({width,height,view,hide}), destroy() }
 
    Zoom is Web Mercator zoom for 256 CSS px tiles. Events: 'marker'(id), 'longpress'({lat,lon}),
-   'tap'({lat,lon}), 'move'(view), 'follow'(bool). */
+   'tap'({lat,lon}), 'move'(view), 'follow'(bool), 'arrive'() when a flight lands,
+       'land'() when the explorer's first fall touches down.
+   puff(lat, lon) throws off little clouds; dropDue() says the explorer has yet to fall. */
 import { TILE, CELL_Z, clamp, lerp, mod, h32, lonToX, latToY, xToLon, yToLat, metresPerWorld } from './geo.js';
 import { cssOf, buildLut, buildVeil, ci } from './palette.js';
 import { compileSprite } from './canvas.js';
@@ -53,9 +55,10 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
   const painter = createTextPainter(dpr);
   const gazetteer = createGazetteer();
   let names = [], namesZoom = 0, namesDue = 0;
+  let puffs = [], puffedAt = -1e9;          // little clouds thrown off as new ground clears
   /* arriving somewhere new there is nothing to show until its tiles are painted: cloud covers the screen, then parts */
   const cloak = { on: true, since: now(), at: now(), amount: 1 };
-  const player = { on: false, x: 0, y: 0, from: null, to: null, t0: 0, dur: 0, moving: false, frames: null, pet: null, at: 0, dir: [-1, 0.2], petAt: null };
+  const player = { born: 0, due: false, landing: false, on: false, x: 0, y: 0, from: null, to: null, t0: 0, dur: 0, moving: false, frames: null, pet: null, at: 0, dir: [-1, 0.2], petAt: null };
 
   const emit = (name, arg) => { for (const fn of events.get(name) || []) { try { fn(arg); } catch (e) { console.error(e); } } };
   const setFollowing = v => { if (follow !== v) { follow = v; emit('follow', v); } };
@@ -114,7 +117,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     const dx = nearX(to.x, cam.x) - cam.x, dy = to.y - cam.y;
     const dist = Math.hypot(dx, dy);
     const screens = (dist * TILE * 2 ** Math.min(cam.z, to.z)) / Math.max(cssW, 1);
-    if (!animate || calm.matches || !cssW) { tween = null; cam.x = to.x; cam.y = to.y; cam.z = to.z; limit(cam); moved(); return; }
+    if (!animate || calm.matches || !cssW) { tween = null; cam.x = to.x; cam.y = to.y; cam.z = to.z; limit(cam); moved(); queueMicrotask(() => { if (!dead) emit('arrive'); }); return; }
     /* a long way: rise far enough to see both ends on the way */
     const fit = Math.log2(cssW / TILE / Math.max(dist, 1e-9));
     const dip = screens > 1.5 ? Math.max(0, Math.min(cam.z, to.z) - Math.max(fit, minZoom())) : 0;
@@ -139,7 +142,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
         cam.y = lerp(tween.y0, tween.y1, along);
         limit(cam); moved();
       }
-      if (q >= 1) tween = null;
+      if (q >= 1) { const flew = tween.kind === 'fly'; tween = null; if (flew) emit('arrive'); }
     }
     if (fling) {
       const dt = clamp(t - fling.at, 0, 48); fling.at = t;
@@ -373,6 +376,11 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       disc(g, x, y, 2, 2, d, cssOf('water.mid'), 1);
       return [x - 5 * d, y - 5 * d, x + 5 * d, y + 5 * d];
     }
+    /* the first fall waits for the flight to end and the clouds to part, so it is seen, and seen once */
+    if (player.due) {
+      if ((tween && tween.kind === 'fly') || cloak.amount > 0.6) return null;
+      player.due = false; player.landing = true; player.born = t;
+    }
     const s = calm.matches ? 0 : t / 1000;
     const pick = (set, moving) => {
       const list = (set && (moving ? set.walk : set.idle)) || [];
@@ -398,7 +406,18 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     }
     if (petBox && !petBox.front) petBox.draw();
     const hero = pick(player.frames, player.moving);
-    if (hero) g.drawImage(hero, x - Math.round(hero.width / 2) * k, y - (hero.height - 2) * k, hero.width * k, hero.height * k);
+    if (hero) {
+      let lift = 0, squash = 0;
+      const q = player.born ? (t - player.born) / 380 : 1;
+      if (player.landing && q >= 0.65) { player.landing = false; queueMicrotask(() => { if (!dead) emit('land'); }); }
+      if (q < 1) {
+        dirty = true;
+        if (q < 0.65) lift = Math.round((1 - (q / 0.65) ** 2) * 28) * k;
+        else squash = Math.sin((q - 0.65) / 0.35 * Math.PI) * 0.16;
+      }
+      const hw = Math.round(hero.width * (1 + squash)), hh = Math.round(hero.height * (1 - squash));
+      g.drawImage(hero, x - Math.round(hw / 2) * k, y - (hh - 2) * k - lift, hw * k, hh * k);
+    }
     if (petBox && petBox.front) petBox.draw();
     return [x - 14 * k, y - 30 * k, x + 12 * k, y + 6 * k];
   }
@@ -437,7 +456,15 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
         const spec = ICONS[m.kind === 'place' ? 'story' : m.kind] || ICONS.pin;
         const bob = calm.matches ? 0 : Math.floor(s / 0.6 + (m.seed % 2)) % 2;
         disc(g, x, y, 4, 1, k, cssOf('ink.0'), 0.35);
-        blit(g, sprite(m.kind === 'place' ? 'story' : m.kind, spec, Math.floor(s * spec.fps) % spec.frames.length), x, y - bob * k, spec.anchor[0], spec.anchor[1], k);
+        let fall = 0;
+        const q2 = m.born ? clamp((t - m.born) / 320, 0, 1) : 1;
+        if (q2 < 1) {
+          dirty = true;
+          fall = Math.round((1 - (1 + 2.7 * (q2 - 1) ** 3 + 1.7 * (q2 - 1) ** 2)) * 12) * k;   // drop, dip, settle
+          g.globalAlpha = Math.min(1, q2 * 3);
+        }
+        blit(g, sprite(m.kind === 'place' ? 'story' : m.kind, spec, Math.floor(s * spec.fps) % spec.frames.length), x, y - bob * k - fall, spec.anchor[0], spec.anchor[1], k);
+        g.globalAlpha = 1;
         hits.push({ id: m.id, x: x / dpr, y: (y - (spec === ICONS.story ? 8 : 10) * k) / dpr });
       }
     }
@@ -534,6 +561,21 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     g.globalAlpha = 1;
   }
 
+  /** new ground: a few of the map's own clouds hop off where you stand and thin away */
+  function drawPuffs(g, v, t) {
+    puffs = puffs.filter(p => t - p.t0 < 600);
+    for (const p of puffs) {
+      dirty = true;
+      const q = clamp((t - p.t0) / 600, 0, 1), k = Math.max(1, Math.round(1.4 * dpr)), x = v.sx(p.x), y = v.sy(p.y);
+      g.globalAlpha = 1 - q * q;
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * Math.PI * 2 + 0.4, far = (10 + 30 * ease(q)) * k, c = cloudCanvas(light, i % 2, i % 4);
+        blit(g, c.canvas, Math.round(x + Math.cos(a) * far), Math.round(y + Math.sin(a) * far * 0.7), c.ax, c.ay, k);
+      }
+      g.globalAlpha = 1;
+    }
+  }
+
   /** passing birds by day: a small sign the map is alive */
   function drawSky(g, v, t) {
     if (calm.matches) return;
@@ -605,6 +647,7 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       if (!tween && t - cloak.since > 250 && (t - cloak.since > 5000 || cover.list.every(q => tiles.get(q.key)?.stamp === stamp))) cloak.on = false;
     } else if (cloak.amount > 0) cloak.amount = Math.max(0, cloak.amount - dt / 700);
     if (cloak.amount > 0) { drawCloak(ctx, v, cloak.amount); dirty = true; }
+    drawPuffs(ctx, v, t);
     drawPlayer(ctx, v, t);
     drawSky(ctx, v, t);
   }
@@ -777,10 +820,19 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
     },
     setExplored(s) { store = s; fog.reset(); poke(); },
     redrawFog() { poke(); },                        // the fog notices what changed by itself
+    puff(la, lo) {
+      const t = now();
+      if (calm.matches || cam.z < 12 || t - puffedAt < 1200 || !Number.isFinite(la) || !Number.isFinite(lo)) return;
+      puffedAt = t;
+      puffs.push({ x: lonToX(lo), y: latToY(la), t0: t });
+      poke();
+    },
+    /** true until the explorer has made its first fall ('land' follows) */
+    dropDue: () => player.due,
     setPlayer(p) {
       if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) { player.on = false; player.to = null; poke(); return; }
       const t = now(), x = lonToX(p.lon), y = latToY(p.lat);
-      if (!player.on) { player.on = true; player.x = x; player.y = y; player.to = null; player.petAt = null; }
+      if (!player.on) { player.on = true; player.x = x; player.y = y; player.to = null; player.petAt = null; player.born = 0; player.due = !calm.matches; }
       else {
         const goal = player.to || player;
         const tx = nearX(x, player.x), metres = Math.hypot(tx - nearX(goal.x, player.x), y - goal.y) * metresPerWorld(y);
@@ -803,8 +855,12 @@ export function createMap(container, { lat = 20, lon = 0, zoom = 2, lang = 'en' 
       poke();
     },
     setMarkers(list) {
+      /* one that was not there before drops in; the first set, under the arrival cloud, is simply there */
+      const before = new Map(markers.map(m => [m.id, m.born])), t = now();
+      let fresh = 0;
+      const born = id => (before.has(id) ? before.get(id) : !markers.length || cloak.on || calm.matches ? 0 : t + Math.min(fresh++, 5) * 40);
       markers = (list || []).filter(m => Number.isFinite(m.lat) && Number.isFinite(m.lon))
-        .map(m => ({ id: m.id, kind: MARKER_RANK[m.kind] === undefined ? 'pin' : m.kind, name: m.name, x: lonToX(m.lon), y: latToY(m.lat), seed: h32(Math.round(m.lon * 1e5), Math.round(m.lat * 1e5), 2) }));
+        .map(m => ({ born: born(m.id), id: m.id, kind: MARKER_RANK[m.kind] === undefined ? 'pin' : m.kind, name: m.name, x: lonToX(m.lon), y: latToY(m.lat), seed: h32(Math.round(m.lon * 1e5), Math.round(m.lat * 1e5), 2) }));
       namesDue = namesDue || now() + 60;
       poke();
     },

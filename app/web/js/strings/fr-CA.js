@@ -5,6 +5,8 @@ export default {
  "common.save": "Enregistrer",
  "common.delete": "Supprimer",
  "common.edit": "Modifier",
+ "common.retry": "Réessayer",
+ "net.offline": "Pas de connexion. Ta marche compte quand même.",
  "welcome.line": "Le monde entier est sous les nuages. Ils se dissipent là où tu marches, cours ou pédales.",
  "welcome.locate": "Montrer où je suis",
  "welcome.browse": "Voir la carte d’abord",

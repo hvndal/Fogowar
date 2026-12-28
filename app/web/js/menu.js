@@ -1,5 +1,5 @@
 // The one menu: pause, this week, explorer and pet, postcard, stories, backup, settings, privacy, erase, credits.
-import { h, button, toggle, seg, openSheet, pushSheet, refreshSheet, confirm, toast, isNight } from './ui.js';
+import { h, button, toggle, seg, openSheet, pushSheet, refreshSheet, confirm, toast, isNight, replay } from './ui.js';
 import { pixels, icon, hero, pet, swatch, px } from './art.js';
 import { t, fmtDist, miles, lang } from './i18n.js';
 import { LOOK, PETS, LANGS } from './store.js';
@@ -7,13 +7,13 @@ import { RULES } from './tracker.js';
 import { foundList, newPin } from './cards.js';
 import { postcardSheet } from './postcard.js';
 import { exportBackup, importBackup } from './backup.js';
-import { play, haptic } from './sound.js';
+import { haptic } from './sound.js';
 
 const LANG_NAMES = { 'en-US': 'English (US)', 'en-CA': 'English (Canada)', ja: '日本語', 'es-US': 'Español (US)', 'pt-BR': 'Português (BR)', 'fr-CA': 'Français (CA)' };
 export const questGoal = () => (miles() ? 1609.344 : 2000);
 
 function row(iconEl, label, sub, onclick) {
-  return h('button', { class: 'listrow', type: 'button', onclick: () => { play('tap'); haptic('light'); onclick(); } },
+  return h('button', { class: 'listrow', type: 'button', onclick },
     iconEl,
     h('span', { class: 'main' }, h('span', null, label), sub ? h('span', { class: 'sub' }, sub) : null),
     h('span', { class: 'chev', 'aria-hidden': 'true' }, '>'));
@@ -104,6 +104,7 @@ function credits() {
 }
 
 /* ---------- explorer and pet ---------- */
+let picked = 0;                    // when something was last chosen: the explorer gives one little hop
 function swatches(app, key, category) {
   return h('div', { class: 'swatches', role: 'group', 'aria-label': t('explorer.' + key) }, LOOK[category].map(v => {
     const b = h('button', {
@@ -117,14 +118,15 @@ function swatches(app, key, category) {
 
 function change(app, key, value) {
   app.state.look[key] = value;
-  play('tap'); haptic('light');
+  picked = Date.now();
+  haptic('selection');
   app.save();
   app.updatePlayer();
   refreshSheet();
 }
 
 function tile(label, art, pressed, onclick, locked) {
-  const b = h('button', { class: 'tile', type: 'button', 'aria-pressed': String(pressed), 'aria-disabled': locked ? 'true' : null, onclick },
+  const b = h('button', { class: 'tile', type: 'button', 'aria-pressed': String(pressed), 'aria-disabled': locked ? 'true' : null, onclick: () => onclick(b) },
     art, h('span', null, label), locked ? icon('icon.lock', 1, false) : null);
   return px(b, pressed ? 'sel' : 'paper');
 }
@@ -149,6 +151,7 @@ function explorer(app) {
         f++;
       };
       draw();
+      if (Date.now() - picked < 300) stage.classList.add('hop');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(draw, 160);
       const head = look => {                                   // the head and shoulders of one choice
         const c = document.createElement('canvas');
@@ -167,10 +170,10 @@ function explorer(app) {
         section(t('explorer.topColor')), swatches(app, 'topColor', 'top'),
         section(t('explorer.hat')),
         h('div', { class: 'grid' }, LOOK.hat.map(v => tile(v === 'none' ? t('explorer.none') : t('hat.' + v), head({ ...S.look, hat: v }),
-          S.look.hat === v, () => (locked(v) ? toast(t('explorer.locked'), 4000) : change(app, 'hat', v)), locked(v)))),
+          S.look.hat === v, b => { if (locked(v)) { replay(b, 'shake'); toast(t('explorer.locked'), 4000); } else change(app, 'hat', v); }, locked(v)))),
         section(t('pet.title')),
         h('div', { class: 'grid' }, PETS.map(v => tile(t('pet.' + v), pixels(pet(v, 'down', 'idle', 0), 3), S.pet.sp === v, () => {
-          S.pet.sp = v; play('tap'); haptic('light'); app.save(); app.updatePlayer(); refreshSheet();
+          S.pet.sp = v; picked = Date.now(); haptic('selection'); app.save(); app.updatePlayer(); refreshSheet();
         }))),
         h('label', { class: 'field' }, h('span', null, t('pet.name')),
           h('input', {

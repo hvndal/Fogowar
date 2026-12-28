@@ -14,6 +14,12 @@ final class AppModel: NSObject {
     private var pageReady = false
     private let log = Logger(subsystem: "mosswalk", category: "web")
 
+    // One of each, rather than a new generator for every tap.
+    private let lightTap = UIImpactFeedbackGenerator(style: .light)
+    private let mediumTap = UIImpactFeedbackGenerator(style: .medium)
+    private let selectionTap = UISelectionFeedbackGenerator()
+    private let notice = UINotificationFeedbackGenerator()
+
     private override init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         delivery = Delivery(queue: FixQueue(directory: support.appendingPathComponent("fixes", isDirectory: true)))
@@ -108,9 +114,12 @@ final class AppModel: NSObject {
 
     private func haptic(_ style: String?) {
         switch style {
-        case "light": UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        case "medium": UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        case "success": UINotificationFeedbackGenerator().notificationOccurred(.success)
+        case "light": lightTap.impactOccurred()
+        case "medium": mediumTap.impactOccurred()
+        case "selection": selectionTap.selectionChanged()
+        case "success": notice.notificationOccurred(.success)
+        case "warning": notice.notificationOccurred(.warning)
+        case "error": notice.notificationOccurred(.error)
         default: break
         }
     }

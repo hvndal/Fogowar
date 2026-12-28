@@ -11,6 +11,8 @@ function unlock() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC || !feel.sound) return;
   try {
+    // mixes with music and stays quiet when the ringer switch is off (Safari and the iPhone app, 16.4 on)
+    if (navigator.audioSession) navigator.audioSession.type = 'ambient';
     ctx = new AC();
     out = ctx.createGain();
     out.gain.value = 0.7;
@@ -23,6 +25,7 @@ function unlock() {
 let touched = false;
 export function listenForTaps() {
   const go = e => { if (e.isTrusted) touched = true; unlock(); };
+  window.addEventListener('touchstart', () => {}, { passive: true });   // without a listener, iOS shows no :active
   ['pointerup', 'keydown', 'touchend', 'click'].forEach(ev => window.addEventListener(ev, go, { capture: true, passive: true }));
 }
 
@@ -53,17 +56,11 @@ function noise(at, dur, gain, o = {}) {
 const marimba = (f, at, g) => { tone(f, at, .35, g); tone(f * 4, at, .06, g * .3); };
 const bell = (f, at, g, d = .9) => { tone(f, at, d, g); tone(f * 2.76, at, d * .45, g * .35); };
 
+/* three signature sounds and no others: ordinary taps are silent */
 const SOUNDS = {
-  tap: t => { tone(390, t, .07, .18, { type: 'triangle', to: 240 }); noise(t, .025, .06, { freq: 1800, q: 2 }); },
-  open: t => noise(t, .13, .07, { freq: 900, to: 2800, q: .7, attack: .03 }),
-  close: t => noise(t, .13, .07, { freq: 2600, to: 800, q: .7, attack: .03 }),
   cloud: t => { noise(t, .28, .09, { type: 'lowpass', freq: 800, q: 1.2, attack: .06 }); tone(PENTA[3], t + .02, .22, .04, { attack: .05 }); },
-  pin: t => { tone(260, t, .12, .25, { to: 120 }); noise(t, .02, .08, { freq: 900 }); },
   stamp: t => { tone(110, t, .09, .3, { type: 'triangle', to: 70 }); noise(t, .06, .12, { freq: 1200, q: .6 }); marimba(PENTA[5], t + .12, .2); marimba(PENTA[7], t + .24, .2); },
-  quest: t => { [3, 5, 6, 8].forEach((s, i) => marimba(PENTA[s], t + i * .14, .22)); bell(PENTA[8], t + .62, .1); },
-  fire: t => { noise(t, .12, .12, { freq: 3400, q: 1 }); noise(t + .1, .55, .14, { type: 'lowpass', freq: 250, to: 900, attack: .2 }); },
-  print: t => { for (let i = 0; i < 6; i++) noise(t + i * .1, .035, .07, { freq: 3200, q: 5 }); },
-  erase: t => { tone(130, t, .35, .25, { to: 55 }); noise(t, .3, .07, { type: 'lowpass', freq: 500 }); }
+  quest: t => { [3, 5, 6, 8].forEach((s, i) => marimba(PENTA[s], t + i * .09, .22)); bell(PENTA[8], t + .4, .1, .18); }
 };
 
 export function play(name) {
@@ -71,10 +68,10 @@ export function play(name) {
   try { SOUNDS[name](ctx.currentTime + .005); } catch (e) { /* a failed sound is never an error */ }
 }
 
-/** light | medium | success */
+/** light | medium | selection | success | warning | error */
 export function haptic(style) {
   if (!feel.haptics || document.hidden) return;
   if (native) { post({ type: 'haptic', style }); return; }
   if (!touched || typeof navigator.vibrate !== 'function') return;
-  try { navigator.vibrate({ light: 8, medium: 18, success: [12, 60, 24] }[style] || 8); } catch (e) { /* not allowed here */ }
+  try { navigator.vibrate({ light: 8, medium: 18, selection: 5, success: [12, 60, 24], warning: [20, 60, 20], error: [30, 50, 30] }[style] || 8); } catch (e) { /* not allowed here */ }
 }

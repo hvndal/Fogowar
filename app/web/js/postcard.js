@@ -1,11 +1,11 @@
 // A picture of the explored map. By default it is framed away from home, campfires and where walks start and end.
 import { h, button, toggle, pushSheet, sheetOpen, openSheet, toast } from './ui.js';
-import { hero, pet, makeCanvas, hexOf } from './art.js';
+import { hero, pet, makeCanvas, hexOf, pixels } from './art.js';
 import { t, fmtDist, lang } from './i18n.js';
 import { RULES } from './tracker.js';
 import { privatePlaces, frame } from './private.js';
 import { native, post } from './native.js';
-import { play, haptic } from './sound.js';
+import { haptic } from './sound.js';
 
 const W = 1080, MAP_H = 1170, BAND = 180;
 
@@ -72,19 +72,20 @@ export function postcardSheet(app) {
       let ready = null;
       share.addEventListener('click', () => {
         if (!ready) return;
-        haptic('success');
-        send(ready.canvas, ready.blob).catch(() => toast(t('postcard.error')));
+        haptic('light');
+        send(ready.canvas, ready.blob).catch(() => toast(t('postcard.error'), 3500, { bad: true }));
       });
       const draw = () => {
         const mine = ++turn;
         ready = null;
         share.disabled = true;
         frame.textContent = '';
-        frame.append(h('p', { class: 'center' }, t('postcard.painting')));
+        frame.append(h('div', { class: 'ghost', 'aria-hidden': 'true' }), h('p', { class: 'center' }, t('postcard.painting')),
+          h('span', { class: 'bar busy', 'aria-hidden': 'true' }, h('i')));
         paint(app, hide).then(async r => {
           if (mine !== turn) return;
           frame.textContent = '';
-          if (r.message) { frame.append(h('p', { class: 'center' }, t(r.message))); return; }
+          if (r.message) { frame.append(h('div', { class: 'empty' }, pixels(pet(app.state.pet.sp, 'down', 'idle', 0), 4), h('p', { class: 'center' }, t(r.message)))); return; }
           const blob = await new Promise((res, rej) => r.canvas.toBlob(b => (b ? res(b) : rej(new Error('blob'))), 'image/png'));
           if (mine !== turn) return;
           r.canvas.className = 'picture';
@@ -93,12 +94,12 @@ export function postcardSheet(app) {
           frame.append(r.canvas);
           ready = { canvas: r.canvas, blob };
           share.disabled = false;
-          play('print');
         }).catch(e => {
           console.warn(e);
           if (mine !== turn) return;
           frame.textContent = '';
-          frame.append(h('p', { class: 'center' }, t('postcard.error')));
+          haptic('error');
+          frame.append(h('p', { class: 'center' }, t('postcard.error')), h('button', { class: 'textbtn', type: 'button', onclick: draw }, t('common.retry')));
         });
       };
       body.append(frame, toggle(t('postcard.hide'), hide, v => { hide = v; draw(); }, t('postcard.hideNote')));
