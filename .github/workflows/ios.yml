@@ -106,6 +106,25 @@ jobs:
           grep -q "$BUNDLE_ID" build/processes.txt || { echo "The app stopped running."; exit 1; }
           grep -q "page ready" build/app.log || { echo "The page never said it was ready."; exit 1; }
 
+      - name: Package an unsigned iPhone build
+        # For installing from a Windows PC with a sideloading tool, which signs it with your Apple ID.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          xcodebuild -project "$PROJECT" -scheme Mosswalk -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/device.log
+          mkdir -p build/ipa/Payload
+          cp -R build/device/Build/Products/Release-iphoneos/Mosswalk.app build/ipa/Payload/
+          (cd build/ipa && zip -qry ../Mosswalk-unsigned.ipa Payload)
+
+      - name: Keep the iPhone file
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: Mosswalk-iphone-unsigned
+          path: build/Mosswalk-unsigned.ipa
+          if-no-files-found: error
+
       - name: Keep the screenshot
         if: always()
         uses: actions/upload-artifact@v6
