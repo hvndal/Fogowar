@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "位置情報を使って、歩いたり走ったり自転車に乗ったりした場所の雲を晴らし、地図に探検家を表示します。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "「常に」にすると、記録中にiPhoneがアプリを終了しても、記録が続きます。設定でいつでも変更できます。";
+"NSMotionUsageDescription" = "モーションデータで徒歩や自転車と車の移動を見分け、自分で移動した分だけ雲を晴らします。";
+"NSPhotoLibraryAddUsageDescription" = "地図のポストカードを「写真」に保存できるようにします。";
+"ClearClouds" = "正しい道の雲を晴らすには、正確な位置情報が必要です。";

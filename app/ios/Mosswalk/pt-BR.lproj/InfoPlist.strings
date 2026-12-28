@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "Sua localização abre as nuvens por onde você caminha, corre ou pedala e coloca seu personagem no mapa.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Com “Sempre”, a gravação que você ativou continua mesmo que o iPhone feche o app. Você pode mudar isso quando quiser nos Ajustes.";
+"NSMotionUsageDescription" = "O movimento ajuda a distinguir caminhada e bicicleta de carro, para que só os seus próprios trajetos abram as nuvens.";
+"NSPhotoLibraryAddUsageDescription" = "Permite salvar o cartão-postal do seu mapa no app Fotos.";
+"ClearClouds" = "A localização precisa é necessária para abrir as nuvens na rua certa.";

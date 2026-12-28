@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "Ta position sert à dissiper les nuages là où tu marches, cours ou roules à vélo, et à placer ton personnage sur la carte.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Avec « Toujours », l’enregistrement que tu as activé continue même si l’iPhone ferme l’app. Tu peux modifier ce choix en tout temps dans Réglages.";
+"NSMotionUsageDescription" = "Les données de mouvement distinguent la marche et le vélo de la conduite, pour que seuls tes propres déplacements dissipent les nuages.";
+"NSPhotoLibraryAddUsageDescription" = "Permet d’enregistrer ta carte postale dans Photos.";
+"ClearClouds" = "La position exacte est nécessaire pour dissiper les nuages sur la bonne rue.";

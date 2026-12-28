@@ -1,0 +1,126 @@
+name: iOS
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      PROJECT: app/ios/Mosswalk.xcodeproj
+      BUNDLE_ID: com.example.mosswalk
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Pick an Xcode and an iPhone simulator
+        run: |
+          mkdir -p build
+          cat > build/pick.py <<'EOF'
+          import re, sys
+          # Reads `xcodebuild -showdestinations`; prints the best usable iPhone simulator, if there is one.
+          found = []
+          usable = sys.stdin.read().split('Ineligible destinations')[0]
+          for line in usable.splitlines():
+              m = re.search(r'platform:iOS Simulator,.*?id:([0-9A-Fa-f-]{36}), OS:([0-9.]+), name:(iPhone[^,}]*?)\s*[,}]', line)
+              if m:
+                  udid, system, name = m.groups()
+                  version = tuple(int(n) for n in system.split('.'))
+                  if version >= (17,):
+                      found.append((version, bool(re.fullmatch(r'iPhone \d+', name)), name, udid))
+          if found:
+              print(max(found)[3])
+          EOF
+          # Newest released Xcode first; fall back if it has no simulator installed.
+          for app in $(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -vi beta | sort -rV) /Applications/Xcode.app; do
+            [ -d "$app" ] || continue
+            export DEVELOPER_DIR="$app/Contents/Developer"
+            xcodebuild -project "$PROJECT" -scheme Mosswalk -showdestinations > build/destinations.txt 2>&1 || continue
+            sim=$(python3 build/pick.py < build/destinations.txt)
+            if [ -n "$sim" ]; then
+              echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+              echo "SIM=$sim" >> "$GITHUB_ENV"
+              echo "Using $app and simulator $sim"
+              xcodebuild -version
+              grep "$sim" build/destinations.txt
+              exit 0
+            fi
+          done
+          echo "No Xcode here can run this project on an iPhone simulator (iOS 17 or newer)."
+          cat build/destinations.txt || true
+          ls /Applications
+          xcrun simctl list runtimes
+          exit 1
+
+      - name: Build
+        id: build
+        run: |
+          xcodebuild -project "$PROJECT" -scheme Mosswalk -configuration Debug \
+            -destination "id=$SIM" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/build.log
+          APP=build/dd/Build/Products/Debug-iphonesimulator/Mosswalk.app
+          for file in web/index.html PrivacyInfo.xcprivacy ja.lproj/InfoPlist.strings; do
+            test -f "$APP/$file" || { echo "Missing from the app: $file"; exit 1; }
+          done
+
+      - name: Test
+        run: |
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcodebuild -project "$PROJECT" -scheme Mosswalk -configuration Debug \
+            -destination "id=$SIM" -derivedDataPath build/dd -resultBundlePath build/tests.xcresult \
+            CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/test.log
+
+      - name: Launch and take a screenshot
+        # Also after failed tests: the picture and the log help to find out why.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          xcrun simctl boot "$SIM" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl uninstall "$SIM" "$BUNDLE_ID" 2>/dev/null || true
+          xcrun simctl install "$SIM" build/dd/Build/Products/Debug-iphonesimulator/Mosswalk.app
+          # A public landmark (Greenwich observatory), so the map has somewhere to go.
+          xcrun simctl privacy "$SIM" grant location "$BUNDLE_ID" || true
+          xcrun simctl location "$SIM" set 51.4779,-0.0015 || true
+          xcrun simctl launch "$SIM" "$BUNDLE_ID"
+          sleep 45
+          xcrun simctl io "$SIM" screenshot build/screenshot.png
+          xcrun simctl spawn "$SIM" log show --last 3m --style compact \
+            --predicate 'subsystem == "mosswalk"' > build/app.log || true
+          cat build/app.log
+          xcrun simctl spawn "$SIM" launchctl list > build/processes.txt
+          grep -q "$BUNDLE_ID" build/processes.txt || { echo "The app stopped running."; exit 1; }
+          grep -q "page ready" build/app.log || { echo "The page never said it was ready."; exit 1; }
+
+      - name: Keep the screenshot
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshot
+          path: build/screenshot.png
+          if-no-files-found: warn
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: logs
+          path: |
+            build/*.log
+            build/destinations.txt
+            build/tests.xcresult
+          if-no-files-found: warn

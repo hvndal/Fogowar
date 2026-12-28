@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "Your location clears clouds where you walk, run or cycle, and puts your explorer on the map.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "With Always, recording that you turned on carries on even if iPhone closes the app. You can change this at any time in Settings.";
+"NSMotionUsageDescription" = "Motion helps tell walking and cycling apart from driving, so only your own travel clears clouds.";
+"NSPhotoLibraryAddUsageDescription" = "Lets you save your map postcard to Photos.";
+"ClearClouds" = "Precise location is needed to clear clouds on the right street.";

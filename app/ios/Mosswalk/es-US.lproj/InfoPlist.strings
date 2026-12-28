@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "Tu ubicación despeja las nubes donde caminas, corres o andas en bici, y pone a tu personaje en el mapa.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Con “Siempre”, la grabación que activaste continúa aunque el iPhone cierre la app. Puedes cambiarlo cuando quieras en Configuración.";
+"NSMotionUsageDescription" = "El movimiento ayuda a distinguir caminar y andar en bici de ir en auto, para que solo tus propios recorridos despejen nubes.";
+"NSPhotoLibraryAddUsageDescription" = "Permite guardar la postal de tu mapa en Fotos.";
+"ClearClouds" = "Se necesita la ubicación precisa para despejar las nubes en la calle correcta.";

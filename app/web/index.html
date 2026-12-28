@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff6e0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mosswalk">
+<meta name="format-detection" content="telephone=no">
+<title>Mosswalk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="map" role="application" tabindex="0"></div>
+<div id="hud">
+  <div id="chip" aria-live="polite" hidden></div>
+  <div id="toast" role="status"></div>
+  <div id="corner">
+    <button id="menu" type="button"></button>
+    <button id="locate" type="button" aria-pressed="false"></button>
+  </div>
+  <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" lang="en">OpenFreeMap © OpenMapTiles Data from OpenStreetMap</a>
+</div>
+<div id="layer"></div>
+<div id="boot"><i></i><i></i><i></i></div>
+<noscript>Mosswalk needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
